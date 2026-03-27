@@ -1,5 +1,4 @@
 from __future__ import annotations
-
 import functools
 import hashlib
 import io
@@ -12,32 +11,22 @@ import warnings
 from collections.abc import Mapping, Sequence
 from copy import deepcopy as _deepcopy
 from typing import TYPE_CHECKING, Any, Literal, TypeAlias, TypeVar, Union, overload
-
 import jsonschema
 import narwhals.stable.v1 as nw
-
 from altair import theme, utils
 from altair.expr import core as _expr_core
 from altair.utils import Optional, SchemaBase, Undefined
-from altair.utils._vegafusion_data import (
-    compile_with_vegafusion as _compile_with_vegafusion,
-)
+from altair.utils._vegafusion_data import compile_with_vegafusion as _compile_with_vegafusion
 from altair.utils._vegafusion_data import using_vegafusion as _using_vegafusion
 from altair.utils.data import DataType
 from altair.utils.data import is_data_type as _is_data_type
 from altair.utils.schemapi import ConditionLike, _TypeMap
-
 from .compiler import vegalite_compilers
 from .data import data_transformers
 from .display import VEGA_VERSION, VEGAEMBED_VERSION, VEGALITE_VERSION, renderers
 from .schema import SCHEMA_URL, channels, core, mixins
 from .schema._typing import Map, PrimitiveValue_T, SingleDefUnitChannel_T, Temporal
-from .schema.core import (
-    SelectionParameter,
-    TopLevelSelectionParameter,
-    VariableParameter,
-)
-
+from .schema.core import SelectionParameter, TopLevelSelectionParameter, VariableParameter
 if sys.version_info >= (3, 15):
     from typing import TypedDict
 else:
@@ -45,29 +34,17 @@ else:
 if sys.version_info >= (3, 12):
     from typing import Protocol, TypeAliasType, runtime_checkable
 else:
-    from typing_extensions import (  # noqa: F401
-        Protocol,
-        TypeAliasType,
-        runtime_checkable,
-    )
+    from typing_extensions import Protocol, TypeAliasType, runtime_checkable
 if sys.version_info >= (3, 11):
     from typing import LiteralString
 else:
     from typing_extensions import LiteralString
-
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from pathlib import Path
     from typing import IO
-
     from altair.utils.core import DataFrameLike
-
-    from .schema.core import (
-        SelectionParameter,
-        TopLevelSelectionParameter,
-        VariableParameter,
-    )
-
+    from .schema.core import SelectionParameter, TopLevelSelectionParameter, VariableParameter
     if sys.version_info >= (3, 13):
         from typing import Required, TypeIs
     else:
@@ -76,139 +53,17 @@ if TYPE_CHECKING:
         from typing import Never, Self
     else:
         from typing_extensions import Never, Self
-
-    from altair.expr.core import (
-        BinaryExpression,
-        Expression,
-        GetAttrExpression,
-        GetItemExpression,
-        IntoExpression,
-    )
+    from altair.expr.core import BinaryExpression, Expression, GetAttrExpression, GetItemExpression, IntoExpression
     from altair.utils.display import MimeBundleType
-
     from .schema._config import BrushConfigKwds, DerivedStreamKwds, MergedStreamKwds
-    from .schema._typing import (
-        AggregateOp_T,
-        AutosizeType_T,
-        ColorName_T,
-        CompositeMark_T,
-        ImputeMethod_T,
-        LayoutAlign_T,
-        Mark_T,
-        MultiTimeUnit_T,
-        OneOrSeq,
-        ProjectionType_T,
-        ResolveMode_T,
-        SelectionResolution_T,
-        SelectionType_T,
-        SingleTimeUnit_T,
-        StackOffset_T,
-    )
+    from .schema._typing import AggregateOp_T, AutosizeType_T, ColorName_T, CompositeMark_T, ImputeMethod_T, LayoutAlign_T, Mark_T, MultiTimeUnit_T, OneOrSeq, ProjectionType_T, ResolveMode_T, SelectionResolution_T, SelectionType_T, SingleTimeUnit_T, StackOffset_T
     from .schema.channels import Column, Facet, Row
-    from .schema.core import (
-        AggregatedFieldDef,
-        AggregateOp,
-        AnyMark,
-        BindCheckbox,
-        Binding,
-        BindInput,
-        BindRadioSelect,
-        BindRange,
-        BinParams,
-        BrushConfig,
-        DateTime,
-        Expr,
-        ExprRef,
-        FacetedEncoding,
-        FacetFieldDef,
-        FieldName,
-        GraticuleGenerator,
-        ImputeMethod,
-        ImputeSequence,
-        InlineData,
-        InlineDataset,
-        IntervalSelectionConfig,
-        JoinAggregateFieldDef,
-        LookupSelection,
-        NamedData,
-        ParameterName,
-        PointSelectionConfig,
-        PredicateComposition,
-        ProjectionType,
-        RepeatMapping,
-        RepeatRef,
-        SequenceGenerator,
-        SortField,
-        SphereGenerator,
-        Step,
-        TimeUnit,
-        Transform,
-        UrlData,
-        Vector2number,
-        Vector2Vector2number,
-        Vector3number,
-        WindowFieldDef,
-    )
-
+    from .schema.core import AggregatedFieldDef, AggregateOp, AnyMark, BindCheckbox, Binding, BindInput, BindRadioSelect, BindRange, BinParams, BrushConfig, DateTime, Expr, ExprRef, FacetedEncoding, FacetFieldDef, FieldName, GraticuleGenerator, ImputeMethod, ImputeSequence, InlineData, InlineDataset, IntervalSelectionConfig, JoinAggregateFieldDef, LookupSelection, NamedData, ParameterName, PointSelectionConfig, PredicateComposition, ProjectionType, RepeatMapping, RepeatRef, SequenceGenerator, SortField, SphereGenerator, Step, TimeUnit, Transform, UrlData, Vector2number, Vector2Vector2number, Vector3number, WindowFieldDef
 from .schema.core import LayerRepeatMapping
-
-__all__ = [
-    "TOPLEVEL_ONLY_KEYS",
-    "Bin",
-    "ChainedWhen",
-    "Chart",
-    "ChartDataType",
-    "ConcatChart",
-    "DataType",
-    "FacetChart",
-    "FacetMapping",
-    "HConcatChart",
-    "Impute",
-    "LayerChart",
-    "LookupData",
-    "Parameter",
-    "ParameterExpression",
-    "RepeatChart",
-    "SelectionExpression",
-    "SelectionPredicateComposition",
-    "Then",
-    "Title",
-    "TopLevelMixin",
-    "VConcatChart",
-    "When",
-    "binding",
-    "binding_checkbox",
-    "binding_radio",
-    "binding_range",
-    "binding_select",
-    "check_fields_and_encodings",
-    "concat",
-    "condition",
-    "graticule",
-    "hconcat",
-    "layer",
-    "mixins",
-    "param",
-    "repeat",
-    "selection",
-    "selection_interval",
-    "selection_multi",
-    "selection_point",
-    "selection_single",
-    "sequence",
-    "sphere",
-    "topo_feature",
-    "value",
-    "vconcat",
-    "when",
-]
-
+__all__ = ['TOPLEVEL_ONLY_KEYS', 'Bin', 'ChainedWhen', 'Chart', 'ChartDataType', 'ConcatChart', 'DataType', 'FacetChart', 'FacetMapping', 'HConcatChart', 'Impute', 'LayerChart', 'LookupData', 'Parameter', 'ParameterExpression', 'RepeatChart', 'SelectionExpression', 'SelectionPredicateComposition', 'Then', 'Title', 'TopLevelMixin', 'VConcatChart', 'When', 'binding', 'binding_checkbox', 'binding_radio', 'binding_range', 'binding_select', 'check_fields_and_encodings', 'concat', 'condition', 'graticule', 'hconcat', 'layer', 'mixins', 'param', 'repeat', 'selection', 'selection_interval', 'selection_multi', 'selection_point', 'selection_single', 'sequence', 'sphere', 'topo_feature', 'value', 'vconcat', 'when']
 ChartDataType: TypeAlias = Optional[DataType | core.Data | str | core.Generator]
-_TSchemaBase = TypeVar("_TSchemaBase", bound=SchemaBase)
+_TSchemaBase = TypeVar('_TSchemaBase', bound=SchemaBase)
 
-
-# ------------------------------------------------------------------------
-# Data Utilities
 def _dataset_name(values: dict[str, Any] | list[str] | InlineDataset) -> str:
     """
     Generate a unique hash of the data.
@@ -223,49 +78,17 @@ def _dataset_name(values: dict[str, Any] | list[str] | InlineDataset) -> str:
     name : string
         A unique name generated from the hash of the values.
     """
-    if isinstance(values, core.InlineDataset):
-        values = values.to_dict()
-    if values == [{}]:
-        return "empty"
-    values_json = json.dumps(values, sort_keys=True, default=str)
-    hsh = hashlib.sha256(values_json.encode()).hexdigest()[:32]
-    return "data-" + hsh
+    pass
 
-
-def _consolidate_data(
-    data: ChartDataType | UrlData, context: dict[str, Any]
-) -> ChartDataType | NamedData | InlineData | UrlData:
+def _consolidate_data(data: ChartDataType | UrlData, context: dict[str, Any]) -> ChartDataType | NamedData | InlineData | UrlData:
     """
     If data is specified inline, then move it to context['datasets'].
 
     This function will modify context in-place, and return a new version of data
     """
-    values: Any = Undefined
-    kwds: dict = {}
+    pass
 
-    if isinstance(data, core.InlineData):
-        if utils.is_undefined(data.name) and not utils.is_undefined(data.values):
-            if isinstance(data.values, core.InlineDataset):
-                values = data.to_dict()["values"]
-            else:
-                values = data.values
-            kwds = {"format": data.format}
-
-    elif isinstance(data, dict) and ("name" not in data) and ("values" in data):
-        values = data["values"]
-        kwds = {k: v for k, v in data.items() if k != "values"}
-
-    if not utils.is_undefined(values):
-        name = _dataset_name(values)
-        data = core.NamedData(name=name, **kwds)
-        context.setdefault("datasets", {})[name] = values
-
-    return data
-
-
-def _prepare_data(
-    data: ChartDataType, context: dict[str, Any] | None = None
-) -> ChartDataType | NamedData | InlineData | UrlData | Any:
+def _prepare_data(data: ChartDataType, context: dict[str, Any] | None=None) -> ChartDataType | NamedData | InlineData | UrlData | Any:
     """
     Convert input data to data for use within schema.
 
@@ -279,47 +102,20 @@ def _prepare_data(
         to keep track of information that needs to be passed up and down the
         recursive serialization routine, such as global named datasets.
     """
-    if data is Undefined:
-        return data
-
-    # convert dataframes  or objects with __geo_interface__ to dict
-    elif not isinstance(data, dict) and _is_data_type(data):
-        if func := data_transformers.get():
-            data = func(nw.to_native(data, pass_through=True))
-
-    # convert string input to a URLData
-    elif isinstance(data, str):
-        data = core.UrlData(data)
-
-    # consolidate inline data to top-level datasets
-    if context is not None and data_transformers.consolidate_datasets:
-        data = _consolidate_data(data, context)
-
-    # if data is still not a recognized type, then return
-    if not isinstance(data, (dict, core.Data)):
-        warnings.warn(f"data of type {type(data)} not recognized", stacklevel=1)
-
-    return data
-
-
-# ------------------------------------------------------------------------
-# Aliases & specializations
+    pass
 Bin = core.BinParams
 Impute = core.ImputeParams
 Title = core.TitleParams
 
-
 class LookupData(core.LookupData):
+
     @utils.use_signature(core.LookupData)
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
 
     def to_dict(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         """Convert the chart to a dictionary suitable for JSON export."""
-        copy = self.copy(deep=False)
-        copy.data = _prepare_data(copy.data, kwargs.get("context"))
-        return super(LookupData, copy).to_dict(*args, **kwargs)
-
+        pass
 
 class FacetMapping(core.FacetMapping):
     """
@@ -332,45 +128,19 @@ class FacetMapping(core.FacetMapping):
     row : str, :class:`FacetFieldDef`, :class:`Row`
         A field definition for the vertical facet of trellis plots.
     """
-
     _class_is_valid_at_instantiation = False
 
-    def __init__(
-        self,
-        column: Optional[str | FacetFieldDef | Column] = Undefined,
-        row: Optional[str | FacetFieldDef | Row] = Undefined,
-        **kwargs: Any,
-    ) -> None:
-        super().__init__(column=column, row=row, **kwargs)  # type: ignore
+    def __init__(self, column: Optional[str | FacetFieldDef | Column]=Undefined, row: Optional[str | FacetFieldDef | Row]=Undefined, **kwargs: Any) -> None:
+        super().__init__(column=column, row=row, **kwargs)
 
     def to_dict(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
-        copy = self.copy(deep=False)
-        context = kwargs.get("context", {})
-        data = context.get("data", None)
-        if isinstance(self.row, str):
-            copy.row = core.FacetFieldDef(**utils.parse_shorthand(self.row, data))
-        if isinstance(self.column, str):
-            copy.column = core.FacetFieldDef(**utils.parse_shorthand(self.column, data))
-        return super(FacetMapping, copy).to_dict(*args, **kwargs)
-
-
-# ------------------------------------------------------------------------
-# Encoding will contain channel objects that aren't valid at instantiation
+        pass
 core.FacetedEncoding._class_is_valid_at_instantiation = False
+TOPLEVEL_ONLY_KEYS = {'background', 'config', 'autosize', 'padding', '$schema'}
 
-# ------------------------------------------------------------------------
-# These are parameters that are valid at the top level, but are not valid
-# for specs that are within a composite chart
-# (layer, hconcat, vconcat, facet, repeat)
-TOPLEVEL_ONLY_KEYS = {"background", "config", "autosize", "padding", "$schema"}
-
-
-# -------------------------------------------------------------------------
-# Tools for working with parameters
 class Parameter(_expr_core.OperatorMixin):
     """A Parameter object."""
-
-    _schema: t.ClassVar[_TypeMap[Literal["object"]]] = {"type": "object"}
+    _schema: t.ClassVar[_TypeMap[Literal['object']]] = {'type': 'object'}
 
     def _compute_hash(self) -> str:
         """
@@ -378,372 +148,163 @@ class Parameter(_expr_core.OperatorMixin):
 
         Includes parameter type, configuration, and context to ensure uniqueness.
         """
-        # Access attributes directly to avoid triggering __getattr__
-        param_type = getattr(self, "param_type", None)
-        empty = getattr(self, "empty", None)
-        param = getattr(self, "param", None)
-
-        # Create a hash data structure with parameter information
-        hash_data = {
-            "param_type": param_type,
-            "empty": empty,
-        }
-
-        if param is not None and hasattr(param, "to_dict"):
-            param_dict = param.to_dict()
-
-            # Create a copy of param_dict without the name field for hash computation
-            # The name should not be part of the hash since it's what we're trying to generate
-            param_dict_for_hash = param_dict.copy()
-            if isinstance(param_dict_for_hash, dict):
-                param_dict_for_hash.pop("name", None)
-
-            hash_data["param"] = param_dict_for_hash
-        else:
-            hash_data["param"] = param
-
-        # Serialize to JSON with sorted keys for consistency
-        hash_json = json.dumps(hash_data, sort_keys=True, default=str)
-
-        # Compute hash and truncate to 16 characters for readability
-        hsh = hashlib.sha256(hash_json.encode()).hexdigest()[:16]
-        return f"param_{hsh}"
+        pass
 
     def _get_param_hash_name(self) -> str:
         """Get a deterministic name based on the parameter specification hash."""
-        return self._compute_hash()
+        pass
 
-    def __init__(
-        self,
-        name: str | None = None,
-        empty: Optional[bool] = Undefined,
-        param: Optional[
-            VariableParameter | TopLevelSelectionParameter | SelectionParameter
-        ] = Undefined,
-        param_type: Optional[Literal["variable", "selection"]] = Undefined,
-    ) -> None:
-        # Set attributes first
+    def __init__(self, name: str | None=None, empty: Optional[bool]=Undefined, param: Optional[VariableParameter | TopLevelSelectionParameter | SelectionParameter]=Undefined, param_type: Optional[Literal['variable', 'selection']]=Undefined) -> None:
         self.empty = empty
         self.param = param
         self.param_type = param_type
-
-        # Generate name after attributes are set
         if name is None:
-            # Use hash-based naming for deterministic names
             name = self._get_param_hash_name()
             self._name_is_hashed = True
         else:
             self._name_is_hashed = False
         self.name = name
-
-        # Update the underlying param object's name to match
-        if self.param is not None and not utils.is_undefined(self.param):
+        if self.param is not None and (not utils.is_undefined(self.param)):
             self.param.name = self.name
 
-    @utils.deprecated(
-        version="5.0.0",
-        alternative="to_dict",
-        message="No need to call '.ref()' anymore.",
-    )
+    @utils.deprecated(version='5.0.0', alternative='to_dict', message="No need to call '.ref()' anymore.")
     def ref(self) -> dict[str, Any]:
         """'ref' is deprecated. No need to call '.ref()' anymore."""
-        return self.to_dict()
+        pass
 
     def to_dict(self) -> dict[str, str | dict[str, Any]]:
-        if self.param_type == "variable":
-            return {"expr": self.name}
-        elif self.param_type == "selection":
-            nm: Any = self.name
-            return {"param": nm.to_dict() if hasattr(nm, "to_dict") else nm}
-        else:
-            msg = f"Unrecognized parameter type: {self.param_type}"
-            raise ValueError(msg)
+        pass
 
     def __invert__(self) -> PredicateComposition | Any:
-        if self.param_type == "selection":
-            param_dict: dict[str, str | bool] = {"param": self.name}
+        if self.param_type == 'selection':
+            param_dict: dict[str, str | bool] = {'param': self.name}
             if isinstance(self.empty, bool):
-                param_dict["empty"] = self.empty
-            return core.PredicateComposition({"not": param_dict})
+                param_dict['empty'] = self.empty
+            return core.PredicateComposition({'not': param_dict})
         else:
             return _expr_core.OperatorMixin.__invert__(self)
 
     def __and__(self, other: Any) -> PredicateComposition | Any:
-        if self.param_type == "selection":
-            self_dict: dict[str, str | bool] = {"param": self.name}
+        if self.param_type == 'selection':
+            self_dict: dict[str, str | bool] = {'param': self.name}
             if isinstance(self.empty, bool):
-                self_dict["empty"] = self.empty
+                self_dict['empty'] = self.empty
             if isinstance(other, Parameter):
-                other_dict: dict[str, str | bool] = {"param": other.name}
+                other_dict: dict[str, str | bool] = {'param': other.name}
                 if isinstance(other.empty, bool):
-                    other_dict["empty"] = other.empty
+                    other_dict['empty'] = other.empty
                 other = other_dict
-            return core.PredicateComposition({"and": [self_dict, other]})
+            return core.PredicateComposition({'and': [self_dict, other]})
         else:
             return _expr_core.OperatorMixin.__and__(self, other)
 
     def __or__(self, other: Any) -> PredicateComposition | Any:
-        if self.param_type == "selection":
-            self_dict: dict[str, str | bool] = {"param": self.name}
+        if self.param_type == 'selection':
+            self_dict: dict[str, str | bool] = {'param': self.name}
             if isinstance(self.empty, bool):
-                self_dict["empty"] = self.empty
+                self_dict['empty'] = self.empty
             if isinstance(other, Parameter):
-                other_dict: dict[str, str | bool] = {"param": other.name}
+                other_dict: dict[str, str | bool] = {'param': other.name}
                 if isinstance(other.empty, bool):
-                    other_dict["empty"] = other.empty
+                    other_dict['empty'] = other.empty
                 other = other_dict
-            return core.PredicateComposition({"or": [self_dict, other]})
+            return core.PredicateComposition({'or': [self_dict, other]})
         else:
             return _expr_core.OperatorMixin.__or__(self, other)
 
     def __repr__(self) -> str:
-        return f"Parameter({self.name!r}, {self.param})"
+        return f'Parameter({self.name!r}, {self.param})'
 
     def _to_expr(self) -> str:
-        return self.name
+        pass
 
     def _from_expr(self, expr: IntoExpression) -> ParameterExpression:
-        return ParameterExpression(expr=expr)
+        pass
 
     def __getattr__(self, field_name: str) -> GetAttrExpression | SelectionExpression:
-        if field_name.startswith("__") and field_name.endswith("__"):
+        if field_name.startswith('__') and field_name.endswith('__'):
             raise AttributeError(field_name)
         _attrexpr = _expr_core.GetAttrExpression(self.name, field_name)
-        # If self is a SelectionParameter and field_name is in its
-        # fields or encodings list, then we want to return an expression.
         if check_fields_and_encodings(self, field_name):
             return SelectionExpression(_attrexpr)
         return _expr_core.GetAttrExpression(self.name, field_name)
 
-    # TODO: Are there any special cases to consider for __getitem__?
-    # This was copied from v4.
     def __getitem__(self, field_name: str) -> GetItemExpression:
         return _expr_core.GetItemExpression(self.name, field_name)
-
-
-# Enables use of ~, &, | with compositions of selection objects.
 SelectionPredicateComposition = core.PredicateComposition
 
-
 class ParameterExpression(_expr_core.OperatorMixin):
-    _schema: t.ClassVar[_TypeMap[Literal["object"]]] = {"type": "object"}
+    _schema: t.ClassVar[_TypeMap[Literal['object']]] = {'type': 'object'}
 
     def __init__(self, expr: IntoExpression) -> None:
         self.expr = expr
 
     def to_dict(self) -> dict[str, str]:
-        return {"expr": repr(self.expr)}
+        pass
 
     def _to_expr(self) -> str:
-        return repr(self.expr)
+        pass
 
     def _from_expr(self, expr: IntoExpression) -> ParameterExpression:
-        return ParameterExpression(expr=expr)
-
+        pass
 
 class SelectionExpression(_expr_core.OperatorMixin):
-    _schema: t.ClassVar[_TypeMap[Literal["object"]]] = {"type": "object"}
+    _schema: t.ClassVar[_TypeMap[Literal['object']]] = {'type': 'object'}
 
     def __init__(self, expr: IntoExpression) -> None:
         self.expr = expr
 
     def to_dict(self) -> dict[str, str]:
-        return {"expr": repr(self.expr)}
+        pass
 
     def _to_expr(self) -> str:
-        return repr(self.expr)
+        pass
 
     def _from_expr(self, expr: IntoExpression) -> SelectionExpression:
-        return SelectionExpression(expr=expr)
-
+        pass
 
 def check_fields_and_encodings(parameter: Parameter, field_name: str) -> bool:
-    param = parameter.param
-    if utils.is_undefined(param) or isinstance(param, core.VariableParameter):
-        return False
-    for prop in ["fields", "encodings"]:
-        try:
-            if field_name in getattr(param.select, prop):
-                return True
-        except (AttributeError, TypeError):
-            pass
-
-    return False
-
-
-# -------------------------------------------------------------------------
-# Tools for working with conditions
+    pass
 _TestPredicateType: TypeAlias = str | _expr_core.Expression | core.PredicateComposition
-"""https://vega.github.io/vega-lite/docs/predicate.html"""
-
-_PredicateType: TypeAlias = Union[
-    Parameter,
-    core.Expr,
-    "_ConditionExtra",
-    _TestPredicateType,
-    _expr_core.OperatorMixin,
-]
-"""Permitted types for `predicate`."""
-
-_ComposablePredicateType: TypeAlias = (
-    _expr_core.OperatorMixin | core.PredicateComposition
-)
-"""Permitted types for `&` reduced predicates."""
-
+'https://vega.github.io/vega-lite/docs/predicate.html'
+_PredicateType: TypeAlias = Union[Parameter, core.Expr, '_ConditionExtra', _TestPredicateType, _expr_core.OperatorMixin]
+'Permitted types for `predicate`.'
+_ComposablePredicateType: TypeAlias = _expr_core.OperatorMixin | core.PredicateComposition
+'Permitted types for `&` reduced predicates.'
 _StatementType: TypeAlias = SchemaBase | Map | str
-"""Permitted types for `if_true`/`if_false`.
-
-In python terms:
-```py
-if _PredicateType:
-    return _StatementType
-elif _PredicateType:
-    return _StatementType
-else:
-    return _StatementType
-```
-"""
-
-
-_FieldEqualType: TypeAlias = Union["IntoExpression", Parameter, SchemaBase]
-"""
-Permitted types for equality checks on field values.
-
-Applies to the following context(s):
-
-    import altair as alt
-
-    alt.datum.field == ...
-    alt.FieldEqualPredicate(field="field", equal=...)
-    alt.when(field=...)
-    alt.when().then().when(field=...)
-    alt.Chart.transform_filter(field=...)
-"""
-
+'Permitted types for `if_true`/`if_false`.\n\nIn python terms:\n```py\nif _PredicateType:\n    return _StatementType\nelif _PredicateType:\n    return _StatementType\nelse:\n    return _StatementType\n```\n'
+_FieldEqualType: TypeAlias = Union['IntoExpression', Parameter, SchemaBase]
+'\nPermitted types for equality checks on field values.\n\nApplies to the following context(s):\n\n    import altair as alt\n\n    alt.datum.field == ...\n    alt.FieldEqualPredicate(field="field", equal=...)\n    alt.when(field=...)\n    alt.when().then().when(field=...)\n    alt.Chart.transform_filter(field=...)\n'
 
 def _is_test_predicate(obj: Any) -> TypeIs[_TestPredicateType]:
-    return isinstance(obj, (str, _expr_core.Expression, core.PredicateComposition))
-
+    pass
 
 def _get_predicate_expr(p: Parameter) -> Optional[_TestPredicateType]:
-    # https://vega.github.io/vega-lite/docs/predicate.html
-    return getattr(p.param, "expr", Undefined)
+    pass
 
+def _predicate_to_condition(predicate: _PredicateType, *, empty: Optional[bool]=Undefined) -> _Condition:
+    pass
 
-def _predicate_to_condition(
-    predicate: _PredicateType, *, empty: Optional[bool] = Undefined
-) -> _Condition:
-    condition: _Condition
-    if isinstance(predicate, Parameter):
-        predicate_expr = _get_predicate_expr(predicate)
-        if predicate.param_type == "selection" or utils.is_undefined(predicate_expr):
-            condition = {"param": predicate.name}
-            if isinstance(empty, bool):
-                condition["empty"] = empty
-            elif isinstance(predicate.empty, bool):
-                condition["empty"] = predicate.empty
-        else:
-            condition = {"test": predicate_expr}
-    elif _is_test_predicate(predicate):
-        condition = {"test": predicate}
-    elif isinstance(predicate, dict):
-        condition = predicate
-    elif isinstance(predicate, _expr_core.OperatorMixin):
-        condition = {"test": predicate._to_expr()}
-    else:
-        msg = (
-            f"Expected a predicate, but got: {type(predicate).__name__!r}\n\n"
-            f"From `predicate={predicate!r}`."
-        )
-        raise TypeError(msg)
-    return condition
+def _condition_to_selection(condition: _Condition, if_true: _StatementType, if_false: _StatementType, **kwargs: Any) -> SchemaBase | _Conditional[_Condition]:
+    pass
 
-
-def _condition_to_selection(
-    condition: _Condition,
-    if_true: _StatementType,
-    if_false: _StatementType,
-    **kwargs: Any,
-) -> SchemaBase | _Conditional[_Condition]:
-    selection: SchemaBase | _Conditional[_Condition]
-    if isinstance(if_true, SchemaBase):
-        if_true = if_true.to_dict()
-    elif isinstance(if_true, str):
-        if isinstance(if_false, str):
-            msg = (
-                "A field cannot be used for both the `if_true` and `if_false` "
-                "values of a condition. "
-                "One of them has to specify a `value` or `datum` definition."
-            )
-            raise ValueError(msg)
-        else:
-            if_true = utils.parse_shorthand(if_true)
-            if_true.update(kwargs)
-    cond_mutable: Any = dict(condition)
-    cond_mutable.update(if_true)
-    if isinstance(if_false, SchemaBase):
-        # For the selection, the channel definitions all allow selections
-        # already. So use this SchemaBase wrapper if possible.
-        selection = if_false.copy()
-        selection.condition = cond_mutable
-    elif isinstance(if_false, (str, dict)):
-        if isinstance(if_false, str):
-            if_false = utils.parse_shorthand(if_false)
-            if_false.update(kwargs)
-        selection = _Conditional(condition=cond_mutable, **if_false)  # type: ignore
-    else:
-        raise TypeError(if_false)
-    return selection
-
-
-class _ConditionExtra(TypedDict, closed=True, total=False):  # type: ignore
-    # https://peps.python.org/pep-0728/
-    # Likely a Field predicate
+class _ConditionExtra(TypedDict, closed=True, total=False):
     empty: Optional[bool]
     param: Parameter | str
     test: _TestPredicateType
     value: Any
     __extra_items__: _StatementType | OneOrSeq[PrimitiveValue_T]
-
-
 _Condition: TypeAlias = _ConditionExtra
-"""
-A singular, *possibly* non-chainable condition produced by ``.when()``.
+'\nA singular, *possibly* non-chainable condition produced by ``.when()``.\n\nThe default **permissive** representation.\n\nAllows arbitrary additional keys that *may* be present in a `Conditional Field`_\nbut not a `Conditional Value`_.\n\n.. _Conditional Field:\n    https://vega.github.io/vega-lite/docs/condition.html#field\n.. _Conditional Value:\n    https://vega.github.io/vega-lite/docs/condition.html#value\n'
 
-The default **permissive** representation.
-
-Allows arbitrary additional keys that *may* be present in a `Conditional Field`_
-but not a `Conditional Value`_.
-
-.. _Conditional Field:
-    https://vega.github.io/vega-lite/docs/condition.html#field
-.. _Conditional Value:
-    https://vega.github.io/vega-lite/docs/condition.html#value
-"""
-
-
-class _ConditionClosed(TypedDict, closed=True, total=False):  # type: ignore
-    # https://peps.python.org/pep-0728/
-    # Parameter {"param", "value", "empty"}
-    # Predicate {"test", "value"}
+class _ConditionClosed(TypedDict, closed=True, total=False):
     empty: Optional[bool]
     param: Parameter | str
     test: _TestPredicateType
     value: Any
-
-
 _Conditions: TypeAlias = list[_ConditionClosed]
-"""
-Chainable conditions produced by ``.when()`` and ``Then.when()``.
-
-All must be a `Conditional Value`_.
-
-.. _Conditional Value:
-    https://vega.github.io/vega-lite/docs/condition.html#value
-"""
-
-_C = TypeVar("_C", _Conditions, _Condition)
-
+'\nChainable conditions produced by ``.when()`` and ``Then.when()``.\n\nAll must be a `Conditional Value`_.\n\n.. _Conditional Value:\n    https://vega.github.io/vega-lite/docs/condition.html#value\n'
+_C = TypeVar('_C', _Conditions, _Condition)
 
 class _Conditional(TypedDict, t.Generic[_C], total=False):
     """
@@ -756,56 +317,29 @@ class _Conditional(TypedDict, t.Generic[_C], total=False):
     value
         An optional default value, used when no predicates were met.
     """
-
     condition: Required[_C]
     value: Any
-
-
 IntoCondition: TypeAlias = ConditionLike | _Conditional[Any]
-"""
-Anything that can be converted into a conditional encoding or property.
+'\nAnything that can be converted into a conditional encoding or property.\n\nNotes\n-----\nRepresents all outputs from `when-then-otherwise` conditions, which are not ``SchemaBase`` types.\n'
 
-Notes
------
-Represents all outputs from `when-then-otherwise` conditions, which are not ``SchemaBase`` types.
-"""
-
-
-class _Value(TypedDict, closed=True, total=False):  # type: ignore
-    # https://peps.python.org/pep-0728/
+class _Value(TypedDict, closed=True, total=False):
     value: Required[Any]
     __extra_items__: Any
 
-
 def _reveal_parsed_shorthand(obj: Map, /) -> dict[str, Any]:
-    # Helper for producing error message on multiple field collision.
-    return {k: v for k, v in obj.items() if k in utils.SHORTHAND_KEYS}
-
+    pass
 
 def _is_extra(*objs: Any, kwds: Map) -> Iterator[bool]:
-    for el in objs:
-        if isinstance(el, (SchemaBase, Mapping)):
-            item = el.to_dict(validate=False) if isinstance(el, SchemaBase) else el
-            yield not (item.keys() - kwds.keys()).isdisjoint(utils.SHORTHAND_KEYS)
-        else:
-            continue
-
+    pass
 
 def _is_condition_extra(obj: Any, *objs: Any, kwds: Map) -> TypeIs[_Condition]:
-    # NOTE: Short circuits on the first conflict.
-    # 1 - Originated from parse_shorthand
-    # 2 - Used a wrapper or `dict` directly, including `extra_keys`
-    return isinstance(obj, str) or any(_is_extra(obj, *objs, kwds=kwds))
-
+    pass
 
 def _is_condition_closed(obj: Map) -> TypeIs[_ConditionClosed]:
     """Return `True` if ``obj`` can be used in a chained condition."""
-    return {"empty", "param", "test", "value"} >= obj.keys()
+    pass
 
-
-def _parse_when_constraints(
-    constraints: dict[str, _FieldEqualType], /
-) -> Iterator[BinaryExpression]:
+def _parse_when_constraints(constraints: dict[str, _FieldEqualType], /) -> Iterator[BinaryExpression]:
     """
     Wrap kwargs with `alt.datum`.
 
@@ -817,30 +351,12 @@ def _parse_when_constraints(
     alt.when(Origin="Europe")
     ```
     """
-    for name, value in constraints.items():
-        yield _expr_core.GetAttrExpression("datum", name) == value
+    pass
 
+def _validate_composables(predicates: Iterable[Any], /) -> Iterator[_ComposablePredicateType]:
+    pass
 
-def _validate_composables(
-    predicates: Iterable[Any], /
-) -> Iterator[_ComposablePredicateType]:
-    for p in predicates:
-        if isinstance(p, (_expr_core.OperatorMixin, core.PredicateComposition)):
-            yield p
-        else:
-            msg = (
-                f"Predicate composition is not permitted for "
-                f"{type(p).__name__!r}.\n"
-                f"Try wrapping {p!r} in a `Parameter` first."
-            )
-            raise TypeError(msg)
-
-
-def _parse_when_compose(
-    predicates: tuple[Any, ...],
-    constraints: dict[str, _FieldEqualType],
-    /,
-) -> BinaryExpression:
+def _parse_when_compose(predicates: tuple[Any, ...], constraints: dict[str, _FieldEqualType], /) -> BinaryExpression:
     """
     Compose an `&` reduction predicate.
 
@@ -856,87 +372,25 @@ def _parse_when_compose(
     TypeError
         On the first non ``_ComposablePredicateType`` of `predicates`
     """
-    iters = []
-    if predicates:
-        iters.append(_validate_composables(predicates))
-    if constraints:
-        iters.append(_parse_when_constraints(constraints))
-    r = functools.reduce(operator.and_, itertools.chain.from_iterable(iters))
-    return t.cast("_expr_core.BinaryExpression", r)
+    pass
 
-
-def _parse_when(
-    predicate: Optional[_PredicateType],
-    *more_predicates: _ComposablePredicateType,
-    empty: Optional[bool],
-    **constraints: _FieldEqualType,
-) -> _Condition:
-    composed: _PredicateType
-    if utils.is_undefined(predicate):
-        if more_predicates or constraints:
-            composed = _parse_when_compose(more_predicates, constraints)
-        else:
-            msg = (
-                f"At least one predicate or constraint must be provided, "
-                f"but got: {predicate=}"
-            )
-            raise TypeError(msg)
-    elif more_predicates or constraints:
-        predicates = predicate, *more_predicates
-        composed = _parse_when_compose(predicates, constraints)
-    else:
-        composed = predicate
-    return _predicate_to_condition(composed, empty=empty)
-
+def _parse_when(predicate: Optional[_PredicateType], *more_predicates: _ComposablePredicateType, empty: Optional[bool], **constraints: _FieldEqualType) -> _Condition:
+    pass
 
 def _parse_literal(val: Any, /) -> dict[str, Any]:
-    if isinstance(val, str):
-        return utils.parse_shorthand(val)
-    else:
-        msg = (
-            f"Expected a shorthand `str`, but got: {type(val).__name__!r}\n\n"
-            f"From `statement={val!r}`."
-        )
-        raise TypeError(msg)
-
+    pass
 
 def _parse_then(statement: _StatementType, kwds: dict[str, Any], /) -> dict[str, Any]:
-    if isinstance(statement, SchemaBase):
-        statement = statement.to_dict()
-    elif not isinstance(statement, dict):
-        statement = _parse_literal(statement)
-    statement.update(kwds)
-    return statement
+    pass
 
-
-def _parse_otherwise(
-    statement: _StatementType, conditions: _Conditional[Any], kwds: dict[str, Any], /
-) -> SchemaBase | _Conditional[Any]:
-    selection: SchemaBase | _Conditional[Any]
-    if isinstance(statement, SchemaBase):
-        selection = statement.copy()
-        conditions.update(**kwds)  # type: ignore
-        selection.condition = conditions["condition"]
-    else:
-        if not isinstance(statement, Mapping):
-            statement = _parse_literal(statement)
-        selection = conditions
-        selection.update(**statement, **kwds)  # type: ignore[call-arg]
-    return selection
-
+def _parse_otherwise(statement: _StatementType, conditions: _Conditional[Any], kwds: dict[str, Any], /) -> SchemaBase | _Conditional[Any]:
+    pass
 
 class _BaseWhen(Protocol):
-    # NOTE: Temporary solution to non-SchemaBase copy
     _condition: _Condition
 
-    def _when_then(
-        self, statement: _StatementType, kwds: dict[str, Any], /
-    ) -> _ConditionClosed | _Condition:
-        condition: Any = _deepcopy(self._condition)
-        then = _parse_then(statement, kwds)
-        condition.update(then)
-        return condition
-
+    def _when_then(self, statement: _StatementType, kwds: dict[str, Any], /) -> _ConditionClosed | _Condition:
+        pass
 
 class When(_BaseWhen):
     """
@@ -955,16 +409,20 @@ class When(_BaseWhen):
         self._condition = condition
 
     def __repr__(self) -> str:
-        return f"{type(self).__name__}({self._condition!r})"
+        return f'{type(self).__name__}({self._condition!r})'
 
     @overload
-    def then(self, statement: str, /, **kwds: Any) -> Then[_Condition]: ...
+    def then(self, statement: str, /, **kwds: Any) -> Then[_Condition]:
+        pass
+
     @overload
-    def then(self, statement: _Value, /, **kwds: Any) -> Then[_Conditions]: ...
+    def then(self, statement: _Value, /, **kwds: Any) -> Then[_Conditions]:
+        pass
+
     @overload
-    def then(
-        self, statement: dict[str, Any] | SchemaBase, /, **kwds: Any
-    ) -> Then[Any]: ...
+    def then(self, statement: dict[str, Any] | SchemaBase, /, **kwds: Any) -> Then[Any]:
+        pass
+
     def then(self, statement: _StatementType, /, **kwds: Any) -> Then[Any]:
         """
         Attach a statement to this predicate.
@@ -1004,12 +462,7 @@ class When(_BaseWhen):
                 color=alt.when(predicate).then(alt.value("grey")),
             )
         """
-        condition = self._when_then(statement, kwds)
-        if _is_condition_extra(condition, statement, kwds=kwds):
-            return Then(_Conditional(condition=condition))
-        else:
-            return Then(_Conditional(condition=[condition]))
-
+        pass
 
 class Then(ConditionLike, t.Generic[_C]):
     """
@@ -1028,23 +481,25 @@ class Then(ConditionLike, t.Generic[_C]):
     """
 
     def __init__(self, conditions: _Conditional[_C], /) -> None:
-        self.condition: _C = conditions["condition"]
+        self.condition: _C = conditions['condition']
 
     @overload
-    def otherwise(self, statement: _TSchemaBase, /, **kwds: Any) -> _TSchemaBase: ...
+    def otherwise(self, statement: _TSchemaBase, /, **kwds: Any) -> _TSchemaBase:
+        pass
+
     @overload
-    def otherwise(self, statement: str, /, **kwds: Any) -> _Conditional[_Condition]: ...
+    def otherwise(self, statement: str, /, **kwds: Any) -> _Conditional[_Condition]:
+        pass
+
     @overload
-    def otherwise(
-        self, statement: _Value, /, **kwds: Any
-    ) -> _Conditional[_Conditions]: ...
+    def otherwise(self, statement: _Value, /, **kwds: Any) -> _Conditional[_Conditions]:
+        pass
+
     @overload
-    def otherwise(
-        self, statement: dict[str, Any], /, **kwds: Any
-    ) -> _Conditional[Any]: ...
-    def otherwise(
-        self, statement: _StatementType, /, **kwds: Any
-    ) -> SchemaBase | _Conditional[Any]:
+    def otherwise(self, statement: dict[str, Any], /, **kwds: Any) -> _Conditional[Any]:
+        pass
+
+    def otherwise(self, statement: _StatementType, /, **kwds: Any) -> SchemaBase | _Conditional[Any]:
         """
         Finalize the condition with a default value.
 
@@ -1081,43 +536,9 @@ class Then(ConditionLike, t.Generic[_C]):
                 color=color,
             ).add_params(brush)
         """
-        conditions: _Conditional[Any]
-        is_extra = functools.partial(_is_condition_extra, kwds=kwds)
-        if is_extra(self.condition, statement):
-            current = self.condition
-            if isinstance(current, list) and len(current) == 1:
-                # This case is guaranteed to have come from `When` and not `ChainedWhen`
-                # The `list` isn't needed if we complete the condition here
-                conditions = _Conditional(condition=current[0])  # pyright: ignore[reportArgumentType]
-            elif isinstance(current, dict):
-                if not is_extra(statement):
-                    conditions = self.to_dict()
-                else:
-                    cond = _reveal_parsed_shorthand(current)
-                    msg = (
-                        f"Only one field may be used within a condition.\n"
-                        f"Shorthand {statement!r} would conflict with {cond!r}\n\n"
-                        f"Use `alt.value({statement!r})` if this is not a shorthand string."
-                    )
-                    raise TypeError(msg)
-            else:
-                # Generic message to cover less trivial cases
-                msg = (
-                    f"Chained conditions cannot be mixed with field conditions.\n"
-                    f"{self!r}\n\n{statement!r}"
-                )
-                raise TypeError(msg)
-        else:
-            conditions = self.to_dict()
-        return _parse_otherwise(statement, conditions, kwds)
+        pass
 
-    def when(
-        self,
-        predicate: Optional[_PredicateType] = Undefined,
-        *more_predicates: _ComposablePredicateType,
-        empty: Optional[bool] = Undefined,
-        **constraints: _FieldEqualType,
-    ) -> ChainedWhen:
+    def when(self, predicate: Optional[_PredicateType]=Undefined, *more_predicates: _ComposablePredicateType, empty: Optional[bool]=Undefined, **constraints: _FieldEqualType) -> ChainedWhen:
         """
         Attach another predicate to the condition.
 
@@ -1169,44 +590,24 @@ class Then(ConditionLike, t.Generic[_C]):
 
             alt.Chart(source).mark_point().encode(x="Horsepower", y="Miles_per_Gallon", color=color)
         """
-        condition = _parse_when(predicate, *more_predicates, empty=empty, **constraints)
-        conditions = self.to_dict()
-        current = conditions["condition"]
-        if isinstance(current, list):
-            conditions = t.cast("_Conditional[_Conditions]", conditions)
-            return ChainedWhen(condition, conditions)
-        elif isinstance(current, dict):
-            cond = _reveal_parsed_shorthand(current)
-            msg = (
-                f"Chained conditions cannot be mixed with field conditions.\n"
-                f"Additional conditions would conflict with {cond!r}\n\n"
-                f"Must finalize by calling `.otherwise()`."
-            )
-            raise TypeError(msg)
-        else:
-            msg = (
-                f"The internal structure has been modified.\n"
-                f"{type(current).__name__!r} found, but only `dict | list` are valid."
-            )
-            raise NotImplementedError(msg)
+        pass
 
     def to_dict(self, *args: Any, **kwds: Any) -> _Conditional[_C]:
-        return _Conditional(condition=self.condition.copy())
+        pass
 
     def __deepcopy__(self, memo: Any) -> Self:
         return type(self)(_Conditional(condition=_deepcopy(self.condition, memo)))
 
     def __repr__(self) -> str:
         name = type(self).__name__
-        COND = "condition: "
-        LB, RB = "{", "}"
+        COND = 'condition: '
+        LB, RB = ('{', '}')
         if len(self.condition) == 1:
-            args = f"{COND}{self.condition!r}".replace("\n", "\n  ")
+            args = f'{COND}{self.condition!r}'.replace('\n', '\n  ')
         else:
-            conds = "\n    ".join(f"{c!r}" for c in self.condition)
-            args = f"{COND}[\n    {conds}\n  ]"
-        return f"{name}({LB}\n  {args}\n{RB})"
-
+            conds = '\n    '.join((f'{c!r}' for c in self.condition))
+            args = f'{COND}[\n    {conds}\n  ]'
+        return f'{name}({LB}\n  {args}\n{RB})'
 
 class ChainedWhen(_BaseWhen):
     """
@@ -1221,19 +622,12 @@ class ChainedWhen(_BaseWhen):
     `polars.when <https://docs.pola.rs/py-polars/html/reference/expressions/api/polars.when.html>`__
     """
 
-    def __init__(
-        self,
-        condition: _Condition,
-        conditions: _Conditional[_Conditions],
-        /,
-    ) -> None:
+    def __init__(self, condition: _Condition, conditions: _Conditional[_Conditions], /) -> None:
         self._condition = condition
         self._conditions = conditions
 
     def __repr__(self) -> str:
-        return (
-            f"{type(self).__name__}(\n  {self._conditions!r},\n  {self._condition!r}\n)"
-        )
+        return f'{type(self).__name__}(\n  {self._conditions!r},\n  {self._condition!r}\n)'
 
     def then(self, statement: _StatementType, /, **kwds: Any) -> Then[_Conditions]:
         """
@@ -1278,27 +672,9 @@ class ChainedWhen(_BaseWhen):
                 x="IMDB Rating:Q", y="Rotten Tomatoes Rating:Q", color=color
             )
         """
-        condition = self._when_then(statement, kwds)
-        if _is_condition_closed(condition):
-            conditions = self._conditions.copy()
-            conditions["condition"].append(condition)
-            return Then(conditions)
-        else:
-            cond = _reveal_parsed_shorthand(condition)
-            msg = (
-                f"Chained conditions cannot be mixed with field conditions.\n"
-                f"Shorthand {statement!r} expanded to {cond!r}\n\n"
-                f"Use `alt.value({statement!r})` if this is not a shorthand string."
-            )
-            raise TypeError(msg)
+        pass
 
-
-def when(
-    predicate: Optional[_PredicateType] = Undefined,
-    *more_predicates: _ComposablePredicateType,
-    empty: Optional[bool] = Undefined,
-    **constraints: _FieldEqualType,
-) -> When:
+def when(predicate: Optional[_PredicateType]=Undefined, *more_predicates: _ComposablePredicateType, empty: Optional[bool]=Undefined, **constraints: _FieldEqualType) -> When:
     """
     Start a ``when-then-otherwise`` condition.
 
@@ -1384,57 +760,16 @@ def when(
         when_verbose = alt.when(verbose_composition)
         when_concise = alt.when(Name="Name_1", Color="Green", Age=25, StartDate="2000-10-01")
     """
-    condition = _parse_when(predicate, *more_predicates, empty=empty, **constraints)
-    return When(condition)
-
-
-# ------------------------------------------------------------------------
-# Top-Level Functions
-
+    pass
 
 def value(value: Any, **kwargs: Any) -> _Value:
     """Specify a value for use in an encoding."""
-    return _Value(value=value, **kwargs)  # type: ignore
+    pass
 
+def _make_param_obj(temp_name: str, value: Optional[Any], bind: Optional[Binding], expr: Optional[str | Expr | Expression], kwds: dict[str, Any]) -> tuple[VariableParameter | TopLevelSelectionParameter | SelectionParameter, Literal['variable', 'selection']]:
+    pass
 
-def _make_param_obj(
-    temp_name: str,
-    value: Optional[Any],
-    bind: Optional[Binding],
-    expr: Optional[str | Expr | Expression],
-    kwds: dict[str, Any],
-) -> tuple[
-    VariableParameter | TopLevelSelectionParameter | SelectionParameter,
-    Literal["variable", "selection"],
-]:
-    if "select" in kwds:
-        select = kwds.pop("select")
-        param_obj: (
-            VariableParameter | TopLevelSelectionParameter | SelectionParameter
-        ) = core.SelectionParameter(
-            name=temp_name, select=select, value=value, bind=bind, **kwds
-        )
-        param_type: Literal["variable", "selection"] = "selection"
-    elif "views" in kwds:
-        param_obj = core.TopLevelSelectionParameter(name=temp_name, value=value, **kwds)
-        param_type = "selection"
-    else:
-        param_obj = core.VariableParameter(
-            name=temp_name, value=value, bind=bind, expr=expr, **kwds
-        )
-        param_type = "variable"
-
-    return param_obj, param_type
-
-
-def param(
-    name: str | None = None,
-    value: Optional[Any] = Undefined,
-    bind: Optional[Binding] = Undefined,
-    empty: Optional[bool] = Undefined,
-    expr: Optional[str | Expr | Expression] = Undefined,
-    **kwds: Any,
-) -> Parameter:
+def param(name: str | None=None, value: Optional[Any]=Undefined, bind: Optional[Binding]=Undefined, empty: Optional[bool]=Undefined, expr: Optional[str | Expr | Expression]=Undefined, **kwds: Any) -> Parameter:
     """
     Create a named parameter, see https://altair-viz.github.io/user_guide/interactions/parameters.html for examples.
 
@@ -1471,167 +806,21 @@ def param(
     parameter: Parameter
         The parameter object that can be used in chart creation.
     """
-    temp_name = "__TEMP__"
-    # Always use a string for the name
+    pass
 
-    if _init := kwds.pop("init", None):
-        utils.deprecated_warn(
-            "The 'init' argument is deprecated. Use 'value' instead.",
-            version="5.0.0",
-        )
-        if utils.is_undefined(value):
-            value = _init
+def _selection(type: Optional[SelectionType_T]=Undefined, **kwds: Any) -> Parameter:
+    pass
 
-    # Create underlying parameter object with temp_name using helper
-    param_obj, param_type = _make_param_obj(temp_name, value, bind, expr, kwds)
-
-    # Construct Parameter with temp_name and param_obj
-    parameter = Parameter(
-        name=temp_name, empty=empty, param=param_obj, param_type=param_type
-    )
-
-    # Set the final name on both Parameter and underlying param object
-    if name is not None:
-        parameter.name = str(name)
-        if parameter.param is not Undefined:
-            param_obj = t.cast(
-                "VariableParameter | TopLevelSelectionParameter | SelectionParameter",
-                parameter.param,
-            )
-            param_obj.name = str(name)
-    else:
-        # Compute hash-based name
-        hash_name = parameter._get_param_hash_name()
-        parameter.name = hash_name
-        parameter._name_is_hashed = True
-        if parameter.param is not Undefined:
-            param_obj = t.cast(
-                "VariableParameter | TopLevelSelectionParameter | SelectionParameter",
-                parameter.param,
-            )
-            param_obj.name = hash_name
-
-    return parameter
-
-
-def _selection(type: Optional[SelectionType_T] = Undefined, **kwds: Any) -> Parameter:
-    # We separate out the parameter keywords from the selection keywords
-    # param_kwds_names contains keywords that should be passed to param() function
-    # The remaining kwds are used to create the selection config (PointSelectionConfig, etc.)
-
-    param_kwds_names = {"name", "bind", "value", "empty", "init", "views"}
-    param_kwds = {key: kwds.pop(key) for key in param_kwds_names & kwds.keys()}
-
-    select: IntervalSelectionConfig | PointSelectionConfig
-    if type == "interval":
-        select = core.IntervalSelectionConfig(type=type, **kwds)
-    elif type == "point":
-        select = core.PointSelectionConfig(type=type, **kwds)
-    elif type in {"single", "multi"}:
-        select = core.PointSelectionConfig(type="point", **kwds)
-        utils.deprecated_warn(
-            "The types `single` and `multi` are now combined.",
-            version="5.0.0",
-            alternative="selection_point()",
-        )
-    else:
-        msg = """'type' must be 'point' or 'interval'"""
-        raise ValueError(msg)
-
-    # Extract all expected parameters from param_kwds and pass them as direct parameters
-    name = param_kwds.pop("name", None)
-    value = param_kwds.pop("value", Undefined)
-    bind = param_kwds.pop("bind", Undefined)
-    empty = param_kwds.pop("empty", Undefined)
-    expr = param_kwds.pop("expr", Undefined)
-    return param(
-        select=select,
-        name=name,
-        value=value,
-        bind=bind,
-        empty=empty,
-        expr=expr,
-        **param_kwds,
-    )
-
-
-@utils.deprecated(
-    version="5.0.0",
-    alternative="'selection_point()' or 'selection_interval()'",
-    message="These functions also include more helpful docstrings.",
-)
-def selection(type: Optional[SelectionType_T] = Undefined, **kwds: Any) -> Parameter:
+@utils.deprecated(version='5.0.0', alternative="'selection_point()' or 'selection_interval()'", message='These functions also include more helpful docstrings.')
+def selection(type: Optional[SelectionType_T]=Undefined, **kwds: Any) -> Parameter:
     """'selection' is deprecated use 'selection_point' or 'selection_interval' instead, depending on the type of parameter you want to create."""
-    return _selection(type=type, **kwds)
+    pass
+_SelectionPointValue: TypeAlias = 'PrimitiveValue_T | Temporal | DateTime | Sequence[Mapping[SingleDefUnitChannel_T | LiteralString, PrimitiveValue_T | Temporal | DateTime]]'
+'\nPoint selections can be initialized with a single primitive value:\n\n    import altair as alt\n\n    alt.selection_point(fields=["year"], value=1980)\n\n\nYou can also provide a sequence of mappings between ``encodings`` or ``fields`` to **values**:\n\n    alt.selection_point(\n        fields=["cylinders", "year"],\n        value=[{"cylinders": 4, "year": 1981}, {"cylinders": 8, "year": 1972}],\n    )\n'
+_SelectionIntervalValueMap: TypeAlias = Mapping[SingleDefUnitChannel_T, tuple[bool, bool] | tuple[float, float] | tuple[str, str] | tuple['Temporal | DateTime', 'Temporal | DateTime'] | Sequence[bool] | Sequence[float] | Sequence[str] | Sequence['Temporal | DateTime']]
+'\nInterval selections are initialized with a mapping between ``encodings`` to **values**:\n\n    import altair as alt\n\n    alt.selection_interval(\n        encodings=["longitude"],\n        empty=False,\n        value={"longitude": [-50, -110]},\n    )\n\nThe values specify the **start** and **end** of the interval selection.\n\nYou can use a ``tuple`` for type-checking each sequence has **two** elements:\n\n    alt.selection_interval(value={"x": (55, 160), "y": (13, 37)})\n\n\n.. note::\n\n    Unlike :func:`.selection_point()`, the use of ``None`` is not permitted.\n'
 
-
-_SelectionPointValue: TypeAlias = "PrimitiveValue_T | Temporal | DateTime | Sequence[Mapping[SingleDefUnitChannel_T | LiteralString, PrimitiveValue_T | Temporal | DateTime]]"
-"""
-Point selections can be initialized with a single primitive value:
-
-    import altair as alt
-
-    alt.selection_point(fields=["year"], value=1980)
-
-
-You can also provide a sequence of mappings between ``encodings`` or ``fields`` to **values**:
-
-    alt.selection_point(
-        fields=["cylinders", "year"],
-        value=[{"cylinders": 4, "year": 1981}, {"cylinders": 8, "year": 1972}],
-    )
-"""
-
-_SelectionIntervalValueMap: TypeAlias = Mapping[
-    SingleDefUnitChannel_T,
-    tuple[bool, bool]
-    | tuple[float, float]
-    | tuple[str, str]
-    | tuple["Temporal | DateTime", "Temporal | DateTime"]
-    | Sequence[bool]
-    | Sequence[float]
-    | Sequence[str]
-    | Sequence["Temporal | DateTime"],
-]
-"""
-Interval selections are initialized with a mapping between ``encodings`` to **values**:
-
-    import altair as alt
-
-    alt.selection_interval(
-        encodings=["longitude"],
-        empty=False,
-        value={"longitude": [-50, -110]},
-    )
-
-The values specify the **start** and **end** of the interval selection.
-
-You can use a ``tuple`` for type-checking each sequence has **two** elements:
-
-    alt.selection_interval(value={"x": (55, 160), "y": (13, 37)})
-
-
-.. note::
-
-    Unlike :func:`.selection_point()`, the use of ``None`` is not permitted.
-"""
-
-
-def selection_interval(
-    name: str | None = None,
-    value: Optional[_SelectionIntervalValueMap] = Undefined,
-    bind: Optional[Binding | str] = Undefined,
-    empty: Optional[bool] = Undefined,
-    expr: Optional[str | Expr | Expression] = Undefined,
-    encodings: Optional[Sequence[SingleDefUnitChannel_T]] = Undefined,
-    on: Optional[str | MergedStreamKwds | DerivedStreamKwds] = Undefined,
-    clear: Optional[str | bool | MergedStreamKwds | DerivedStreamKwds] = Undefined,
-    resolve: Optional[SelectionResolution_T] = Undefined,
-    mark: Optional[BrushConfig | BrushConfigKwds] = Undefined,
-    translate: Optional[str | bool] = Undefined,
-    zoom: Optional[str | bool] = Undefined,
-    **kwds: Any,
-) -> Parameter:
+def selection_interval(name: str | None=None, value: Optional[_SelectionIntervalValueMap]=Undefined, bind: Optional[Binding | str]=Undefined, empty: Optional[bool]=Undefined, expr: Optional[str | Expr | Expression]=Undefined, encodings: Optional[Sequence[SingleDefUnitChannel_T]]=Undefined, on: Optional[str | MergedStreamKwds | DerivedStreamKwds]=Undefined, clear: Optional[str | bool | MergedStreamKwds | DerivedStreamKwds]=Undefined, resolve: Optional[SelectionResolution_T]=Undefined, mark: Optional[BrushConfig | BrushConfigKwds]=Undefined, translate: Optional[str | bool]=Undefined, zoom: Optional[str | bool]=Undefined, **kwds: Any) -> Parameter:
     """
     Create an interval selection parameter. Selection parameters define data queries that are driven by direct manipulation from user input (e.g., mouse clicks or drags). Interval selection parameters are used to select a continuous range of data values on drag, whereas point selection parameters (`selection_point`) are used to select multiple discrete data values.).
 
@@ -1712,39 +901,9 @@ def selection_interval(
     parameter: Parameter
         The parameter object that can be used in chart creation.
     """
-    return _selection(
-        type="interval",
-        name=name,
-        value=value,
-        bind=bind,
-        empty=empty,
-        expr=expr,
-        encodings=encodings,
-        on=on,
-        clear=clear,
-        resolve=resolve,
-        mark=mark,
-        translate=translate,
-        zoom=zoom,
-        **kwds,
-    )
+    pass
 
-
-def selection_point(
-    name: str | None = None,
-    value: Optional[_SelectionPointValue] = Undefined,
-    bind: Optional[Binding | str] = Undefined,
-    empty: Optional[bool] = Undefined,
-    expr: Optional[str | Expr | Expression] = Undefined,
-    encodings: Optional[Sequence[SingleDefUnitChannel_T]] = Undefined,
-    fields: Optional[Sequence[str]] = Undefined,
-    on: Optional[str | MergedStreamKwds | DerivedStreamKwds] = Undefined,
-    clear: Optional[str | bool | MergedStreamKwds | DerivedStreamKwds] = Undefined,
-    resolve: Optional[SelectionResolution_T] = Undefined,
-    toggle: Optional[str | bool] = Undefined,
-    nearest: Optional[bool] = Undefined,
-    **kwds: Any,
-) -> Parameter:
+def selection_point(name: str | None=None, value: Optional[_SelectionPointValue]=Undefined, bind: Optional[Binding | str]=Undefined, empty: Optional[bool]=Undefined, expr: Optional[str | Expr | Expression]=Undefined, encodings: Optional[Sequence[SingleDefUnitChannel_T]]=Undefined, fields: Optional[Sequence[str]]=Undefined, on: Optional[str | MergedStreamKwds | DerivedStreamKwds]=Undefined, clear: Optional[str | bool | MergedStreamKwds | DerivedStreamKwds]=Undefined, resolve: Optional[SelectionResolution_T]=Undefined, toggle: Optional[str | bool]=Undefined, nearest: Optional[bool]=Undefined, **kwds: Any) -> Parameter:
     """
     Create a point selection parameter. Selection parameters define data queries that are driven by direct manipulation from user input (e.g., mouse clicks or drags). Point selection parameters are used to select multiple discrete data values; the first value is selected on click and additional values toggled on shift-click. To select a continuous range of data values on drag interval selection parameters (`selection_interval`) can be used instead.
 
@@ -1829,45 +988,19 @@ def selection_point(
     parameter: Parameter
         The parameter object that can be used in chart creation.
     """
-    return _selection(
-        type="point",
-        name=name,
-        value=value,
-        bind=bind,
-        empty=empty,
-        expr=expr,
-        encodings=encodings,
-        fields=fields,
-        on=on,
-        clear=clear,
-        resolve=resolve,
-        toggle=toggle,
-        nearest=nearest,
-        **kwds,
-    )
+    pass
 
-
-@utils.deprecated(version="5.0.0", alternative="selection_point")
+@utils.deprecated(version='5.0.0', alternative='selection_point')
 def selection_multi(**kwargs: Any) -> Parameter:
     """'selection_multi' is deprecated.  Use 'selection_point'."""
-    return _selection(type="point", **kwargs)
+    pass
 
-
-@utils.deprecated(version="5.0.0", alternative="selection_point")
+@utils.deprecated(version='5.0.0', alternative='selection_point')
 def selection_single(**kwargs: Any) -> Parameter:
     """'selection_single' is deprecated.  Use 'selection_point'."""
-    return _selection(type="point", **kwargs)
+    pass
 
-
-def binding(
-    input: str,
-    *,
-    autocomplete: Optional[str] = Undefined,
-    debounce: Optional[float] = Undefined,
-    element: Optional[str] = Undefined,
-    name: Optional[str] = Undefined,
-    placeholder: Optional[str] = Undefined,
-) -> BindInput:
+def binding(input: str, *, autocomplete: Optional[str]=Undefined, debounce: Optional[float]=Undefined, element: Optional[str]=Undefined, name: Optional[str]=Undefined, placeholder: Optional[str]=Undefined) -> BindInput:
     """
     A generic binding.
 
@@ -1894,80 +1027,45 @@ def binding(
     placeholder : str
         Text that appears in the form control when it has no value set.
     """
-    return core.BindInput(
-        autocomplete=autocomplete,
-        debounce=debounce,
-        element=element,
-        input=input,
-        name=name,
-        placeholder=placeholder,
-    )
-
+    pass
 
 @utils.use_signature_func(core.BindCheckbox)
 def binding_checkbox(**kwargs: Any) -> BindCheckbox:
     """A checkbox binding."""
-    return core.BindCheckbox(input="checkbox", **kwargs)
-
+    pass
 
 @utils.use_signature_func(core.BindRadioSelect)
 def binding_radio(**kwargs: Any) -> BindRadioSelect:
     """A radio button binding."""
-    return core.BindRadioSelect(input="radio", **kwargs)
-
+    pass
 
 @utils.use_signature_func(core.BindRadioSelect)
 def binding_select(**kwargs: Any) -> BindRadioSelect:
     """A select binding."""
-    return core.BindRadioSelect(input="select", **kwargs)
-
+    pass
 
 @utils.use_signature_func(core.BindRange)
 def binding_range(**kwargs: Any) -> BindRange:
     """A range binding."""
-    return core.BindRange(input="range", **kwargs)
+    pass
 
+@overload
+def condition(predicate: _PredicateType, if_true: _StatementType, if_false: _TSchemaBase, *, empty: Optional[bool]=..., **kwargs: Any) -> _TSchemaBase:
+    pass
 
 @overload
-def condition(
-    predicate: _PredicateType,
-    if_true: _StatementType,
-    if_false: _TSchemaBase,
-    *,
-    empty: Optional[bool] = ...,
-    **kwargs: Any,
-) -> _TSchemaBase: ...
+def condition(predicate: _PredicateType, if_true: Map | SchemaBase, if_false: Map | str, *, empty: Optional[bool]=..., **kwargs: Any) -> _Conditional[_Condition]:
+    pass
+
 @overload
-def condition(
-    predicate: _PredicateType,
-    if_true: Map | SchemaBase,
-    if_false: Map | str,
-    *,
-    empty: Optional[bool] = ...,
-    **kwargs: Any,
-) -> _Conditional[_Condition]: ...
+def condition(predicate: _PredicateType, if_true: Map | str, if_false: Map, *, empty: Optional[bool]=..., **kwargs: Any) -> _Conditional[_Condition]:
+    pass
+
 @overload
-def condition(
-    predicate: _PredicateType,
-    if_true: Map | str,
-    if_false: Map,
-    *,
-    empty: Optional[bool] = ...,
-    **kwargs: Any,
-) -> _Conditional[_Condition]: ...
-@overload
-def condition(
-    predicate: _PredicateType, if_true: str, if_false: str, **kwargs: Any
-) -> Never: ...
-# TODO: update the docstring
-def condition(
-    predicate: _PredicateType,
-    if_true: _StatementType,
-    if_false: _StatementType,
-    *,
-    empty: Optional[bool] = Undefined,
-    **kwargs: Any,
-) -> SchemaBase | _Conditional[_Condition]:
+def condition(predicate: _PredicateType, if_true: str, if_false: str, **kwargs: Any) -> Never:
+    pass
+
+def condition(predicate: _PredicateType, if_true: _StatementType, if_false: _StatementType, *, empty: Optional[bool]=Undefined, **kwargs: Any) -> SchemaBase | _Conditional[_Condition]:
     """
     A conditional attribute or encoding.
 
@@ -1995,17 +1093,9 @@ def condition(
     spec: dict or VegaLiteSchema
         the spec that describes the condition
     """
-    condition = _predicate_to_condition(predicate, empty=empty)
-    return _condition_to_selection(condition, if_true, if_false, **kwargs)
+    pass
 
-
-# --------------------------------------------------------------------
-# Top-level objects
-
-
-def _top_schema_base(  # noqa: ANN202
-    obj: Any, /
-):  # -> <subclass of SchemaBase and TopLevelMixin>
+def _top_schema_base(obj: Any, /):
     """
     Enforces an intersection type w/ `SchemaBase` & `TopLevelMixin` objects.
 
@@ -2021,34 +1111,14 @@ def _top_schema_base(  # noqa: ANN202
     - However it is required at runtime for any cases that use `super(..., copy)`.
     - The inferred type **is** used statically **outside** of this function.
     """
-    if (isinstance(obj, SchemaBase) and isinstance(obj, TopLevelMixin)) or (
-        not TYPE_CHECKING
-        and (
-            isinstance(obj, super)
-            and issubclass(obj.__self_class__, SchemaBase)
-            and obj.__thisclass__ is TopLevelMixin
-        )
-    ):
-        return obj
-    else:
-        msg = f"{type(obj).__name__!r} does not derive from {SchemaBase.__name__!r}"
-        raise TypeError(msg)
-
+    pass
 
 class TopLevelMixin(mixins.ConfigMethodMixin):
     """Mixin for top-level chart objects such as Chart, LayeredChart, etc."""
-
     _class_is_valid_at_instantiation: bool = False
     data: Any
 
-    def to_dict(  # noqa: C901
-        self,
-        validate: bool = True,
-        *,
-        format: Literal["vega-lite", "vega"] = "vega-lite",
-        ignore: list[str] | None = None,
-        context: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
+    def to_dict(self, validate: bool=True, *, format: Literal['vega-lite', 'vega']='vega-lite', ignore: list[str] | None=None, context: dict[str, Any] | None=None) -> dict[str, Any]:
         """
         Convert the chart to a dictionary suitable for JSON export.
 
@@ -2075,99 +1145,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         - ``ignore``, ``context`` are usually not needed to be specified as a user.
         - *Technical*: ``ignore`` will **not** be passed to child :meth:`.to_dict()`.
         """
-        # Validate format
-        if format not in {"vega-lite", "vega"}:
-            msg = f'The format argument must be either "vega-lite" or "vega". Received {format!r}'
-            raise ValueError(msg)
+        pass
 
-        # We make use of three context markers:
-        # - 'data' points to the data that should be referenced for column type
-        #   inference.
-        # - 'top_level' is a boolean flag that is assumed to be true; if it's
-        #   true then a "$schema" arg is added to the dict.
-        # - 'datasets' is a dict of named datasets that should be inserted
-        #   in the top-level object
-        # - 'pre_transform' whether data transformations should be pre-evaluated
-        #   if the current data transformer supports it (currently only used when
-        #   the "vegafusion" transformer is enabled)
-
-        # note: not a deep copy because we want datasets and data arguments to
-        # be passed by reference
-        context = context.copy() if context else {}
-        context.setdefault("datasets", {})
-        is_top_level = context.get("top_level", True)
-
-        copy = _top_schema_base(self).copy(deep=False)
-        original_data = getattr(copy, "data", Undefined)
-        if not utils.is_undefined(original_data):
-            try:
-                data = nw.from_native(original_data, eager_or_interchange_only=True)
-            except TypeError:
-                # Non-narwhalifiable type supported by Altair, such as dict
-                data = original_data
-            copy.data = _prepare_data(data, context)
-            context["data"] = data
-
-        # remaining to_dict calls are not at top level
-        context["top_level"] = False
-
-        vegalite_spec: Any = _top_schema_base(super(TopLevelMixin, copy)).to_dict(
-            validate=validate, ignore=ignore, context=dict(context, pre_transform=False)
-        )
-
-        # TODO: following entries are added after validation. Should they be validated?
-        if is_top_level:
-            # since this is top-level we add $schema if it's missing
-            if "$schema" not in vegalite_spec:
-                vegalite_spec["$schema"] = SCHEMA_URL
-
-            if func := theme.get():
-                vegalite_spec = utils.update_nested(func(), vegalite_spec, copy=True)
-            else:
-                msg = (
-                    f"Expected a theme to be set but got {None!r}.\n"
-                    f"Call `themes.enable('default')` to reset the `ThemeRegistry`."
-                )
-                raise TypeError(msg)
-
-            # update datasets
-            if context["datasets"]:
-                vegalite_spec.setdefault("datasets", {}).update(context["datasets"])
-
-        if context.get("pre_transform", True) and _using_vegafusion():
-            if format == "vega-lite":
-                msg = (
-                    'When the "vegafusion" data transformer is enabled, the \n'
-                    "to_dict() and to_json() chart methods must be called with "
-                    'format="vega". \n'
-                    "For example: \n"
-                    '    >>> chart.to_dict(format="vega")\n'
-                    '    >>> chart.to_json(format="vega")'
-                )
-                raise ValueError(msg)
-            else:
-                return _compile_with_vegafusion(vegalite_spec)
-        elif format == "vega":
-            plugin = vegalite_compilers.get()
-            if plugin is None:
-                msg = "No active vega-lite compiler plugin found"
-                raise ValueError(msg)
-            return plugin(vegalite_spec)
-        else:
-            return vegalite_spec
-
-    def to_json(
-        self,
-        validate: bool = True,
-        indent: int | str | None = 2,
-        sort_keys: bool = True,
-        *,
-        format: Literal["vega-lite", "vega"] = "vega-lite",
-        ignore: list[str] | None = None,
-        context: dict[str, Any] | None = None,
-        ensure_ascii: bool = False,
-        **kwargs: Any,
-    ) -> str:
+    def to_json(self, validate: bool=True, indent: int | str | None=2, sort_keys: bool=True, *, format: Literal['vega-lite', 'vega']='vega-lite', ignore: list[str] | None=None, context: dict[str, Any] | None=None, ensure_ascii: bool=False, **kwargs: Any) -> str:
         """
         Convert a chart to a JSON string.
 
@@ -2203,32 +1183,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         - ``ignore``, ``context`` are usually not needed to be specified as a user.
         - *Technical*: ``ignore`` will **not** be passed to child :meth:`.to_dict()`.
         """
-        if ignore is None:
-            ignore = []
-        if context is None:
-            context = {}
-        spec = self.to_dict(
-            validate=validate, format=format, ignore=ignore, context=context
-        )
-        return json.dumps(
-            spec,
-            indent=indent,
-            sort_keys=sort_keys,
-            ensure_ascii=ensure_ascii,
-            **kwargs,
-        )
+        pass
 
-    def to_html(
-        self,
-        base_url: str = "https://cdn.jsdelivr.net/npm",
-        output_div: str = "vis",
-        embed_options: dict[str, Any] | None = None,
-        json_kwds: dict[str, Any] | None = None,
-        fullhtml: bool = True,
-        requirejs: bool = False,
-        inline: bool = False,
-        **kwargs: Any,
-    ) -> str:
+    def to_html(self, base_url: str='https://cdn.jsdelivr.net/npm', output_div: str='vis', embed_options: dict[str, Any] | None=None, json_kwds: dict[str, Any] | None=None, fullhtml: bool=True, requirejs: bool=False, inline: bool=False, **kwargs: Any) -> str:
         """
         Embed a Vega/Vega-Lite spec into an HTML page.
 
@@ -2263,24 +1220,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         output : string
             an HTML string for rendering the chart.
         """
-        if inline:
-            kwargs["template"] = "inline"
-        return utils.spec_to_html(
-            self.to_dict(),
-            mode="vega-lite",
-            vegalite_version=VEGALITE_VERSION,
-            vegaembed_version=VEGAEMBED_VERSION,
-            vega_version=VEGA_VERSION,
-            base_url=base_url,
-            output_div=output_div,
-            embed_options=embed_options,
-            json_kwds=json_kwds,
-            fullhtml=fullhtml,
-            requirejs=requirejs,
-            **kwargs,
-        )
+        pass
 
-    def to_url(self, *, fullscreen: bool = False, validate: bool = True) -> str:
+    def to_url(self, *, fullscreen: bool=False, validate: bool=True) -> str:
         """
         Convert a chart to a URL that opens the chart specification in the Vega chart editor.
 
@@ -2295,19 +1237,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         validate : boolean
             If True, then validate the input against the schema.
         """
-        from altair.utils._importers import import_vl_convert
+        pass
 
-        vlc = import_vl_convert()
-        if _using_vegafusion():
-            return vlc.vega_to_url(
-                self.to_dict(format="vega", validate=validate), fullscreen=fullscreen
-            )
-        else:
-            return vlc.vegalite_to_url(
-                self.to_dict(validate=validate), fullscreen=fullscreen
-            )
-
-    def open_editor(self, *, fullscreen: bool = False, validate: bool = True) -> None:
+    def open_editor(self, *, fullscreen: bool=False, validate: bool=True) -> None:
         """
         Opens the chart specification in the Vega chart editor using the default browser.
 
@@ -2318,26 +1250,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         validate : boolean
             If True, then validate the input against the schema.
         """
-        import webbrowser
+        pass
 
-        webbrowser.open(self.to_url(fullscreen=fullscreen, validate=validate))
-
-    def save(
-        self,
-        fp: str | Path | IO[Any],
-        format: Literal["json", "html", "png", "svg", "pdf"] | None = None,
-        override_data_transformer: bool = True,
-        scale_factor: float = 1.0,
-        mode: str | None = None,
-        vegalite_version: str = VEGALITE_VERSION,
-        vega_version: str = VEGA_VERSION,
-        vegaembed_version: str = VEGAEMBED_VERSION,
-        embed_options: dict[str, Any] | None = None,
-        json_kwds: dict[str, Any] | None = None,
-        engine: str | None = None,
-        inline: bool = False,
-        **kwargs: Any,
-    ) -> None:
+    def save(self, fp: str | Path | IO[Any], format: Literal['json', 'html', 'png', 'svg', 'pdf'] | None=None, override_data_transformer: bool=True, scale_factor: float=1.0, mode: str | None=None, vegalite_version: str=VEGALITE_VERSION, vega_version: str=VEGA_VERSION, vegaembed_version: str=VEGAEMBED_VERSION, embed_options: dict[str, Any] | None=None, json_kwds: dict[str, Any] | None=None, engine: str | None=None, inline: bool=False, **kwargs: Any) -> None:
         """
         Save a chart to file in a variety of formats.
 
@@ -2384,77 +1299,33 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         **kwargs :
             additional kwargs passed to spec_to_mimebundle.
         """
-        if _ := kwargs.pop("webdriver", None):
-            utils.deprecated_warn(
-                "The webdriver argument is not relevant for the new vl-convert engine which replaced altair_saver. "
-                "The argument will be removed in a future release.",
-                version="5.0.0",
-            )
+        pass
 
-        from altair.utils.save import save
-
-        kwds: dict[str, Any] = dict(
-            chart=self,
-            fp=fp,
-            format=format,
-            scale_factor=scale_factor,
-            mode=mode,
-            vegalite_version=vegalite_version,
-            vega_version=vega_version,
-            vegaembed_version=vegaembed_version,
-            embed_options=embed_options,
-            json_kwds=json_kwds,
-            engine=engine,
-            inline=inline,
-            **kwargs,
-        )
-
-        # By default we override the data transformer. This makes it so
-        # that save() will succeed even for large datasets that would
-        # normally trigger a MaxRowsError
-        if override_data_transformer:
-            with data_transformers.disable_max_rows():
-                save(**kwds)
-        else:
-            save(**kwds)
-
-    # Fallback for when rendering fails; the full repr is too long to be
-    # useful in nearly all cases.
     def __repr__(self) -> str:
-        return f"alt.{self.__class__.__name__}(...)"
+        return f'alt.{self.__class__.__name__}(...)'
 
-    # Layering and stacking
     def __add__(self, other: ChartType) -> LayerChart | FacetChart:
         if not is_chart_type(other):
-            msg = "Only Chart objects can be layered."
+            msg = 'Only Chart objects can be layered.'
             raise ValueError(msg)
-        return layer(t.cast("ChartType", self), other)
+        return layer(t.cast('ChartType', self), other)
 
     def __and__(self, other: ChartType) -> VConcatChart:
         if not is_chart_type(other):
-            msg = "Only Chart objects can be concatenated."
+            msg = 'Only Chart objects can be concatenated.'
             raise ValueError(msg)
-        # Too difficult to type check this
-        return vconcat(t.cast("ChartType", self), other)
+        return vconcat(t.cast('ChartType', self), other)
 
     def __or__(self, other: ChartType) -> HConcatChart | ConcatChart:
         if not is_chart_type(other):
-            msg = "Only Chart objects can be concatenated."
+            msg = 'Only Chart objects can be concatenated.'
             raise ValueError(msg)
         elif isinstance(self, ConcatChart):
             return concat(self, other)
         else:
-            return hconcat(t.cast("ChartType", self), other)
+            return hconcat(t.cast('ChartType', self), other)
 
-    def repeat(
-        self,
-        repeat: Optional[list[str]] = Undefined,
-        row: Optional[list[str]] = Undefined,
-        column: Optional[list[str]] = Undefined,
-        layer: Optional[list[str]] = Undefined,
-        columns: Optional[int] = Undefined,
-        **kwargs: Any,
-    ) -> RepeatChart:
+    def repeat(self, repeat: Optional[list[str]]=Undefined, row: Optional[list[str]]=Undefined, column: Optional[list[str]]=Undefined, layer: Optional[list[str]]=Undefined, columns: Optional[int]=Undefined, **kwargs: Any) -> RepeatChart:
         """
         Return a RepeatChart built from the chart.
 
@@ -2484,29 +1355,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         chart : RepeatChart
             a repeated chart.
         """
-        repeat_specified = repeat is not Undefined
-        rowcol_specified = row is not Undefined or column is not Undefined
-        layer_specified = layer is not Undefined
-
-        if repeat_specified and rowcol_specified:
-            msg = "repeat argument cannot be combined with row/column argument."
-            raise ValueError(msg)
-        elif repeat_specified and layer_specified:
-            msg = "repeat argument cannot be combined with layer argument."
-            raise ValueError(msg)
-
-        repeat_arg: list[str] | LayerRepeatMapping | RepeatMapping
-        if repeat_specified:
-            assert isinstance(repeat, list)
-            repeat_arg = repeat
-        elif layer_specified:
-            repeat_arg = core.LayerRepeatMapping(layer=layer, row=row, column=column)
-        else:
-            repeat_arg = core.RepeatMapping(row=row, column=column)
-
-        return RepeatChart(
-            spec=t.cast("ChartType", self), repeat=repeat_arg, columns=columns, **kwargs
-        )
+        pass
 
     def properties(self, **kwargs: Any) -> Self:
         """
@@ -2514,50 +1363,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
         Argument names and types are the same as class initialization.
         """
-        copy = _top_schema_base(self).copy(deep=False)
-        for key, val in kwargs.items():
-            if key == "selection" and isinstance(val, Parameter):
-                # TODO: Can this be removed
-                # For backward compatibility with old selection interface.
-                setattr(copy, key, {val.name: val.selection})
-            else:
-                # Don't validate data, because it hasn't been processed.
-                if key != "data":
-                    _top_schema_base(self).validate_property(key, val)
-                setattr(copy, key, val)
-        return t.cast("Self", copy)
+        pass
 
-    def project(
-        self,
-        type: Optional[
-            ProjectionType_T | ProjectionType | ExprRef | Parameter
-        ] = Undefined,
-        center: Optional[list[float] | Vector2number | ExprRef | Parameter] = Undefined,
-        clipAngle: Optional[float | ExprRef | Parameter] = Undefined,
-        clipExtent: Optional[
-            list[list[float]] | Vector2Vector2number | ExprRef | Parameter
-        ] = Undefined,
-        coefficient: Optional[float | ExprRef | Parameter] = Undefined,
-        distance: Optional[float | ExprRef | Parameter] = Undefined,
-        fraction: Optional[float | ExprRef | Parameter] = Undefined,
-        lobes: Optional[float | ExprRef | Parameter] = Undefined,
-        parallel: Optional[float | ExprRef | Parameter] = Undefined,
-        precision: Optional[float | ExprRef | Parameter] = Undefined,
-        radius: Optional[float | ExprRef | Parameter] = Undefined,
-        ratio: Optional[float | ExprRef | Parameter] = Undefined,
-        reflectX: Optional[bool | ExprRef | Parameter] = Undefined,
-        reflectY: Optional[bool | ExprRef | Parameter] = Undefined,
-        rotate: Optional[
-            list[float] | Vector2number | Vector3number | ExprRef | Parameter
-        ] = Undefined,
-        scale: Optional[float | ExprRef | Parameter] = Undefined,
-        spacing: Optional[float | Vector2number | ExprRef | Parameter] = Undefined,
-        tilt: Optional[float | ExprRef | Parameter] = Undefined,
-        translate: Optional[
-            list[float] | Vector2number | ExprRef | Parameter
-        ] = Undefined,
-        **kwds: Any,
-    ) -> Self:
+    def project(self, type: Optional[ProjectionType_T | ProjectionType | ExprRef | Parameter]=Undefined, center: Optional[list[float] | Vector2number | ExprRef | Parameter]=Undefined, clipAngle: Optional[float | ExprRef | Parameter]=Undefined, clipExtent: Optional[list[list[float]] | Vector2Vector2number | ExprRef | Parameter]=Undefined, coefficient: Optional[float | ExprRef | Parameter]=Undefined, distance: Optional[float | ExprRef | Parameter]=Undefined, fraction: Optional[float | ExprRef | Parameter]=Undefined, lobes: Optional[float | ExprRef | Parameter]=Undefined, parallel: Optional[float | ExprRef | Parameter]=Undefined, precision: Optional[float | ExprRef | Parameter]=Undefined, radius: Optional[float | ExprRef | Parameter]=Undefined, ratio: Optional[float | ExprRef | Parameter]=Undefined, reflectX: Optional[bool | ExprRef | Parameter]=Undefined, reflectY: Optional[bool | ExprRef | Parameter]=Undefined, rotate: Optional[list[float] | Vector2number | Vector3number | ExprRef | Parameter]=Undefined, scale: Optional[float | ExprRef | Parameter]=Undefined, spacing: Optional[float | Vector2number | ExprRef | Parameter]=Undefined, tilt: Optional[float | ExprRef | Parameter]=Undefined, translate: Optional[list[float] | Vector2number | ExprRef | Parameter]=Undefined, **kwds: Any) -> Self:
         """
         Add a geographic projection to the chart.
 
@@ -2656,44 +1464,13 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             overriding automatic fitting.
 
         """
-        projection = core.Projection(
-            center=center,
-            clipAngle=clipAngle,
-            clipExtent=clipExtent,
-            coefficient=coefficient,
-            distance=distance,
-            fraction=fraction,
-            lobes=lobes,
-            parallel=parallel,
-            precision=precision,
-            radius=radius,
-            ratio=ratio,
-            reflectX=reflectX,
-            reflectY=reflectY,
-            rotate=rotate,
-            scale=scale,
-            spacing=spacing,
-            tilt=tilt,
-            translate=translate,
-            type=type,
-            **kwds,
-        )
-        return self.properties(projection=projection)
+        pass
 
     def _add_transform(self, *transforms: Transform) -> Self:
         """Copy the chart and add specified transforms to chart.transform."""
-        copy = _top_schema_base(self).copy(deep=["transform"])
-        if copy.transform is Undefined:
-            copy.transform = []
-        copy.transform.extend(transforms)
-        return t.cast("Self", copy)
+        pass
 
-    def transform_aggregate(
-        self,
-        aggregate: Optional[list[AggregatedFieldDef]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        **kwds: dict[str, Any] | str,
-    ) -> Self:
+    def transform_aggregate(self, aggregate: Optional[list[AggregatedFieldDef]]=Undefined, groupby: Optional[list[str | FieldName]]=Undefined, **kwds: dict[str, Any] | str) -> Self:
         """
         Add an :class:`AggregateTransform` to the schema.
 
@@ -2751,28 +1528,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         alt.AggregateTransform : underlying transform object
 
         """
-        if aggregate is Undefined:
-            aggregate = []
-        for key, val in kwds.items():
-            parsed = utils.parse_shorthand(val)
-            dct = {
-                "as": key,
-                "field": parsed.get("field", Undefined),
-                "op": parsed.get("aggregate", Undefined),
-            }
-            assert isinstance(aggregate, list)
-            aggregate.append(core.AggregatedFieldDef(**dct))
-        return self._add_transform(
-            core.AggregateTransform(aggregate=aggregate, groupby=groupby)
-        )
+        pass
 
-    def transform_bin(
-        self,
-        as_: Optional[str | FieldName | list[str | FieldName]] = Undefined,
-        field: Optional[str | FieldName] = Undefined,
-        bin: Literal[True] | BinParams = True,
-        **kwargs: Any,
-    ) -> Self:
+    def transform_bin(self, as_: Optional[str | FieldName | list[str | FieldName]]=Undefined, field: Optional[str | FieldName]=Undefined, bin: Literal[True] | BinParams=True, **kwargs: Any) -> Self:
         """
         Add a :class:`BinTransform` to the schema.
 
@@ -2817,21 +1575,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         alt.BinTransform : underlying transform object
 
         """
-        if as_ is not Undefined:
-            if "as" in kwargs:
-                msg = "transform_bin: both 'as_' and 'as' passed as arguments."
-                raise ValueError(msg)
-            kwargs["as"] = as_
-        kwargs["bin"] = bin
-        kwargs["field"] = field
-        return self._add_transform(core.BinTransform(**kwargs))
+        pass
 
-    def transform_calculate(
-        self,
-        as_: Optional[str | FieldName] = Undefined,
-        calculate: Optional[str | Expr | Expression] = Undefined,
-        **kwargs: str | Expr | Expression,
-    ) -> Self:
+    def transform_calculate(self, as_: Optional[str | FieldName]=Undefined, calculate: Optional[str | Expr | Expression]=Undefined, **kwargs: str | Expr | Expression) -> Self:
         """
         Add a :class:`CalculateTransform` to the schema.
 
@@ -2879,36 +1625,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.CalculateTransform : underlying transform object
         """
-        calc_as: Optional[str | FieldName | Expr | Expression]
-        if as_ is Undefined:
-            calc_as = kwargs.pop("as", Undefined)
-        elif "as" in kwargs:
-            msg = "transform_calculate: both 'as_' and 'as' passed as arguments."
-            raise ValueError(msg)
-        else:
-            calc_as = as_
-        if calc_as is not Undefined or calculate is not Undefined:
-            dct: dict[str, Any] = {"as": calc_as, "calculate": calculate}
-            self = self._add_transform(core.CalculateTransform(**dct))
-        for a, calculate in kwargs.items():
-            dct = {"as": a, "calculate": calculate}
-            self = self._add_transform(core.CalculateTransform(**dct))
-        return self
+        pass
 
-    def transform_density(
-        self,
-        density: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
-        bandwidth: Optional[float] = Undefined,
-        counts: Optional[bool] = Undefined,
-        cumulative: Optional[bool] = Undefined,
-        extent: Optional[list[float]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        maxsteps: Optional[int] = Undefined,
-        minsteps: Optional[int] = Undefined,
-        steps: Optional[int] = Undefined,
-        resolve: Optional[ResolveMode_T] = Undefined,
-    ) -> Self:
+    def transform_density(self, density: str | FieldName, as_: Optional[list[str | FieldName]]=Undefined, bandwidth: Optional[float]=Undefined, counts: Optional[bool]=Undefined, cumulative: Optional[bool]=Undefined, extent: Optional[list[float]]=Undefined, groupby: Optional[list[str | FieldName]]=Undefined, maxsteps: Optional[int]=Undefined, minsteps: Optional[int]=Undefined, steps: Optional[int]=Undefined, resolve: Optional[ResolveMode_T]=Undefined) -> Self:
         """
         Add a :class:`DensityTransform` to the spec.
 
@@ -2957,32 +1676,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
             **Default value:** ``"shared"``
         """
-        return self._add_transform(
-            core.DensityTransform(
-                density=density,
-                bandwidth=bandwidth,
-                counts=counts,
-                cumulative=cumulative,
-                extent=extent,
-                groupby=groupby,
-                maxsteps=maxsteps,
-                minsteps=minsteps,
-                steps=steps,
-                resolve=resolve,
-                **{"as": as_},
-            )
-        )
+        pass
 
-    def transform_impute(
-        self,
-        impute: str | FieldName,
-        key: str | FieldName,
-        frame: Optional[list[int | None]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        keyvals: Optional[list[Any] | ImputeSequence] = Undefined,
-        method: Optional[ImputeMethod_T | ImputeMethod] = Undefined,
-        value: Optional[Any] = Undefined,
-    ) -> Self:
+    def transform_impute(self, impute: str | FieldName, key: str | FieldName, frame: Optional[list[int | None]]=Undefined, groupby: Optional[list[str | FieldName]]=Undefined, keyvals: Optional[list[Any] | ImputeSequence]=Undefined, method: Optional[ImputeMethod_T | ImputeMethod]=Undefined, value: Optional[Any]=Undefined) -> Self:
         """
         Add an :class:`ImputeTransform` to the schema.
 
@@ -3031,24 +1727,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.ImputeTransform : underlying transform object
         """
-        return self._add_transform(
-            core.ImputeTransform(
-                impute=impute,
-                key=key,
-                frame=frame,
-                groupby=groupby,
-                keyvals=keyvals,
-                method=method,
-                value=value,
-            )
-        )
+        pass
 
-    def transform_joinaggregate(
-        self,
-        joinaggregate: Optional[list[JoinAggregateFieldDef]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        **kwargs: str,
-    ) -> Self:
+    def transform_joinaggregate(self, joinaggregate: Optional[list[JoinAggregateFieldDef]]=Undefined, groupby: Optional[list[str | FieldName]]=Undefined, **kwargs: str) -> Self:
         """
         Add a :class:`JoinAggregateTransform` to the schema.
 
@@ -3084,24 +1765,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.JoinAggregateTransform : underlying transform object
         """
-        if joinaggregate is Undefined:
-            joinaggregate = []
-        for key, val in kwargs.items():
-            parsed = utils.parse_shorthand(val)
-            dct = {
-                "as": key,
-                "field": parsed.get("field", Undefined),
-                "op": parsed.get("aggregate", Undefined),
-            }
-            assert isinstance(joinaggregate, list)
-            joinaggregate.append(core.JoinAggregateFieldDef(**dct))
-        return self._add_transform(
-            core.JoinAggregateTransform(joinaggregate=joinaggregate, groupby=groupby)
-        )
+        pass
 
-    def transform_extent(
-        self, extent: str | FieldName, param: str | ParameterName
-    ) -> Self:
+    def transform_extent(self, extent: str | FieldName, param: str | ParameterName) -> Self:
         """
         Add a :class:`ExtentTransform` to the spec.
 
@@ -3118,15 +1784,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         self : Chart object
             returns chart to allow for chaining
         """
-        return self._add_transform(core.ExtentTransform(extent=extent, param=param))
+        pass
 
-    def transform_filter(
-        self,
-        predicate: Optional[_PredicateType] = Undefined,
-        *more_predicates: _ComposablePredicateType,
-        empty: Optional[bool] = Undefined,
-        **constraints: _FieldEqualType,
-    ) -> Self:
+    def transform_filter(self, predicate: Optional[_PredicateType]=Undefined, *more_predicates: _ComposablePredicateType, empty: Optional[bool]=Undefined, **constraints: _FieldEqualType) -> Self:
         """
         Add a :class:`FilterTransform` to the spec.
 
@@ -3214,25 +1874,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             verbose_composition = chart.transform_filter((datum.year == 2000) & (datum.sex == 1))
             chart.transform_filter(year=2000, sex=1)
         """
-        if depr_filter := t.cast("Any", constraints.pop("filter", None)):
-            utils.deprecated_warn(
-                "Passing `filter` as a keyword is ambiguous.\n\n"
-                "Use a positional argument for `<5.5.0` behavior.\n"
-                "Or, `alt.datum['filter'] == ...` if referring to a column named 'filter'.",
-                version="5.5.0",
-            )
-            if utils.is_undefined(predicate):
-                predicate = depr_filter
-            else:
-                more_predicates = *more_predicates, depr_filter
-        cond = _parse_when(predicate, *more_predicates, empty=empty, **constraints)
-        return self._add_transform(core.FilterTransform(filter=cond.get("test", cond)))
+        pass
 
-    def transform_flatten(
-        self,
-        flatten: list[str | FieldName],
-        as_: Optional[list[str | FieldName]] = Undefined,
-    ) -> Self:
+    def transform_flatten(self, flatten: list[str | FieldName], as_: Optional[list[str | FieldName]]=Undefined) -> Self:
         """
         Add a :class:`FlattenTransform` to the schema.
 
@@ -3257,15 +1901,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.FlattenTransform : underlying transform object
         """
-        return self._add_transform(
-            core.FlattenTransform(flatten=flatten, **{"as": as_})
-        )
+        pass
 
-    def transform_fold(
-        self,
-        fold: list[str | FieldName],
-        as_: Optional[list[str | FieldName]] = Undefined,
-    ) -> Self:
+    def transform_fold(self, fold: list[str | FieldName], as_: Optional[list[str | FieldName]]=Undefined) -> Self:
         """
         Add a :class:`FoldTransform` to the spec.
 
@@ -3287,16 +1925,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         Chart.transform_pivot : pivot transform - opposite of fold.
         alt.FoldTransform : underlying transform object
         """
-        return self._add_transform(core.FoldTransform(fold=fold, **{"as": as_}))
+        pass
 
-    def transform_loess(
-        self,
-        on: str | FieldName,
-        loess: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
-        bandwidth: Optional[float] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-    ) -> Self:
+    def transform_loess(self, on: str | FieldName, loess: str | FieldName, as_: Optional[list[str | FieldName]]=Undefined, bandwidth: Optional[float]=Undefined, groupby: Optional[list[str | FieldName]]=Undefined) -> Self:
         """
         Add a :class:`LoessTransform` to the spec.
 
@@ -3326,20 +1957,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         Chart.transform_regression: regression transform
         alt.LoessTransform : underlying transform object
         """
-        return self._add_transform(
-            core.LoessTransform(
-                loess=loess, on=on, bandwidth=bandwidth, groupby=groupby, **{"as": as_}
-            )
-        )
+        pass
 
-    def transform_lookup(
-        self,
-        lookup: Optional[str] = Undefined,
-        from_: Optional[LookupData | LookupSelection] = Undefined,
-        as_: Optional[str | FieldName | list[str | FieldName]] = Undefined,
-        default: Optional[str] = Undefined,
-        **kwargs: Any,
-    ) -> Self:
+    def transform_lookup(self, lookup: Optional[str]=Undefined, from_: Optional[LookupData | LookupSelection]=Undefined, as_: Optional[str | FieldName | list[str | FieldName]]=Undefined, default: Optional[str]=Undefined, **kwargs: Any) -> Self:
         """
         Add a :class:`DataLookupTransform` or :class:`SelectionLookupTransform` to the chart.
 
@@ -3372,28 +1992,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         alt.DataLookupTransform : underlying transform object
         alt.SelectionLookupTransform : underlying transform object
         """
-        if as_ is not Undefined:
-            if "as" in kwargs:
-                msg = "transform_lookup: both 'as_' and 'as' passed as arguments."
-                raise ValueError(msg)
-            kwargs["as"] = as_
-        if from_ is not Undefined:
-            if "from" in kwargs:
-                msg = "transform_lookup: both 'from_' and 'from' passed as arguments."
-                raise ValueError(msg)
-            kwargs["from"] = from_
-        kwargs["lookup"] = lookup
-        kwargs["default"] = default
-        return self._add_transform(core.LookupTransform(**kwargs))
+        pass
 
-    def transform_pivot(
-        self,
-        pivot: str | FieldName,
-        value: str | FieldName,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        limit: Optional[int] = Undefined,
-        op: Optional[AggregateOp_T | AggregateOp] = Undefined,
-    ) -> Self:
+    def transform_pivot(self, pivot: str | FieldName, value: str | FieldName, groupby: Optional[list[str | FieldName]]=Undefined, limit: Optional[int]=Undefined, op: Optional[AggregateOp_T | AggregateOp]=Undefined) -> Self:
         """
         Add a :class:`PivotTransform` to the chart.
 
@@ -3427,20 +2028,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         Chart.transform_fold : fold transform - opposite of pivot.
         alt.PivotTransform : underlying transform object
         """
-        return self._add_transform(
-            core.PivotTransform(
-                pivot=pivot, value=value, groupby=groupby, limit=limit, op=op
-            )
-        )
+        pass
 
-    def transform_quantile(
-        self,
-        quantile: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        probs: Optional[list[float]] = Undefined,
-        step: Optional[float] = Undefined,
-    ) -> Self:
+    def transform_quantile(self, quantile: str | FieldName, as_: Optional[list[str | FieldName]]=Undefined, groupby: Optional[list[str | FieldName]]=Undefined, probs: Optional[list[float]]=Undefined, step: Optional[float]=Undefined) -> Self:
         """
         Add a :class:`QuantileTransform` to the chart.
 
@@ -3470,29 +2060,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.QuantileTransform : underlying transform object
         """
-        return self._add_transform(
-            core.QuantileTransform(
-                quantile=quantile,
-                groupby=groupby,
-                probs=probs,
-                step=step,
-                **{"as": as_},
-            )
-        )
+        pass
 
-    def transform_regression(
-        self,
-        on: str | FieldName,
-        regression: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
-        extent: Optional[list[float]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        method: Optional[
-            Literal["linear", "log", "exp", "pow", "quad", "poly"]
-        ] = Undefined,
-        order: Optional[int] = Undefined,
-        params: Optional[bool] = Undefined,
-    ) -> Self:
+    def transform_regression(self, on: str | FieldName, regression: str | FieldName, as_: Optional[list[str | FieldName]]=Undefined, extent: Optional[list[float]]=Undefined, groupby: Optional[list[str | FieldName]]=Undefined, method: Optional[Literal['linear', 'log', 'exp', 'pow', 'quad', 'poly']]=Undefined, order: Optional[int]=Undefined, params: Optional[bool]=Undefined) -> Self:
         """
         Add a :class:`RegressionTransform` to the chart.
 
@@ -3535,20 +2105,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         Chart.transform_loess : LOESS transform
         alt.RegressionTransform : underlying transform object
         """
-        return self._add_transform(
-            core.RegressionTransform(
-                regression=regression,
-                on=on,
-                extent=extent,
-                groupby=groupby,
-                method=method,
-                order=order,
-                params=params,
-                **{"as": as_},
-            )
-        )
+        pass
 
-    def transform_sample(self, sample: int = 1000) -> Self:
+    def transform_sample(self, sample: int=1000) -> Self:
         """
         Add a :class:`SampleTransform` to the schema.
 
@@ -3566,16 +2125,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.SampleTransform : underlying transform object
         """
-        return self._add_transform(core.SampleTransform(sample))
+        pass
 
-    def transform_stack(
-        self,
-        as_: str | FieldName | list[str],
-        stack: str | FieldName,
-        groupby: list[str | FieldName],
-        offset: Optional[StackOffset_T] = Undefined,
-        sort: Optional[list[SortField]] = Undefined,
-    ) -> Self:
+    def transform_stack(self, as_: str | FieldName | list[str], stack: str | FieldName, groupby: list[str | FieldName], offset: Optional[StackOffset_T]=Undefined, sort: Optional[list[SortField]]=Undefined) -> Self:
         """
         Add a :class:`StackTransform` to the schema.
 
@@ -3604,19 +2156,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.StackTransform : underlying transform object
         """
-        return self._add_transform(
-            core.StackTransform(
-                stack=stack, groupby=groupby, offset=offset, sort=sort, **{"as": as_}
-            )
-        )
+        pass
 
-    def transform_timeunit(
-        self,
-        as_: Optional[str | FieldName] = Undefined,
-        field: Optional[str | FieldName] = Undefined,
-        timeUnit: Optional[MultiTimeUnit_T | SingleTimeUnit_T | TimeUnit] = Undefined,
-        **kwargs: str,
-    ) -> Self:
+    def transform_timeunit(self, as_: Optional[str | FieldName]=Undefined, field: Optional[str | FieldName]=Undefined, timeUnit: Optional[MultiTimeUnit_T | SingleTimeUnit_T | TimeUnit]=Undefined, **kwargs: str) -> Self:
         """
         Add a :class:`TimeUnitTransform` to the schema.
 
@@ -3670,38 +2212,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         alt.TimeUnitTransform : underlying transform object
 
         """
-        if as_ is Undefined:
-            as_ = kwargs.pop("as", Undefined)
-        elif "as" in kwargs:
-            msg = "transform_timeunit: both 'as_' and 'as' passed as arguments."
-            raise ValueError(msg)
-        if as_ is not Undefined:
-            dct: dict[str, Any] = {"as": as_, "timeUnit": timeUnit, "field": field}
-            self = self._add_transform(core.TimeUnitTransform(**dct))
-        for as_, shorthand in kwargs.items():
-            dct = utils.parse_shorthand(
-                shorthand,
-                parse_timeunits=True,
-                parse_aggregates=False,
-                parse_types=False,
-            )
-            dct.pop("type", None)
-            dct["as"] = as_
-            if "timeUnit" not in dct:
-                msg = f"'{shorthand}' must include a valid timeUnit"
-                raise ValueError(msg)
-            self = self._add_transform(core.TimeUnitTransform(**dct))
-        return self
+        pass
 
-    def transform_window(
-        self,
-        window: Optional[list[WindowFieldDef]] = Undefined,
-        frame: Optional[list[int | None]] = Undefined,
-        groupby: Optional[list[str]] = Undefined,
-        ignorePeers: Optional[bool] = Undefined,
-        sort: Optional[list[SortField | dict[str, str]]] = Undefined,
-        **kwargs: str,
-    ) -> Self:
+    def transform_window(self, window: Optional[list[WindowFieldDef]]=Undefined, frame: Optional[list[int | None]]=Undefined, groupby: Optional[list[str]]=Undefined, ignorePeers: Optional[bool]=Undefined, sort: Optional[list[SortField | dict[str, str]]]=Undefined, **kwargs: str) -> Self:
         """
         Add a :class:`WindowTransform` to the schema.
 
@@ -3769,53 +2282,13 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         })
 
         """
-        w = window if isinstance(window, list) else []
-        if kwargs:
-            for as_, shorthand in kwargs.items():
-                kwds: dict[str, Any] = {"as": as_}
-                kwds.update(
-                    utils.parse_shorthand(
-                        shorthand,
-                        parse_aggregates=False,
-                        parse_window_ops=True,
-                        parse_timeunits=False,
-                        parse_types=False,
-                    )
-                )
-                w.append(core.WindowFieldDef(**kwds))
+        pass
 
-        return self._add_transform(
-            core.WindowTransform(
-                window=w or Undefined,
-                frame=frame,
-                groupby=groupby,
-                ignorePeers=ignorePeers,
-                sort=sort,
-            )
-        )
-
-    # Display-related methods
-
-    def _repr_mimebundle_(self, *args: Any, **kwds: Any) -> MimeBundleType | None:  # type:ignore
+    def _repr_mimebundle_(self, *args: Any, **kwds: Any) -> MimeBundleType | None:
         """Return a MIME bundle for display in Jupyter frontends."""
-        # Catch errors explicitly to get around issues in Jupyter frontend
-        # see https://github.com/ipython/ipython/issues/11038
-        try:
-            dct = self.to_dict(context={"pre_transform": False})
-        except Exception:
-            utils.display_traceback(in_ipython=True)
-            return {}
-        else:
-            if renderer := renderers.get():
-                return renderer(dct)
+        pass
 
-    def display(
-        self,
-        renderer: Optional[Literal["canvas", "svg"]] = Undefined,
-        theme: Optional[str] = Undefined,
-        actions: Optional[bool | dict[str, Any]] = Undefined,
-        **kwargs: Any,
-    ) -> None:
+    def display(self, renderer: Optional[Literal['canvas', 'svg']]=Undefined, theme: Optional[str]=Undefined, actions: Optional[bool | dict[str, Any]]=Undefined, **kwargs: Any) -> None:
         """
         Display chart in Jupyter notebook or JupyterLab.
 
@@ -3835,110 +2308,38 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             Additional parameters are also passed to vega-embed as options.
 
         """
-        from IPython.display import display
+        pass
 
-        if renderer is not Undefined:
-            kwargs["renderer"] = renderer
-        if theme is not Undefined:
-            kwargs["theme"] = theme
-        if actions is not Undefined:
-            kwargs["actions"] = actions
-
-        if kwargs:
-            options = renderers.options.copy()
-            options["embed_options"] = options.get("embed_options", {}).copy()
-            options["embed_options"].update(kwargs)
-            with renderers.enable(**options):
-                display(self)
-        else:
-            display(self)
-
-    @utils.deprecated(version="4.1.0", alternative="show")
-    def serve(
-        self,
-        ip="127.0.0.1",  # noqa: ANN001
-        port=8888,  # noqa: ANN001
-        n_retries=50,  # noqa: ANN001
-        files=None,  # noqa: ANN001
-        jupyter_warning=True,  # noqa: ANN001
-        open_browser=True,  # noqa: ANN001
-        http_server=None,  # noqa: ANN001
-        **kwargs,  # noqa: ANN003
-    ) -> None:
+    @utils.deprecated(version='4.1.0', alternative='show')
+    def serve(self, ip='127.0.0.1', port=8888, n_retries=50, files=None, jupyter_warning=True, open_browser=True, http_server=None, **kwargs) -> None:
         """'serve' is deprecated. Use 'show' instead."""
-        from altair.utils.server import serve
-
-        html = io.StringIO()
-        self.save(html, format="html", **kwargs)
-        html.seek(0)
-
-        serve(
-            html.read(),
-            ip=ip,
-            port=port,
-            n_retries=n_retries,
-            files=files,
-            jupyter_warning=jupyter_warning,
-            open_browser=open_browser,
-            http_server=http_server,
-        )
+        pass
 
     def show(self) -> None:
         """Display the chart using the active renderer."""
-        if renderers.active == "browser":
-            # Opens browser window as side-effect.
-            # We use a special case here so that IPython is not required
-            self._repr_mimebundle_()
-        else:
-            # Mime-bundle based renderer, requires running in an IPython session
-            from IPython.display import display
-
-            display(self)
+        pass
 
     @utils.use_signature(core.Resolve)
-    def _set_resolve(self, **kwargs: Any):  # noqa: ANN202
+    def _set_resolve(self, **kwargs: Any):
         """Copy the chart and update the resolve property with kwargs."""
-        if not hasattr(self, "resolve"):
-            msg = f"{self.__class__} object has no attribute 'resolve'"
-            raise ValueError(msg)
-        copy = _top_schema_base(self).copy(deep=["resolve"])
-        if copy.resolve is Undefined:
-            copy.resolve = core.Resolve()
-        for key, val in kwargs.items():
-            copy.resolve[key] = val
-        return copy
+        pass
 
     @utils.use_signature(core.AxisResolveMap)
     def resolve_axis(self, *args: Any, **kwargs: Any) -> Self:
-        check = _top_schema_base(self)
-        r = check._set_resolve(axis=core.AxisResolveMap(*args, **kwargs))
-        return t.cast("Self", r)
+        pass
 
     @utils.use_signature(core.LegendResolveMap)
     def resolve_legend(self, *args: Any, **kwargs: Any) -> Self:
-        check = _top_schema_base(self)
-        r = check._set_resolve(legend=core.LegendResolveMap(*args, **kwargs))
-        return t.cast("Self", r)
+        pass
 
     @utils.use_signature(core.ScaleResolveMap)
     def resolve_scale(self, *args: Any, **kwargs: Any) -> Self:
-        check = _top_schema_base(self)
-        r = check._set_resolve(scale=core.ScaleResolveMap(*args, **kwargs))
-        return t.cast("Self", r)
-
+        pass
 
 class _EncodingMixin(channels._EncodingMixin):
     data: Any
 
-    def facet(
-        self,
-        facet: Optional[str | Facet] = Undefined,
-        row: Optional[str | FacetFieldDef | Row] = Undefined,
-        column: Optional[str | FacetFieldDef | Column] = Undefined,
-        data: Optional[ChartDataType] = Undefined,
-        columns: Optional[int] = Undefined,
-        **kwargs: Any,
-    ) -> FacetChart:
+    def facet(self, facet: Optional[str | Facet]=Undefined, row: Optional[str | FacetFieldDef | Row]=Undefined, column: Optional[str | FacetFieldDef | Column]=Undefined, data: Optional[ChartDataType]=Undefined, columns: Optional[int]=Undefined, **kwargs: Any) -> FacetChart:
         """
         Create a facet chart from the current chart.
 
@@ -3968,39 +2369,9 @@ class _EncodingMixin(channels._EncodingMixin):
         self :
             for chaining
         """
-        facet_specified = facet is not Undefined
-        rowcol_specified = row is not Undefined or column is not Undefined
+        pass
 
-        if facet_specified and rowcol_specified:
-            msg = "facet argument cannot be combined with row/column argument."
-            raise ValueError(msg)
-        self = _top_schema_base(self)
-
-        if data is Undefined:
-            if self.data is Undefined:
-                msg = (
-                    "Facet charts require data to be specified at the top level. "
-                    "If you are trying to facet layered or concatenated charts, "
-                    "ensure that the same data variable is passed to each chart "
-                    "or specify the data inside the facet method instead."
-                )
-                raise ValueError(msg)
-            self = _top_schema_base(self).copy(deep=False)
-            data, self.data = self.data, Undefined
-
-        f: Facet | FacetMapping
-        if not utils.is_undefined(facet):
-            f = channels.Facet(facet) if isinstance(facet, str) else facet
-        else:
-            r: Any = row
-            f = FacetMapping(row=r, column=column)
-
-        return FacetChart(spec=self, facet=f, data=data, columns=columns, **kwargs)  # pyright: ignore[reportArgumentType]
-
-
-class Chart(
-    TopLevelMixin, _EncodingMixin, mixins.MarkMethodMixin, core.TopLevelUnitSpec
-):
+class Chart(TopLevelMixin, _EncodingMixin, mixins.MarkMethodMixin, core.TopLevelUnitSpec):
     """
     Create a basic Altair/Vega-Lite chart.
 
@@ -4058,57 +2429,19 @@ class Chart(
         The width of a visualization.
     """
 
-    def __init__(
-        self,
-        data: Optional[ChartDataType] = Undefined,
-        encoding: Optional[FacetedEncoding] = Undefined,
-        mark: Optional[AnyMark | Mark_T | CompositeMark_T] = Undefined,
-        width: Optional[
-            float | dict[str, Any] | Step | Literal["container"]
-        ] = Undefined,
-        height: Optional[
-            float | dict[str, Any] | Step | Literal["container"]
-        ] = Undefined,
-        **kwargs: Any,
-    ) -> None:
-        super().__init__(
-            data=data,
-            encoding=encoding,
-            mark=mark,
-            width=width,
-            height=height,
-            **kwargs,
-        )
+    def __init__(self, data: Optional[ChartDataType]=Undefined, encoding: Optional[FacetedEncoding]=Undefined, mark: Optional[AnyMark | Mark_T | CompositeMark_T]=Undefined, width: Optional[float | dict[str, Any] | Step | Literal['container']]=Undefined, height: Optional[float | dict[str, Any] | Step | Literal['container']]=Undefined, **kwargs: Any) -> None:
+        super().__init__(data=data, encoding=encoding, mark=mark, width=width, height=height, **kwargs)
 
     def _compute_hash(self) -> str:
         """Compute a deterministic hash of the chart specification."""
-        # Get data name if available, otherwise use data object
-        data = getattr(self, "data", None)
-        if data is not None and hasattr(data, "name") and data.name is not None:
-            data_for_hash = data.name
-        else:
-            data_for_hash = data
-
-        # Use basic chart attributes for hash computation.
-        hash_data = {
-            "class": self.__class__.__name__,
-            "mark": getattr(self, "mark", None),
-            "encoding": getattr(self, "encoding", None),
-            "data": data_for_hash,
-            "transform": getattr(self, "transform", None),
-        }
-        hash_json = json.dumps(hash_data, sort_keys=True, default=str)
-        hsh = hashlib.sha256(hash_json.encode()).hexdigest()[:16]
-        return f"view_{hsh}"
+        pass
 
     def _get_view_hash_name(self) -> str:
         """Get a deterministic name based on the chart specification hash."""
-        return self._compute_hash()
+        pass
 
     @classmethod
-    def from_dict(
-        cls: type[_TSchemaBase], dct: dict[str, Any], validate: bool = True
-    ) -> _TSchemaBase:
+    def from_dict(cls: type[_TSchemaBase], dct: dict[str, Any], validate: bool=True) -> _TSchemaBase:
         """
         Construct a ``Chart`` from a dictionary representation.
 
@@ -4124,25 +2457,9 @@ class Chart(
         jsonschema.ValidationError :
             If ``validate`` and ``dct`` does not conform to the schema
         """
-        _tp: Any
-        for tp in TopLevelMixin.__subclasses__():
-            _tp = super() if tp is Chart else tp
-            try:
-                return _tp.from_dict(dct, validate=validate)
-            except jsonschema.ValidationError:
-                pass
+        pass
 
-        # As a last resort, try using the Root vegalite object
-        return t.cast("_TSchemaBase", core.Root.from_dict(dct, validate))
-
-    def to_dict(
-        self,
-        validate: bool = True,
-        *,
-        format: Literal["vega-lite", "vega"] = "vega-lite",
-        ignore: list[str] | None = None,
-        context: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
+    def to_dict(self, validate: bool=True, *, format: Literal['vega-lite', 'vega']='vega-lite', ignore: list[str] | None=None, context: dict[str, Any] | None=None) -> dict[str, Any]:
         """
         Convert the ``Chart`` to a dictionary suitable for JSON export.
 
@@ -4169,24 +2486,9 @@ class Chart(
         - ``ignore``, ``context`` are usually not needed to be specified as a user.
         - *Technical*: ``ignore`` will **not** be passed to child :meth:`.to_dict()`.
         """
-        context = context or {}
-        kwds: Map = {
-            "validate": validate,
-            "format": format,
-            "ignore": ignore,
-            "context": context,
-        }
-        if self.data is Undefined and "data" not in context:
-            # No data specified here or in parent: inject empty data
-            # for easier specification of datum encodings.
-            copy = self.copy(deep=False)
-            copy.data = core.InlineData(values=[{}])
-            return super(Chart, copy).to_dict(**kwds)
-        return super().to_dict(**kwds)
+        pass
 
-    def transformed_data(
-        self, row_limit: int | None = None, exclude: Iterable[str] | None = None
-    ) -> DataFrameLike | None:
+    def transformed_data(self, row_limit: int | None=None, exclude: Iterable[str] | None=None) -> DataFrameLike | None:
         """
         Evaluate a Chart's transforms.
 
@@ -4205,41 +2507,18 @@ class Chart(
         DataFrame
             Transformed data as a DataFrame
         """
-        from altair.utils._transformed_data import transformed_data
-
-        return transformed_data(self, row_limit=row_limit, exclude=exclude)
+        pass
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
-        if not params:
-            return self
-        copy = self.copy(deep=["params"])
-        if copy.params is Undefined:
-            copy.params = []
+        pass
 
-        # Track existing parameter names
-        existing_names = {param.name for param in copy.params}
-
-        for param in params:
-            if param.name in existing_names:
-                if param._name_is_hashed:
-                    continue  # deduplicate hash-based
-                else:
-                    # If we see a duplicate explicit name, raise
-                    msg = f"Duplicate explicit parameter name: {param.name}"
-                    raise ValueError(msg)
-            copy.params.append(param.param)
-            existing_names.add(param.name)
-        return copy
-
-    @utils.deprecated(version="5.0.0", alternative="add_params")
-    def add_selection(self, *params) -> Self:  # noqa: ANN002
+    @utils.deprecated(version='5.0.0', alternative='add_params')
+    def add_selection(self, *params) -> Self:
         """'add_selection' is deprecated. Use 'add_params' instead."""
-        return self.add_params(*params)
+        pass
 
-    def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
-    ) -> Self:
+    def interactive(self, name: str | None=None, bind_x: bool=True, bind_y: bool=True) -> Self:
         """
         Make chart axes scales interactive.
 
@@ -4259,142 +2538,36 @@ class Chart(
             copy of self, with interactive axes added
 
         """
-        encodings: list[SingleDefUnitChannel_T] = []
-        if bind_x:
-            encodings.append("x")
-        if bind_y:
-            encodings.append("y")
-        return self.add_params(
-            selection_interval(name=name, bind="scales", encodings=encodings)
-        )
+        pass
 
-
-def _check_if_valid_subspec(
-    spec: ConcatType | LayerType,
-    classname: Literal[
-        "ConcatChart",
-        "FacetChart",
-        "HConcatChart",
-        "LayerChart",
-        "RepeatChart",
-        "VConcatChart",
-    ],
-) -> None:
+def _check_if_valid_subspec(spec: ConcatType | LayerType, classname: Literal['ConcatChart', 'FacetChart', 'HConcatChart', 'LayerChart', 'RepeatChart', 'VConcatChart']) -> None:
     """Raise a `TypeError` if `spec` is not a valid sub-spec."""
-    if not isinstance(spec, SchemaBase):
-        msg = f"Only chart objects can be used in {classname}."
-        raise TypeError(msg)
-    for attr in TOPLEVEL_ONLY_KEYS:
-        if spec._get(attr) is not Undefined:
-            msg = (
-                f"Objects with {attr!r} attribute cannot be used within {classname}. "
-                f"Consider defining the {attr} attribute in the {classname} object instead."
-            )
-            raise TypeError(msg)
-
+    pass
 
 def _check_if_can_be_layered(spec: LayerType) -> None:
     """Raise a `TypeError` if `spec` cannot be layered."""
-
-    def _get_any(spec: LayerType, *attrs: str) -> bool:
-        return any(spec._get(attr) is not Undefined for attr in attrs)
-
-    base_msg = "charts cannot be layered. Instead, layer the charts before"
-
-    encoding: Any = spec._get("encoding")
-    if not utils.is_undefined(encoding):
-        for channel in ["row", "column", "facet"]:
-            if encoding._get(channel) is not Undefined:
-                msg = f"Faceted {base_msg} faceting."
-                raise TypeError(msg)
-    if isinstance(spec, (Chart, LayerChart)):
-        return
-    elif is_chart_type(spec) or _get_any(
-        spec, "facet", "repeat", "concat", "hconcat", "vconcat"
-    ):
-        if isinstance(spec, FacetChart) or spec._get("facet") is not Undefined:
-            msg = f"Faceted {base_msg} faceting."
-        elif isinstance(spec, RepeatChart) or spec._get("repeat") is not Undefined:
-            msg = f"Repeat {base_msg} repeating."
-        elif isinstance(spec, (ConcatChart, HConcatChart, VConcatChart)) or _get_any(
-            spec, "concat", "hconcat", "vconcat"
-        ):
-            msg = f"Concatenated {base_msg} concatenating."
-        else:
-            msg = "Should be unreachable"
-            raise NotImplementedError(msg)
-        raise TypeError(msg)
-
+    pass
 
 class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
     """A chart repeated across rows and columns with small changes."""
 
-    def __init__(
-        self,
-        repeat: Optional[list[str] | LayerRepeatMapping | RepeatMapping] = Undefined,
-        spec: Optional[ChartType] = Undefined,
-        align: Optional[dict[str, Any] | SchemaBase | LayoutAlign_T] = Undefined,
-        autosize: Optional[dict[str, Any] | SchemaBase | AutosizeType_T] = Undefined,
-        background: Optional[
-            str | dict[str, Any] | Parameter | SchemaBase | ColorName_T
-        ] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | dict[str, Any] | SchemaBase] = Undefined,
-        columns: Optional[int] = Undefined,
-        config: Optional[dict[str, Any] | SchemaBase] = Undefined,
-        data: Optional[ChartDataType] = Undefined,
-        datasets: Optional[dict[str, Any] | SchemaBase] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        padding: Optional[dict[str, Any] | float | Parameter | SchemaBase] = Undefined,
-        params: Optional[Sequence[_Parameter]] = Undefined,
-        resolve: Optional[dict[str, Any] | SchemaBase] = Undefined,
-        spacing: Optional[dict[str, Any] | float | SchemaBase] = Undefined,
-        title: Optional[str | dict[str, Any] | SchemaBase | Sequence[str]] = Undefined,
-        transform: Optional[Sequence[dict[str, Any] | SchemaBase]] = Undefined,
-        usermeta: Optional[dict[str, Any] | SchemaBase] = Undefined,
-        **kwds: Any,
-    ) -> None:
+    def __init__(self, repeat: Optional[list[str] | LayerRepeatMapping | RepeatMapping]=Undefined, spec: Optional[ChartType]=Undefined, align: Optional[dict[str, Any] | SchemaBase | LayoutAlign_T]=Undefined, autosize: Optional[dict[str, Any] | SchemaBase | AutosizeType_T]=Undefined, background: Optional[str | dict[str, Any] | Parameter | SchemaBase | ColorName_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | dict[str, Any] | SchemaBase]=Undefined, columns: Optional[int]=Undefined, config: Optional[dict[str, Any] | SchemaBase]=Undefined, data: Optional[ChartDataType]=Undefined, datasets: Optional[dict[str, Any] | SchemaBase]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, padding: Optional[dict[str, Any] | float | Parameter | SchemaBase]=Undefined, params: Optional[Sequence[_Parameter]]=Undefined, resolve: Optional[dict[str, Any] | SchemaBase]=Undefined, spacing: Optional[dict[str, Any] | float | SchemaBase]=Undefined, title: Optional[str | dict[str, Any] | SchemaBase | Sequence[str]]=Undefined, transform: Optional[Sequence[dict[str, Any] | SchemaBase]]=Undefined, usermeta: Optional[dict[str, Any] | SchemaBase]=Undefined, **kwds: Any) -> None:
         tp_name = type(self).__name__
         if utils.is_undefined(spec):
-            msg = f"{tp_name!r} requires a `spec`, but got: {spec!r}"
+            msg = f'{tp_name!r} requires a `spec`, but got: {spec!r}'
             raise TypeError(msg)
-        _check_if_valid_subspec(spec, "RepeatChart")
+        _check_if_valid_subspec(spec, 'RepeatChart')
         _spec_as_list = [spec]
         params, _spec_as_list = _combine_subchart_params(params, _spec_as_list)
         spec = _spec_as_list[0]
         if isinstance(spec, (Chart, LayerChart)):
             if utils.is_undefined(repeat):
-                msg = f"{tp_name!r} requires a `repeat`, but got: {repeat!r}"
+                msg = f'{tp_name!r} requires a `repeat`, but got: {repeat!r}'
                 raise TypeError(msg)
             params = _repeat_names(params, repeat, spec)
-        super().__init__(
-            repeat=repeat,
-            spec=spec,
-            align=align,
-            autosize=autosize,
-            background=background,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            config=config,
-            data=data,
-            datasets=datasets,
-            description=description,
-            name=name,
-            padding=padding,
-            params=params,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            usermeta=usermeta,
-            **kwds,
-        )
+        super().__init__(repeat=repeat, spec=spec, align=align, autosize=autosize, background=background, bounds=bounds, center=center, columns=columns, config=config, data=data, datasets=datasets, description=description, name=name, padding=padding, params=params, resolve=resolve, spacing=spacing, title=title, transform=transform, usermeta=usermeta, **kwds)
 
-    def transformed_data(
-        self, row_limit: int | None = None, exclude: Iterable[str] | None = None
-    ) -> DataFrameLike | None:
+    def transformed_data(self, row_limit: int | None=None, exclude: Iterable[str] | None=None) -> DataFrameLike | None:
         """
         Evaluate a RepeatChart's transforms.
 
@@ -4413,12 +2586,9 @@ class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
         NotImplementedError
             RepeatChart does not yet support transformed_data
         """
-        msg = "transformed_data is not yet implemented for RepeatChart"
-        raise NotImplementedError(msg)
+        pass
 
-    def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
-    ) -> Self:
+    def interactive(self, name: str | None=None, bind_x: bool=True, bind_y: bool=True) -> Self:
         """
         Make chart axes scales interactive.
 
@@ -4438,27 +2608,18 @@ class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
             copy of self, with interactive axes added
 
         """
-        copy = self.copy(deep=False)
-        copy.spec = copy.spec.interactive(name=name, bind_x=bind_x, bind_y=bind_y)
-        return copy
+        pass
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
-        if not params or self.spec is Undefined:
-            return self
-        copy = self.copy()
-        copy.spec = copy.spec.add_params(*params)
-        return copy.copy()
+        pass
 
-    @utils.deprecated(version="5.0.0", alternative="add_params")
-    def add_selection(self, *selections) -> Self:  # noqa: ANN002
+    @utils.deprecated(version='5.0.0', alternative='add_params')
+    def add_selection(self, *selections) -> Self:
         """'add_selection' is deprecated. Use 'add_params' instead."""
-        return self.add_params(*selections)
+        pass
 
-
-def repeat(
-    repeater: Literal["row", "column", "repeat", "layer"] = "repeat",
-) -> RepeatRef:
+def repeat(repeater: Literal['row', 'column', 'repeat', 'layer']='repeat') -> RepeatRef:
     """
     Tie a channel to the row or column within a repeated chart.
 
@@ -4474,25 +2635,15 @@ def repeat(
     -------
     repeat : RepeatRef object
     """
-    if repeater not in {"row", "column", "repeat", "layer"}:
-        msg = "repeater must be one of ['row', 'column', 'repeat', 'layer']"
-        raise ValueError(msg)
-    return core.RepeatRef(repeat=repeater)
-
+    pass
 
 class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
     """A chart with horizontally-concatenated facets."""
 
     @utils.use_signature(core.TopLevelConcatSpec)
-    def __init__(
-        self,
-        data: Optional[ChartDataType] = Undefined,
-        concat: Sequence[ConcatType] = (),
-        columns: Optional[float] = Undefined,
-        **kwargs: Any,
-    ) -> None:
+    def __init__(self, data: Optional[ChartDataType]=Undefined, concat: Sequence[ConcatType]=(), columns: Optional[float]=Undefined, **kwargs: Any) -> None:
         for spec in concat:
-            _check_if_valid_subspec(spec, "ConcatChart")
+            _check_if_valid_subspec(spec, 'ConcatChart')
         super().__init__(data=data, concat=list(concat), columns=columns, **kwargs)
         self.concat: list[ChartType]
         self.params: Optional[Sequence[_Parameter]]
@@ -4501,20 +2652,18 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
         self.params, self.concat = _combine_subchart_params(self.params, self.concat)
 
     def __ior__(self, other: ChartType) -> Self:
-        _check_if_valid_subspec(other, "ConcatChart")
+        _check_if_valid_subspec(other, 'ConcatChart')
         self.concat.append(other)
         self.data, self.concat = _combine_subchart_data(self.data, self.concat)
         self.params, self.concat = _combine_subchart_params(self.params, self.concat)
         return self
 
     def __or__(self, other: ChartType) -> Self:
-        copy = self.copy(deep=["concat"])
+        copy = self.copy(deep=['concat'])
         copy |= other
         return copy
 
-    def transformed_data(
-        self, row_limit: int | None = None, exclude: Iterable[str] | None = None
-    ) -> list[DataFrameLike]:
+    def transformed_data(self, row_limit: int | None=None, exclude: Iterable[str] | None=None) -> list[DataFrameLike]:
         """
         Evaluate a ConcatChart's transforms.
 
@@ -4533,13 +2682,9 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
         list of DataFrame
             Transformed data for each subplot as a list of DataFrames
         """
-        from altair.utils._transformed_data import transformed_data
+        pass
 
-        return transformed_data(self, row_limit=row_limit, exclude=exclude)
-
-    def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
-    ) -> Self:
+    def interactive(self, name: str | None=None, bind_x: bool=True, bind_y: bool=True) -> Self:
         """
         Make chart axes scales interactive.
 
@@ -4559,44 +2704,28 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
             copy of self, with interactive axes added
 
         """
-        encodings: list[SingleDefUnitChannel_T] = []
-        if bind_x:
-            encodings.append("x")
-        if bind_y:
-            encodings.append("y")
-        return self.add_params(selection_interval(bind="scales", encodings=encodings))
+        pass
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
-        if not params or not self.concat:
-            return self
-        copy = self.copy()
-        copy.concat = [chart.add_params(*params) for chart in copy.concat]
-        return copy
+        pass
 
-    @utils.deprecated(version="5.0.0", alternative="add_params")
-    def add_selection(self, *selections) -> Self:  # noqa: ANN002
+    @utils.deprecated(version='5.0.0', alternative='add_params')
+    def add_selection(self, *selections) -> Self:
         """'add_selection' is deprecated. Use 'add_params' instead."""
-        return self.add_params(*selections)
-
+        pass
 
 def concat(*charts: ConcatType, **kwargs: Any) -> ConcatChart:
     """Concatenate charts horizontally."""
-    return ConcatChart(concat=charts, **kwargs)
-
+    pass
 
 class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
     """A chart with horizontally-concatenated facets."""
 
     @utils.use_signature(core.TopLevelHConcatSpec)
-    def __init__(
-        self,
-        data: Optional[ChartDataType] = Undefined,
-        hconcat: Sequence[ConcatType] = (),
-        **kwargs: Any,
-    ) -> None:
+    def __init__(self, data: Optional[ChartDataType]=Undefined, hconcat: Sequence[ConcatType]=(), **kwargs: Any) -> None:
         for spec in hconcat:
-            _check_if_valid_subspec(spec, "HConcatChart")
+            _check_if_valid_subspec(spec, 'HConcatChart')
         super().__init__(data=data, hconcat=list(hconcat), **kwargs)
         self.hconcat: list[ChartType]
         self.params: Optional[Sequence[_Parameter]]
@@ -4605,20 +2734,18 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
         self.params, self.hconcat = _combine_subchart_params(self.params, self.hconcat)
 
     def __ior__(self, other: ChartType) -> Self:
-        _check_if_valid_subspec(other, "HConcatChart")
+        _check_if_valid_subspec(other, 'HConcatChart')
         self.hconcat.append(other)
         self.data, self.hconcat = _combine_subchart_data(self.data, self.hconcat)
         self.params, self.hconcat = _combine_subchart_params(self.params, self.hconcat)
         return self
 
     def __or__(self, other: ChartType) -> Self:
-        copy = self.copy(deep=["hconcat"])
+        copy = self.copy(deep=['hconcat'])
         copy |= other
         return copy
 
-    def transformed_data(
-        self, row_limit: int | None = None, exclude: Iterable[str] | None = None
-    ) -> list[DataFrameLike]:
+    def transformed_data(self, row_limit: int | None=None, exclude: Iterable[str] | None=None) -> list[DataFrameLike]:
         """
         Evaluate an HConcatChart's transforms.
 
@@ -4637,13 +2764,9 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
         list of DataFrame
             Transformed data for each subplot as a list of DataFrames
         """
-        from altair.utils._transformed_data import transformed_data
+        pass
 
-        return transformed_data(self, row_limit=row_limit, exclude=exclude)
-
-    def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
-    ) -> Self:
+    def interactive(self, name: str | None=None, bind_x: bool=True, bind_y: bool=True) -> Self:
         """
         Make chart axes scales interactive.
 
@@ -4663,44 +2786,28 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
             copy of self, with interactive axes added
 
         """
-        encodings: list[SingleDefUnitChannel_T] = []
-        if bind_x:
-            encodings.append("x")
-        if bind_y:
-            encodings.append("y")
-        return self.add_params(selection_interval(bind="scales", encodings=encodings))
+        pass
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
-        if not params or not self.hconcat:
-            return self
-        copy = self.copy()
-        copy.hconcat = [chart.add_params(*params) for chart in copy.hconcat]
-        return copy
+        pass
 
-    @utils.deprecated(version="5.0.0", alternative="add_params")
-    def add_selection(self, *selections) -> Self:  # noqa: ANN002
+    @utils.deprecated(version='5.0.0', alternative='add_params')
+    def add_selection(self, *selections) -> Self:
         """'add_selection' is deprecated. Use 'add_params' instead."""
-        return self.add_params(*selections)
-
+        pass
 
 def hconcat(*charts: ConcatType, **kwargs: Any) -> HConcatChart:
     """Concatenate charts horizontally."""
-    return HConcatChart(hconcat=charts, **kwargs)
-
+    pass
 
 class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
     """A chart with vertically-concatenated facets."""
 
     @utils.use_signature(core.TopLevelVConcatSpec)
-    def __init__(
-        self,
-        data: Optional[ChartDataType] = Undefined,
-        vconcat: Sequence[ConcatType] = (),
-        **kwargs: Any,
-    ) -> None:
+    def __init__(self, data: Optional[ChartDataType]=Undefined, vconcat: Sequence[ConcatType]=(), **kwargs: Any) -> None:
         for spec in vconcat:
-            _check_if_valid_subspec(spec, "VConcatChart")
+            _check_if_valid_subspec(spec, 'VConcatChart')
         super().__init__(data=data, vconcat=list(vconcat), **kwargs)
         self.vconcat: list[ChartType]
         self.params: Optional[Sequence[_Parameter]]
@@ -4709,22 +2816,18 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
         self.params, self.vconcat = _combine_subchart_params(self.params, self.vconcat)
 
     def __iand__(self, other: ChartType) -> Self:
-        _check_if_valid_subspec(other, "VConcatChart")
+        _check_if_valid_subspec(other, 'VConcatChart')
         self.vconcat.append(other)
         self.data, self.vconcat = _combine_subchart_data(self.data, self.vconcat)
         self.params, self.vconcat = _combine_subchart_params(self.params, self.vconcat)
         return self
 
     def __and__(self, other: ChartType) -> Self:
-        copy = self.copy(deep=["vconcat"])
+        copy = self.copy(deep=['vconcat'])
         copy &= other
         return copy
 
-    def transformed_data(
-        self,
-        row_limit: int | None = None,
-        exclude: Iterable[str] | None = None,
-    ) -> list[DataFrameLike]:
+    def transformed_data(self, row_limit: int | None=None, exclude: Iterable[str] | None=None) -> list[DataFrameLike]:
         """
         Evaluate a VConcatChart's transforms.
 
@@ -4743,13 +2846,9 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
         list of DataFrame
             Transformed data for each subplot as a list of DataFrames
         """
-        from altair.utils._transformed_data import transformed_data
+        pass
 
-        return transformed_data(self, row_limit=row_limit, exclude=exclude)
-
-    def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
-    ) -> Self:
+    def interactive(self, name: str | None=None, bind_x: bool=True, bind_y: bool=True) -> Self:
         """
         Make chart axes scales interactive.
 
@@ -4769,67 +2868,42 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
             copy of self, with interactive axes added
 
         """
-        encodings: list[SingleDefUnitChannel_T] = []
-        if bind_x:
-            encodings.append("x")
-        if bind_y:
-            encodings.append("y")
-        return self.add_params(selection_interval(bind="scales", encodings=encodings))
+        pass
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
-        if not params or not self.vconcat:
-            return self
-        copy = self.copy()
-        copy.vconcat = [chart.add_params(*params) for chart in copy.vconcat]
-        return copy
+        pass
 
-    @utils.deprecated(version="5.0.0", alternative="add_params")
-    def add_selection(self, *selections) -> Self:  # noqa: ANN002
+    @utils.deprecated(version='5.0.0', alternative='add_params')
+    def add_selection(self, *selections) -> Self:
         """'add_selection' is deprecated. Use 'add_params' instead."""
-        return self.add_params(*selections)
-
+        pass
 
 def vconcat(*charts: ConcatType, **kwargs: Any) -> VConcatChart:
     """Concatenate charts vertically."""
-    return VConcatChart(vconcat=charts, **kwargs)
-
+    pass
 
 class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
     """A Chart with layers within a single panel."""
 
     @utils.use_signature(core.TopLevelLayerSpec)
-    def __init__(
-        self,
-        data: Optional[ChartDataType] = Undefined,
-        layer: Sequence[LayerType] = (),
-        **kwargs: Any,
-    ) -> None:
-        # TODO: check for conflicting interaction
+    def __init__(self, data: Optional[ChartDataType]=Undefined, layer: Sequence[LayerType]=(), **kwargs: Any) -> None:
         for spec in layer:
-            _check_if_valid_subspec(spec, "LayerChart")
+            _check_if_valid_subspec(spec, 'LayerChart')
             _check_if_can_be_layered(spec)
         super().__init__(data=data, layer=list(layer), **kwargs)
         self.layer: list[ChartType]
         self.params: Optional[Sequence[_Parameter]]
         self.data: Optional[ChartDataType]
         self.data, self.layer = _combine_subchart_data(self.data, self.layer)
-        # Currently (Vega-Lite 5.5) the same param can't occur on two layers
         self.layer = _remove_duplicate_params(self.layer)
         self.params, self.layer = _combine_subchart_params(self.params, self.layer)
-
-        # Some properties are not allowed within layer; we'll move to parent.
-        layer_props = ("height", "width", "view")
+        layer_props = ('height', 'width', 'view')
         combined_dict, self.layer = _remove_layer_props(self, self.layer, layer_props)
-
         for prop in combined_dict:
             self[prop] = combined_dict[prop]
 
-    def transformed_data(
-        self,
-        row_limit: int | None = None,
-        exclude: Iterable[str] | None = None,
-    ) -> list[DataFrameLike]:
+    def transformed_data(self, row_limit: int | None=None, exclude: Iterable[str] | None=None) -> list[DataFrameLike]:
         """
         Evaluate a LayerChart's transforms.
 
@@ -4848,12 +2922,10 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
         list of DataFrame
             Transformed data for each layer as a list of DataFrames
         """
-        from altair.utils._transformed_data import transformed_data
-
-        return transformed_data(self, row_limit=row_limit, exclude=exclude)
+        pass
 
     def __iadd__(self, other: ChartType) -> Self:
-        _check_if_valid_subspec(other, "LayerChart")
+        _check_if_valid_subspec(other, 'LayerChart')
         _check_if_can_be_layered(other)
         self.layer.append(other)
         self.data, self.layer = _combine_subchart_data(self.data, self.layer)
@@ -4861,19 +2933,14 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
         return self
 
     def __add__(self, other: ChartType) -> Self:
-        copy = self.copy(deep=["layer"])
+        copy = self.copy(deep=['layer'])
         copy += other
         return copy
 
     def add_layers(self, *layers: LayerChart | Chart) -> Self:
-        copy = self.copy(deep=["layer"])
-        for layer in layers:
-            copy += layer
-        return copy
+        pass
 
-    def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
-    ) -> Self:
+    def interactive(self, name: str | None=None, bind_x: bool=True, bind_y: bool=True) -> Self:
         """
         Make chart axes scales interactive.
 
@@ -4893,48 +2960,23 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
             copy of self, with interactive axes added
 
         """
-        if not self.layer:
-            msg = "LayerChart: cannot call interactive() until a layer is defined"
-            raise ValueError(msg)
-        copy = self.copy(deep=["layer"])
-        copy.layer[0] = copy.layer[0].interactive(
-            name=name, bind_x=bind_x, bind_y=bind_y
-        )
-        return copy
+        pass
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
-        if not params or not self.layer:
-            return self
-        copy = self.copy()
-        copy.layer[0] = copy.layer[0].add_params(*params)
-        return copy.copy()
+        pass
 
-    @utils.deprecated(version="5.0.0", alternative="add_params")
-    def add_selection(self, *selections) -> Self:  # noqa: ANN002
+    @utils.deprecated(version='5.0.0', alternative='add_params')
+    def add_selection(self, *selections) -> Self:
         """'add_selection' is deprecated. Use 'add_params' instead."""
-        return self.add_params(*selections)
-
-
-_FACET_CHANNELS = ("row", "column", "facet")
-
+        pass
+_FACET_CHANNELS = ('row', 'column', 'facet')
 
 def _get_facet_spec(chart: LayerType) -> dict[str, Any]:
     """Return the facet-related encoding channels from a chart as a plain dict."""
-    encoding = chart._get("encoding")
-    if utils.is_undefined(encoding):
-        return {}
-    d: dict[str, Any] = {}
-    for ch in _FACET_CHANNELS:
-        val = encoding._get(ch)
-        if val is not Undefined:
-            d[ch] = val
-    return d
+    pass
 
-
-def _hoist_facet_encodings(
-    subcharts: Sequence[LayerType],
-) -> tuple[list[LayerType], dict[str, Any]]:
+def _hoist_facet_encodings(subcharts: Sequence[LayerType]) -> tuple[list[LayerType], dict[str, Any]]:
     """
     Extract common facet encodings from layers if all layers share them.
 
@@ -4944,35 +2986,7 @@ def _hoist_facet_encodings(
     ``(list(subcharts), {})`` when there is nothing to hoist (no facet encodings,
     or the specs differ across layers).
     """
-    per_chart = [_get_facet_spec(c) for c in subcharts]
-
-    # Nothing to hoist if no chart has any facet encoding.
-    if all(not d for d in per_chart):
-        return list(subcharts), {}
-
-    # Use to_dict() for robust equality comparison of SchemaBase objects.
-    def _serialize(d: dict[str, Any]) -> dict[str, Any]:
-        return {k: v.to_dict() if hasattr(v, "to_dict") else v for k, v in d.items()}
-
-    first_cmp = _serialize(per_chart[0])
-    if not all(_serialize(d) == first_cmp for d in per_chart[1:]):
-        # Facet specs differ across layers; cannot hoist — fall through to error.
-        return list(subcharts), {}
-
-    # All layers share the same facet spec — strip those channels from each layer.
-    # Use copy(deep=["encoding"]) so the original charts are not mutated and so
-    # that the data identity (needed by _combine_subchart_data) is preserved.
-    cleaned: list[Any] = []
-    for chart in subcharts:
-        chart = chart.copy(deep=["encoding"])
-        encoding = chart._get("encoding")
-        if not utils.is_undefined(encoding):
-            for ch in _FACET_CHANNELS:
-                encoding[ch] = Undefined
-        cleaned.append(chart)
-
-    return cleaned, per_chart[0]
-
+    pass
 
 def layer(*charts: LayerType, **kwargs: Any) -> LayerChart | FacetChart:
     """
@@ -4983,29 +2997,17 @@ def layer(*charts: LayerType, **kwargs: Any) -> LayerChart | FacetChart:
     result is a :class:`FacetChart` equivalent to calling
     ``.facet(row=..., column=...)`` after layering.
     """
-    cleaned_charts, facet_kwargs = _hoist_facet_encodings(charts)
-    result = LayerChart(layer=cleaned_charts, **kwargs)
-    if facet_kwargs:
-        return result.facet(**facet_kwargs)
-    return result
-
+    pass
 
 class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
     """A Chart with layers within a single panel."""
 
     @utils.use_signature(core.TopLevelFacetSpec)
-    def __init__(
-        self,
-        data: Optional[ChartDataType] = Undefined,
-        spec: Optional[ChartType] = Undefined,
-        facet: Optional[dict[str, Any] | SchemaBase] = Undefined,
-        params: Optional[Sequence[_Parameter]] = Undefined,
-        **kwargs: Any,
-    ) -> None:
+    def __init__(self, data: Optional[ChartDataType]=Undefined, spec: Optional[ChartType]=Undefined, facet: Optional[dict[str, Any] | SchemaBase]=Undefined, params: Optional[Sequence[_Parameter]]=Undefined, **kwargs: Any) -> None:
         if utils.is_undefined(spec):
-            msg = f"{type(self).__name__!r} requires a `spec`, but got: {spec!r}"
+            msg = f'{type(self).__name__!r} requires a `spec`, but got: {spec!r}'
             raise TypeError(msg)
-        _check_if_valid_subspec(spec, "FacetChart")
+        _check_if_valid_subspec(spec, 'FacetChart')
         _spec_as_list = [spec]
         params, _spec_as_list = _combine_subchart_params(params, _spec_as_list)
         spec = _spec_as_list[0]
@@ -5014,9 +3016,7 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
         self.spec: ChartType
         self.params: Optional[Sequence[_Parameter]]
 
-    def transformed_data(
-        self, row_limit: int | None = None, exclude: Iterable[str] | None = None
-    ) -> DataFrameLike | None:
+    def transformed_data(self, row_limit: int | None=None, exclude: Iterable[str] | None=None) -> DataFrameLike | None:
         """
         Evaluate a FacetChart's transforms.
 
@@ -5035,13 +3035,9 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
         DataFrame
             Transformed data as a DataFrame
         """
-        from altair.utils._transformed_data import transformed_data
+        pass
 
-        return transformed_data(self, row_limit=row_limit, exclude=exclude)
-
-    def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
-    ) -> Self:
+    def interactive(self, name: str | None=None, bind_x: bool=True, bind_y: bool=True) -> Self:
         """
         Make chart axes scales interactive.
 
@@ -5061,23 +3057,16 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
             copy of self, with interactive axes added
 
         """
-        copy = self.copy(deep=False)
-        copy.spec = copy.spec.interactive(name=name, bind_x=bind_x, bind_y=bind_y)
-        return copy
+        pass
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
-        if not params or self.spec is Undefined:
-            return self
-        copy = self.copy()
-        copy.spec = copy.spec.add_params(*params)
-        return copy.copy()
+        pass
 
-    @utils.deprecated(version="5.0.0", alternative="add_params")
-    def add_selection(self, *selections) -> Self:  # noqa: ANN002
+    @utils.deprecated(version='5.0.0', alternative='add_params')
+    def add_selection(self, *selections) -> Self:
         """'add_selection' is deprecated. Use 'add_params' instead."""
-        return self.add_params(*selections)
-
+        pass
 
 def topo_feature(url: str, feature: str, **kwargs: Any) -> UrlData:
     """
@@ -5097,399 +3086,63 @@ def topo_feature(url: str, feature: str, **kwargs: Any) -> UrlData:
     **kwargs :
         additional keywords passed to TopoDataFormat
     """
-    return core.UrlData(
-        url=url, format=core.TopoDataFormat(type="topojson", feature=feature, **kwargs)
-    )
+    pass
 
-
-def _combine_subchart_data(
-    data: Optional[ChartDataType], subcharts: list[ChartType]
-) -> tuple[Optional[ChartDataType], list[ChartType]]:
-    def remove_data(subchart: _TSchemaBase) -> _TSchemaBase:
-        if subchart.data is not Undefined:
-            subchart = subchart.copy()
-            subchart.data = Undefined
-        return subchart
-
-    if not subcharts:
-        # No subcharts = nothing to do.
-        pass
-    elif data is Undefined:
-        # Top level has no data; all subchart data must
-        # be identical to proceed.
-        subdata = subcharts[0].data
-        if subdata is not Undefined and all(c.data is subdata for c in subcharts):
-            data = subdata
-            subcharts = [remove_data(c) for c in subcharts]
-    elif all(c.data is Undefined or c.data is data for c in subcharts):
-        # Top level has data; subchart data must be either
-        # undefined or identical to proceed.
-        subcharts = [remove_data(c) for c in subcharts]
-
-    return data, subcharts
-
-
-_Parameter: TypeAlias = (
-    core.VariableParameter | core.TopLevelSelectionParameter | core.SelectionParameter
-)
-
+def _combine_subchart_data(data: Optional[ChartDataType], subcharts: list[ChartType]) -> tuple[Optional[ChartDataType], list[ChartType]]:
+    pass
+_Parameter: TypeAlias = core.VariableParameter | core.TopLevelSelectionParameter | core.SelectionParameter
 
 def _viewless_dict(param: _Parameter) -> dict[str, Any]:
-    d = param.to_dict()
-    d.pop("views", None)
-    return d
-
+    pass
 
 def _needs_name(subchart: ChartType) -> bool:
-    # Only `Chart` objects need a name
-    if (subchart.name is not Undefined) or (not isinstance(subchart, Chart)):
-        return False
+    pass
 
-    # Variable parameters won't receive a views property.
-    return not all(isinstance(p, core.VariableParameter) for p in subchart.params)
-
-
-# Convert SelectionParameters to TopLevelSelectionParameters with a views property.
 def _prepare_to_lift(param: _Parameter) -> _Parameter:
-    param = param.copy()
-
-    if isinstance(param, core.VariableParameter):
-        return param
-
-    if isinstance(param, core.SelectionParameter):
-        return core.TopLevelSelectionParameter(**param.to_dict(), views=[])
-
-    if param.views is Undefined:
-        param.views = []
-
-    return param
-
+    pass
 
 def _remove_duplicate_params(layer: list[ChartType]) -> list[ChartType]:
-    subcharts = [subchart.copy() for subchart in layer]
-    found_params = []
-
-    for subchart in subcharts:
-        if (not hasattr(subchart, "params")) or (utils.is_undefined(subchart.params)):
-            continue
-
-        params: list[_Parameter] = []
-
-        # Ensure the same selection parameter doesn't appear twice
-        for param in subchart.params:
-            if isinstance(param, core.VariableParameter):
-                params.append(param)
-                continue
-
-            p = param.copy()
-            pd = _viewless_dict(p)
-
-            if pd not in found_params:
-                params.append(p)
-                found_params.append(pd)
-
-        if len(params) == 0:
-            subchart.params = Undefined
-        else:
-            subchart.params = params
-
-    return subcharts
-
+    pass
 
 def _view_base_for_chart(obj: Any) -> str:
     """Return a base view name for a chart/layer (for building position-based names)."""
-    name = obj.name
-    parts = name.rsplit("_", 1)
-    if len(parts) == 2 and parts[1].isdigit():
-        return parts[0] or name
-    return name
-
+    pass
 
 def _view_name_for_param(subchart: ChartType, is_concat: bool) -> str:
     """View name for this subchart to add to a param's views."""
-    if isinstance(subchart, Chart):
-        return subchart.name
-    if is_concat and isinstance(subchart, FacetChart):
-        spec = subchart.spec
-        if isinstance(spec, Chart):
-            return spec.name
-        if isinstance(spec, LayerChart) and spec.layer:
-            return spec.layer[0].name
-    return ""
+    pass
 
+def _combine_subchart_params(params: Optional[Sequence[_Parameter]], subcharts: list[ChartType]) -> tuple[Optional[Sequence[_Parameter]], list[ChartType]]:
+    pass
 
-def _combine_subchart_params(  # noqa: C901
-    params: Optional[Sequence[_Parameter]], subcharts: list[ChartType]
-) -> tuple[Optional[Sequence[_Parameter]], list[ChartType]]:
-    if utils.is_undefined(params):
-        params = []
-    # List of triples related to params, (param, dictionary minus views, views)
-    param_info: list[tuple[_Parameter, dict[str, Any], list[str]]] = []
-
-    # Put parameters already found into `param_info`. Copy each param's views so we can
-    # mutate the list in the MERGE branch and so no two entries share the same list.
-    for param in params:
-        p = _prepare_to_lift(param)
-        views = (
-            []
-            if isinstance(p, core.VariableParameter)
-            else list(p.views)
-            if p.views
-            else []
-        )
-        param_info.append((p, _viewless_dict(p), views))
-
-    subcharts = [subchart.copy() for subchart in subcharts]
-    is_concat = len(subcharts) > 1
-
-    for i, subchart in enumerate(subcharts):
-        if (not hasattr(subchart, "params")) or (utils.is_undefined(subchart.params)):
-            continue
-
-        if _needs_name(subchart):
-            # For concatenated charts, we need unique names even for identical charts
-            # Use the hash as a base but append the position to ensure uniqueness
-            base_name = subchart._get_view_hash_name()
-            subchart.name = f"{base_name}_{i}"
-
-        # In concat, FacetCharts get the same content-hash view name; disambiguate by position.
-        if is_concat and isinstance(subchart, FacetChart):
-            spec = subchart.spec
-            subchart.spec = spec.copy(deep=True)
-            spec = subchart.spec
-            if isinstance(spec, LayerChart) and spec.layer:
-                spec.layer[0].name = f"{_view_base_for_chart(spec.layer[0])}_{i}"
-            elif isinstance(spec, Chart):
-                spec.name = f"{_view_base_for_chart(spec)}_{i}"
-
-        for param in subchart.params:
-            p = _prepare_to_lift(param)
-            pd = _viewless_dict(p)
-
-            dlist = [d for _, d, _ in param_info]
-            found = pd in dlist
-
-            if isinstance(p, core.VariableParameter) and found:
-                continue
-
-            if isinstance(p, core.VariableParameter) and not found:
-                param_info.append((p, pd, []))
-                continue
-
-            # At this stage in the loop, p must be a TopLevelSelectionParameter.
-            # Get this subchart's view name from the subchart only (not p.views: params can share lists).
-            view_to_add = _view_name_for_param(subchart, is_concat)
-            # MERGE: start from param's views; APPEND: start from [] so we don't pull in another param's views.
-            views_after = list(p.views or []) if found else []
-            if view_to_add and view_to_add not in views_after:
-                views_after.append(view_to_add)
-
-            if found:
-                merge_idx = dlist.index(pd)
-                _, _, old_views = param_info[merge_idx]
-                new_views = [v for v in views_after if v not in old_views]
-                old_views += new_views
-
-                # Warn when parameters get deduplicated
-                warnings.warn(
-                    "Automatically deduplicated selection parameter with identical configuration. "
-                    "If you want independent parameters, explicitly name them differently (e.g., "
-                    "name='param1', name='param2'). See https://github.com/vega/altair/issues/3891",
-                    category=UserWarning,
-                    stacklevel=5,
-                )
-            else:
-                param_info.append((p, pd, views_after))
-
-        subchart.params = Undefined
-
-    for p, _, v in param_info:
-        if len(v) > 0:
-            p.views = v
-
-    subparams: Any = [p for p, _, _ in param_info]
-
-    if len(subparams) == 0:
-        subparams = Undefined
-
-    return subparams, subcharts
-
-
-def _get_repeat_strings(
-    repeat: list[str] | LayerRepeatMapping | RepeatMapping,
-) -> list[str]:
-    if isinstance(repeat, list):
-        return repeat
-
-    klist = ["row", "column"]  # RepeatMapping
-    if isinstance(repeat, LayerRepeatMapping):
-        klist = ["row", "column", "layer"]
-    rclist = [k for k in klist if repeat[k] is not Undefined]
-    rcstrings = [[f"{k}_{v}" for v in repeat[k]] for k in rclist]
-    retstr: list[str] = ["".join(s) for s in itertools.product(*rcstrings)]
-    return retstr
-
+def _get_repeat_strings(repeat: list[str] | LayerRepeatMapping | RepeatMapping) -> list[str]:
+    pass
 
 def _extend_view_name(v: str, r: str, spec: Chart | LayerChart) -> str:
-    # prevent the same extension from happening more than once
-    if isinstance(spec, Chart):
-        if v.endswith("child__" + r):
-            return v
-        else:
-            return f"{v}_child__{r}"
-    elif isinstance(spec, LayerChart):
-        if v.startswith("child__" + r):
-            return v
-        else:
-            return f"child__{r}_{v}"
-    else:
-        msg = f"Expected 'Chart | LayerChart', but got: {type(spec).__name__!r}"
-        raise TypeError(msg)
+    pass
 
+def _repeat_names(params: Optional[Sequence[_Parameter]], repeat: list[str] | LayerRepeatMapping | RepeatMapping, spec: Chart | LayerChart) -> Optional[Sequence[_Parameter]]:
+    pass
 
-def _repeat_names(
-    params: Optional[Sequence[_Parameter]],
-    repeat: list[str] | LayerRepeatMapping | RepeatMapping,
-    spec: Chart | LayerChart,
-) -> Optional[Sequence[_Parameter]]:
-    if utils.is_undefined(params):
-        return params
-
-    repeat = _get_repeat_strings(repeat)
-    params_named: list[_Parameter] = []
-
-    for param in params:
-        if not isinstance(param, core.TopLevelSelectionParameter):
-            params_named.append(param)
-            continue
-        p = param.copy()
-        views = []
-        repeat_strings = _get_repeat_strings(repeat)
-        for v in param.views:
-            if isinstance(spec, Chart):
-                if any(v.endswith(f"child__{r}") for r in repeat_strings):
-                    views.append(v)
-                else:
-                    views += [_extend_view_name(v, r, spec) for r in repeat_strings]
-            elif isinstance(spec, LayerChart):
-                if any(v.startswith(f"child__{r}") for r in repeat_strings):
-                    views.append(v)
-                else:
-                    views += [_extend_view_name(v, r, spec) for r in repeat_strings]
-
-        p.views = views
-        params_named.append(p)
-
-    return params_named
-
-
-def _remove_layer_props(  # noqa: C901
-    chart: LayerChart, subcharts: list[ChartType], layer_props: Iterable[str]
-) -> tuple[dict[str, Any], list[ChartType]]:
-    def remove_prop(subchart: ChartType, prop: str) -> ChartType:
-        # If subchart is a UnitSpec, then subchart["height"] raises a KeyError
-        try:
-            if subchart[prop] is not Undefined:
-                subchart = subchart.copy()
-                subchart[prop] = Undefined
-        except KeyError:
-            pass
-        return subchart
-
-    output_dict: dict[str, Any] = {}
-
-    if not subcharts:
-        # No subcharts = nothing to do.
-        return output_dict, subcharts
-
-    for prop in layer_props:
-        if chart[prop] is Undefined:
-            # Top level does not have this prop.
-            # Check for consistent props within the subcharts.
-            values = []
-            for c in subcharts:
-                # If c is a UnitSpec, then c["height"] raises a KeyError.
-                try:
-                    val = c[prop]
-                    if val is not Undefined:
-                        values.append(val)
-                except KeyError:
-                    pass
-            if len(values) == 0:
-                pass
-            elif all(v == values[0] for v in values[1:]):
-                output_dict[prop] = values[0]
-            else:
-                msg = f"There are inconsistent values {values} for {prop}"
-                raise ValueError(msg)
-        elif all(
-            getattr(c, prop, Undefined) is Undefined or c[prop] == chart[prop]
-            for c in subcharts
-        ):
-            # Top level has this prop; subchart must either not have the prop
-            # or it must be Undefined or identical to proceed.
-            output_dict[prop] = chart[prop]
-        else:
-            msg = f"There are inconsistent values for {prop}"
-            raise ValueError(msg)
-        subcharts = [remove_prop(c, prop) for c in subcharts]
-
-    return output_dict, subcharts
-
+def _remove_layer_props(chart: LayerChart, subcharts: list[ChartType], layer_props: Iterable[str]) -> tuple[dict[str, Any], list[ChartType]]:
+    pass
 
 @utils.use_signature_func(core.SequenceParams)
-def sequence(
-    start: Optional[float],
-    stop: Optional[float | None] = None,
-    step: Optional[float] = Undefined,
-    as_: Optional[str] = Undefined,
-    **kwds: Any,
-) -> SequenceGenerator:
+def sequence(start: Optional[float], stop: Optional[float | None]=None, step: Optional[float]=Undefined, as_: Optional[str]=Undefined, **kwds: Any) -> SequenceGenerator:
     """Sequence generator."""
-    if stop is None:
-        start, stop = 0, start
-    params = core.SequenceParams(start=start, stop=stop, step=step, **{"as": as_})
-    return core.SequenceGenerator(sequence=params, **kwds)
-
+    pass
 
 @utils.use_signature_func(core.GraticuleParams)
 def graticule(**kwds: Any) -> GraticuleGenerator:
     """Graticule generator."""
-    # graticule: True indicates default parameters
-    graticule: Any = core.GraticuleParams(**kwds) if kwds else True
-    return core.GraticuleGenerator(graticule=graticule)
-
+    pass
 
 def sphere() -> SphereGenerator:
     """Sphere generator."""
-    return core.SphereGenerator(sphere=True)
-
-
-ChartType: TypeAlias = (
-    Chart
-    | RepeatChart
-    | ConcatChart
-    | HConcatChart
-    | VConcatChart
-    | FacetChart
-    | LayerChart
-)
-ConcatType: TypeAlias = (
-    ChartType
-    | core.FacetSpec
-    | core.LayerSpec
-    | core.RepeatSpec
-    | core.FacetedUnitSpec
-    | core.LayerRepeatSpec
-    | core.NonNormalizedSpec
-    | core.NonLayerRepeatSpec
-    | core.ConcatSpecGenericSpec
-    | core.ConcatSpecGenericSpec
-    | core.HConcatSpecGenericSpec
-    | core.VConcatSpecGenericSpec
-)
+    pass
+ChartType: TypeAlias = Chart | RepeatChart | ConcatChart | HConcatChart | VConcatChart | FacetChart | LayerChart
+ConcatType: TypeAlias = ChartType | core.FacetSpec | core.LayerSpec | core.RepeatSpec | core.FacetedUnitSpec | core.LayerRepeatSpec | core.NonNormalizedSpec | core.NonLayerRepeatSpec | core.ConcatSpecGenericSpec | core.ConcatSpecGenericSpec | core.HConcatSpecGenericSpec | core.VConcatSpecGenericSpec
 LayerType: TypeAlias = ChartType | core.UnitSpec | core.LayerSpec
-
 
 def is_chart_type(obj: Any) -> TypeIs[ChartType]:
     """
@@ -5497,7 +3150,4 @@ def is_chart_type(obj: Any) -> TypeIs[ChartType]:
 
     This can be a basic chart but also a repeat, concat, or facet chart.
     """
-    return isinstance(
-        obj,
-        (Chart, RepeatChart, ConcatChart, HConcatChart, VConcatChart, FacetChart, LayerChart)
-    )  # fmt: skip
+    pass

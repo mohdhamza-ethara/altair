@@ -1,506 +1,26 @@
-# The contents of this file are automatically written by
-# tools/generate_schema_wrapper.py. Do not modify directly.
-
 from __future__ import annotations
-
 import json
 import pkgutil
 from typing import TYPE_CHECKING, Any, Literal
-
-from altair.utils.schemapi import (  # noqa: F401
-    SchemaBase,
-    Undefined,
-    UndefinedType,
-    _subclasses,
-)
-
+from altair.utils.schemapi import SchemaBase, Undefined, UndefinedType, _subclasses
 if TYPE_CHECKING:
-    # ruff: noqa: F405
     from collections.abc import Iterator, Sequence
-
     from altair import Parameter
     from altair.typing import Optional
     from altair.vegalite.v6.api import ChartDataType
-
-    from ._typing import *  # noqa: F403
-
-
-__all__ = [
-    "URI",
-    "Aggregate",
-    "AggregateOp",
-    "AggregateTransform",
-    "AggregatedFieldDef",
-    "Align",
-    "AllSortString",
-    "AnyMark",
-    "AnyMarkConfig",
-    "AreaConfig",
-    "ArgmaxDef",
-    "ArgminDef",
-    "AutoSizeParams",
-    "AutosizeType",
-    "Axis",
-    "AxisConfig",
-    "AxisOrient",
-    "AxisResolveMap",
-    "BBox",
-    "BarConfig",
-    "BaseTitleNoValueRefs",
-    "Baseline",
-    "BinExtent",
-    "BinParams",
-    "BinTransform",
-    "BindCheckbox",
-    "BindDirect",
-    "BindInput",
-    "BindRadioSelect",
-    "BindRange",
-    "Binding",
-    "BinnedTimeUnit",
-    "Blend",
-    "BoxPlot",
-    "BoxPlotConfig",
-    "BoxPlotDef",
-    "BrushConfig",
-    "CalculateTransform",
-    "Categorical",
-    "ColorDef",
-    "ColorName",
-    "ColorScheme",
-    "CompositeMark",
-    "CompositeMarkDef",
-    "CompositionConfig",
-    "ConcatSpecGenericSpec",
-    "ConditionalAxisColor",
-    "ConditionalAxisLabelAlign",
-    "ConditionalAxisLabelBaseline",
-    "ConditionalAxisLabelFontStyle",
-    "ConditionalAxisLabelFontWeight",
-    "ConditionalAxisNumber",
-    "ConditionalAxisNumberArray",
-    "ConditionalAxisPropertyAlignnull",
-    "ConditionalAxisPropertyColornull",
-    "ConditionalAxisPropertyFontStylenull",
-    "ConditionalAxisPropertyFontWeightnull",
-    "ConditionalAxisPropertyTextBaselinenull",
-    "ConditionalAxisPropertynumberArraynull",
-    "ConditionalAxisPropertynumbernull",
-    "ConditionalAxisPropertystringnull",
-    "ConditionalAxisString",
-    "ConditionalMarkPropFieldOrDatumDef",
-    "ConditionalMarkPropFieldOrDatumDefTypeForShape",
-    "ConditionalParameterMarkPropFieldOrDatumDef",
-    "ConditionalParameterMarkPropFieldOrDatumDefTypeForShape",
-    "ConditionalParameterStringFieldDef",
-    "ConditionalParameterValueDefGradientstringnullExprRef",
-    "ConditionalParameterValueDefTextExprRef",
-    "ConditionalParameterValueDefnumber",
-    "ConditionalParameterValueDefnumberArrayExprRef",
-    "ConditionalParameterValueDefnumberExprRef",
-    "ConditionalParameterValueDefstringExprRef",
-    "ConditionalParameterValueDefstringnullExprRef",
-    "ConditionalPredicateMarkPropFieldOrDatumDef",
-    "ConditionalPredicateMarkPropFieldOrDatumDefTypeForShape",
-    "ConditionalPredicateStringFieldDef",
-    "ConditionalPredicateValueDefAlignnullExprRef",
-    "ConditionalPredicateValueDefColornullExprRef",
-    "ConditionalPredicateValueDefFontStylenullExprRef",
-    "ConditionalPredicateValueDefFontWeightnullExprRef",
-    "ConditionalPredicateValueDefGradientstringnullExprRef",
-    "ConditionalPredicateValueDefTextBaselinenullExprRef",
-    "ConditionalPredicateValueDefTextExprRef",
-    "ConditionalPredicateValueDefnumber",
-    "ConditionalPredicateValueDefnumberArrayExprRef",
-    "ConditionalPredicateValueDefnumberArraynullExprRef",
-    "ConditionalPredicateValueDefnumberExprRef",
-    "ConditionalPredicateValueDefnumbernullExprRef",
-    "ConditionalPredicateValueDefstringExprRef",
-    "ConditionalPredicateValueDefstringnullExprRef",
-    "ConditionalStringFieldDef",
-    "ConditionalValueDefGradientstringnullExprRef",
-    "ConditionalValueDefTextExprRef",
-    "ConditionalValueDefnumber",
-    "ConditionalValueDefnumberArrayExprRef",
-    "ConditionalValueDefnumberExprRef",
-    "ConditionalValueDefstringExprRef",
-    "ConditionalValueDefstringnullExprRef",
-    "Config",
-    "CsvDataFormat",
-    "Cursor",
-    "Cyclical",
-    "Data",
-    "DataFormat",
-    "DataSource",
-    "Datasets",
-    "DateTime",
-    "DatumDef",
-    "Day",
-    "DensityTransform",
-    "DerivedStream",
-    "DictInlineDataset",
-    "DictSelectionInit",
-    "DictSelectionInitInterval",
-    "Diverging",
-    "DomainUnionWith",
-    "DsvDataFormat",
-    "Element",
-    "Encoding",
-    "EncodingSortField",
-    "ErrorBand",
-    "ErrorBandConfig",
-    "ErrorBandDef",
-    "ErrorBar",
-    "ErrorBarConfig",
-    "ErrorBarDef",
-    "ErrorBarExtent",
-    "EventStream",
-    "EventType",
-    "Expr",
-    "ExprRef",
-    "ExtentTransform",
-    "FacetEncodingFieldDef",
-    "FacetFieldDef",
-    "FacetSpec",
-    "FacetedEncoding",
-    "FacetedUnitSpec",
-    "Feature",
-    "FeatureCollection",
-    "FeatureGeometryGeoJsonProperties",
-    "Field",
-    "FieldDefWithoutScale",
-    "FieldEqualPredicate",
-    "FieldGTEPredicate",
-    "FieldGTPredicate",
-    "FieldLTEPredicate",
-    "FieldLTPredicate",
-    "FieldName",
-    "FieldOneOfPredicate",
-    "FieldOrDatumDefWithConditionDatumDefGradientstringnull",
-    "FieldOrDatumDefWithConditionDatumDefnumber",
-    "FieldOrDatumDefWithConditionDatumDefnumberArray",
-    "FieldOrDatumDefWithConditionDatumDefstringnull",
-    "FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull",
-    "FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull",
-    "FieldOrDatumDefWithConditionMarkPropFieldDefnumber",
-    "FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray",
-    "FieldOrDatumDefWithConditionStringDatumDefText",
-    "FieldOrDatumDefWithConditionStringFieldDefText",
-    "FieldOrDatumDefWithConditionStringFieldDefstring",
-    "FieldRange",
-    "FieldRangePredicate",
-    "FieldValidPredicate",
-    "FilterTransform",
-    "Fit",
-    "FlattenTransform",
-    "FoldTransform",
-    "FontStyle",
-    "FontWeight",
-    "Format",
-    "FormatConfig",
-    "Generator",
-    "GenericUnitSpecEncodingAnyMark",
-    "GeoJsonFeature",
-    "GeoJsonFeatureCollection",
-    "GeoJsonProperties",
-    "Geometry",
-    "GeometryCollection",
-    "Gradient",
-    "GradientStop",
-    "GraticuleGenerator",
-    "GraticuleParams",
-    "HConcatSpecGenericSpec",
-    "Header",
-    "HeaderConfig",
-    "HexColor",
-    "ImputeMethod",
-    "ImputeParams",
-    "ImputeSequence",
-    "ImputeTransform",
-    "InlineData",
-    "InlineDataset",
-    "Interpolate",
-    "IntervalSelectionConfig",
-    "IntervalSelectionConfigWithoutType",
-    "JoinAggregateFieldDef",
-    "JoinAggregateTransform",
-    "JsonDataFormat",
-    "LabelOverlap",
-    "LatLongDef",
-    "LatLongFieldDef",
-    "LayerRepeatMapping",
-    "LayerRepeatSpec",
-    "LayerSpec",
-    "LayoutAlign",
-    "Legend",
-    "LegendBinding",
-    "LegendConfig",
-    "LegendOrient",
-    "LegendResolveMap",
-    "LegendStreamBinding",
-    "LineConfig",
-    "LineString",
-    "LinearGradient",
-    "LocalMultiTimeUnit",
-    "LocalSingleTimeUnit",
-    "Locale",
-    "LoessTransform",
-    "LogicalAndPredicate",
-    "LogicalNotPredicate",
-    "LogicalOrPredicate",
-    "LookupSelection",
-    "LookupTransform",
-    "Mark",
-    "MarkConfig",
-    "MarkDef",
-    "MarkInvalidDataMode",
-    "MarkPropDefGradientstringnull",
-    "MarkPropDefnumber",
-    "MarkPropDefnumberArray",
-    "MarkPropDefstringnullTypeForShape",
-    "MarkType",
-    "MergedStream",
-    "Month",
-    "MultiLineString",
-    "MultiPoint",
-    "MultiPolygon",
-    "MultiTimeUnit",
-    "NamedData",
-    "NonArgAggregateOp",
-    "NonLayerRepeatSpec",
-    "NonNormalizedSpec",
-    "NumberLocale",
-    "NumericArrayMarkPropDef",
-    "NumericMarkPropDef",
-    "OffsetDef",
-    "OrderFieldDef",
-    "OrderOnlyDef",
-    "OrderValueDef",
-    "Orient",
-    "Orientation",
-    "OverlayMarkDef",
-    "Padding",
-    "ParameterExtent",
-    "ParameterName",
-    "ParameterPredicate",
-    "Parse",
-    "ParseValue",
-    "PivotTransform",
-    "Point",
-    "PointSelectionConfig",
-    "PointSelectionConfigWithoutType",
-    "PolarDef",
-    "Polygon",
-    "Position",
-    "Position2Def",
-    "PositionDatumDef",
-    "PositionDatumDefBase",
-    "PositionDef",
-    "PositionFieldDef",
-    "PositionFieldDefBase",
-    "PositionValueDef",
-    "Predicate",
-    "PredicateComposition",
-    "PrimitiveValue",
-    "Projection",
-    "ProjectionConfig",
-    "ProjectionType",
-    "QuantileTransform",
-    "RadialGradient",
-    "RangeConfig",
-    "RangeEnum",
-    "RangeRaw",
-    "RangeRawArray",
-    "RangeScheme",
-    "RectConfig",
-    "RegressionTransform",
-    "RelativeBandSize",
-    "RepeatMapping",
-    "RepeatRef",
-    "RepeatSpec",
-    "Resolve",
-    "ResolveMode",
-    "Root",
-    "RowColLayoutAlign",
-    "RowColboolean",
-    "RowColnumber",
-    "RowColumnEncodingFieldDef",
-    "SampleTransform",
-    "Scale",
-    "ScaleBinParams",
-    "ScaleBins",
-    "ScaleConfig",
-    "ScaleDatumDef",
-    "ScaleFieldDef",
-    "ScaleInterpolateEnum",
-    "ScaleInterpolateParams",
-    "ScaleInvalidDataConfig",
-    "ScaleInvalidDataShowAsValueangle",
-    "ScaleInvalidDataShowAsValuecolor",
-    "ScaleInvalidDataShowAsValuefill",
-    "ScaleInvalidDataShowAsValuefillOpacity",
-    "ScaleInvalidDataShowAsValueopacity",
-    "ScaleInvalidDataShowAsValueradius",
-    "ScaleInvalidDataShowAsValueshape",
-    "ScaleInvalidDataShowAsValuesize",
-    "ScaleInvalidDataShowAsValuestroke",
-    "ScaleInvalidDataShowAsValuestrokeDash",
-    "ScaleInvalidDataShowAsValuestrokeOpacity",
-    "ScaleInvalidDataShowAsValuestrokeWidth",
-    "ScaleInvalidDataShowAsValuetheta",
-    "ScaleInvalidDataShowAsValuetime",
-    "ScaleInvalidDataShowAsValuex",
-    "ScaleInvalidDataShowAsValuexOffset",
-    "ScaleInvalidDataShowAsValuey",
-    "ScaleInvalidDataShowAsValueyOffset",
-    "ScaleInvalidDataShowAsangle",
-    "ScaleInvalidDataShowAscolor",
-    "ScaleInvalidDataShowAsfill",
-    "ScaleInvalidDataShowAsfillOpacity",
-    "ScaleInvalidDataShowAsopacity",
-    "ScaleInvalidDataShowAsradius",
-    "ScaleInvalidDataShowAsshape",
-    "ScaleInvalidDataShowAssize",
-    "ScaleInvalidDataShowAsstroke",
-    "ScaleInvalidDataShowAsstrokeDash",
-    "ScaleInvalidDataShowAsstrokeOpacity",
-    "ScaleInvalidDataShowAsstrokeWidth",
-    "ScaleInvalidDataShowAstheta",
-    "ScaleInvalidDataShowAstime",
-    "ScaleInvalidDataShowAsx",
-    "ScaleInvalidDataShowAsxOffset",
-    "ScaleInvalidDataShowAsy",
-    "ScaleInvalidDataShowAsyOffset",
-    "ScaleResolveMap",
-    "ScaleType",
-    "SchemaBase",
-    "SchemeParams",
-    "SecondaryFieldDef",
-    "SelectionConfig",
-    "SelectionInit",
-    "SelectionInitInterval",
-    "SelectionInitIntervalMapping",
-    "SelectionInitMapping",
-    "SelectionParameter",
-    "SelectionResolution",
-    "SelectionType",
-    "SequenceGenerator",
-    "SequenceParams",
-    "SequentialMultiHue",
-    "SequentialSingleHue",
-    "ShapeDef",
-    "SharedEncoding",
-    "SingleDefUnitChannel",
-    "SingleTimeUnit",
-    "Sort",
-    "SortArray",
-    "SortByChannel",
-    "SortByChannelDesc",
-    "SortByEncoding",
-    "SortField",
-    "SortOrder",
-    "Spec",
-    "SphereGenerator",
-    "StackOffset",
-    "StackTransform",
-    "StandardType",
-    "Step",
-    "StepFor",
-    "Stream",
-    "StringFieldDef",
-    "StringFieldDefWithCondition",
-    "StringValueDefWithCondition",
-    "StrokeCap",
-    "StrokeJoin",
-    "StyleConfigIndex",
-    "SymbolShape",
-    "TextBaseline",
-    "TextDef",
-    "TextDirection",
-    "TickConfig",
-    "TickCount",
-    "TimeDef",
-    "TimeFieldDef",
-    "TimeFormatSpecifier",
-    "TimeInterval",
-    "TimeIntervalStep",
-    "TimeLocale",
-    "TimeUnit",
-    "TimeUnitParams",
-    "TimeUnitTransform",
-    "TimeUnitTransformParams",
-    "TitleAnchor",
-    "TitleConfig",
-    "TitleFrame",
-    "TitleOrient",
-    "TitleParams",
-    "TooltipContent",
-    "TopLevelConcatSpec",
-    "TopLevelFacetSpec",
-    "TopLevelHConcatSpec",
-    "TopLevelLayerSpec",
-    "TopLevelParameter",
-    "TopLevelRepeatSpec",
-    "TopLevelSelectionParameter",
-    "TopLevelSpec",
-    "TopLevelUnitSpec",
-    "TopLevelVConcatSpec",
-    "TopoDataFormat",
-    "Transform",
-    "Type",
-    "TypeForShape",
-    "TypedFieldDef",
-    "UnitSpec",
-    "UnitSpecWithFrame",
-    "UrlData",
-    "UtcMultiTimeUnit",
-    "UtcSingleTimeUnit",
-    "VConcatSpecGenericSpec",
-    "ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull",
-    "ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull",
-    "ValueDefWithConditionMarkPropFieldOrDatumDefnumber",
-    "ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray",
-    "ValueDefWithConditionMarkPropFieldOrDatumDefstringnull",
-    "ValueDefWithConditionStringFieldDefText",
-    "ValueDefnumber",
-    "ValueDefnumberwidthheightExprRef",
-    "VariableParameter",
-    "Vector2DateTime",
-    "Vector2Vector2number",
-    "Vector2boolean",
-    "Vector2number",
-    "Vector2string",
-    "Vector3number",
-    "Vector7string",
-    "Vector10string",
-    "Vector12string",
-    "VegaLiteSchema",
-    "ViewBackground",
-    "ViewConfig",
-    "WindowEventType",
-    "WindowFieldDef",
-    "WindowOnlyOp",
-    "WindowTransform",
-    "load_schema",
-]
-
+    from ._typing import *
+__all__ = ['URI', 'Aggregate', 'AggregateOp', 'AggregateTransform', 'AggregatedFieldDef', 'Align', 'AllSortString', 'AnyMark', 'AnyMarkConfig', 'AreaConfig', 'ArgmaxDef', 'ArgminDef', 'AutoSizeParams', 'AutosizeType', 'Axis', 'AxisConfig', 'AxisOrient', 'AxisResolveMap', 'BBox', 'BarConfig', 'BaseTitleNoValueRefs', 'Baseline', 'BinExtent', 'BinParams', 'BinTransform', 'BindCheckbox', 'BindDirect', 'BindInput', 'BindRadioSelect', 'BindRange', 'Binding', 'BinnedTimeUnit', 'Blend', 'BoxPlot', 'BoxPlotConfig', 'BoxPlotDef', 'BrushConfig', 'CalculateTransform', 'Categorical', 'ColorDef', 'ColorName', 'ColorScheme', 'CompositeMark', 'CompositeMarkDef', 'CompositionConfig', 'ConcatSpecGenericSpec', 'ConditionalAxisColor', 'ConditionalAxisLabelAlign', 'ConditionalAxisLabelBaseline', 'ConditionalAxisLabelFontStyle', 'ConditionalAxisLabelFontWeight', 'ConditionalAxisNumber', 'ConditionalAxisNumberArray', 'ConditionalAxisPropertyAlignnull', 'ConditionalAxisPropertyColornull', 'ConditionalAxisPropertyFontStylenull', 'ConditionalAxisPropertyFontWeightnull', 'ConditionalAxisPropertyTextBaselinenull', 'ConditionalAxisPropertynumberArraynull', 'ConditionalAxisPropertynumbernull', 'ConditionalAxisPropertystringnull', 'ConditionalAxisString', 'ConditionalMarkPropFieldOrDatumDef', 'ConditionalMarkPropFieldOrDatumDefTypeForShape', 'ConditionalParameterMarkPropFieldOrDatumDef', 'ConditionalParameterMarkPropFieldOrDatumDefTypeForShape', 'ConditionalParameterStringFieldDef', 'ConditionalParameterValueDefGradientstringnullExprRef', 'ConditionalParameterValueDefTextExprRef', 'ConditionalParameterValueDefnumber', 'ConditionalParameterValueDefnumberArrayExprRef', 'ConditionalParameterValueDefnumberExprRef', 'ConditionalParameterValueDefstringExprRef', 'ConditionalParameterValueDefstringnullExprRef', 'ConditionalPredicateMarkPropFieldOrDatumDef', 'ConditionalPredicateMarkPropFieldOrDatumDefTypeForShape', 'ConditionalPredicateStringFieldDef', 'ConditionalPredicateValueDefAlignnullExprRef', 'ConditionalPredicateValueDefColornullExprRef', 'ConditionalPredicateValueDefFontStylenullExprRef', 'ConditionalPredicateValueDefFontWeightnullExprRef', 'ConditionalPredicateValueDefGradientstringnullExprRef', 'ConditionalPredicateValueDefTextBaselinenullExprRef', 'ConditionalPredicateValueDefTextExprRef', 'ConditionalPredicateValueDefnumber', 'ConditionalPredicateValueDefnumberArrayExprRef', 'ConditionalPredicateValueDefnumberArraynullExprRef', 'ConditionalPredicateValueDefnumberExprRef', 'ConditionalPredicateValueDefnumbernullExprRef', 'ConditionalPredicateValueDefstringExprRef', 'ConditionalPredicateValueDefstringnullExprRef', 'ConditionalStringFieldDef', 'ConditionalValueDefGradientstringnullExprRef', 'ConditionalValueDefTextExprRef', 'ConditionalValueDefnumber', 'ConditionalValueDefnumberArrayExprRef', 'ConditionalValueDefnumberExprRef', 'ConditionalValueDefstringExprRef', 'ConditionalValueDefstringnullExprRef', 'Config', 'CsvDataFormat', 'Cursor', 'Cyclical', 'Data', 'DataFormat', 'DataSource', 'Datasets', 'DateTime', 'DatumDef', 'Day', 'DensityTransform', 'DerivedStream', 'DictInlineDataset', 'DictSelectionInit', 'DictSelectionInitInterval', 'Diverging', 'DomainUnionWith', 'DsvDataFormat', 'Element', 'Encoding', 'EncodingSortField', 'ErrorBand', 'ErrorBandConfig', 'ErrorBandDef', 'ErrorBar', 'ErrorBarConfig', 'ErrorBarDef', 'ErrorBarExtent', 'EventStream', 'EventType', 'Expr', 'ExprRef', 'ExtentTransform', 'FacetEncodingFieldDef', 'FacetFieldDef', 'FacetSpec', 'FacetedEncoding', 'FacetedUnitSpec', 'Feature', 'FeatureCollection', 'FeatureGeometryGeoJsonProperties', 'Field', 'FieldDefWithoutScale', 'FieldEqualPredicate', 'FieldGTEPredicate', 'FieldGTPredicate', 'FieldLTEPredicate', 'FieldLTPredicate', 'FieldName', 'FieldOneOfPredicate', 'FieldOrDatumDefWithConditionDatumDefGradientstringnull', 'FieldOrDatumDefWithConditionDatumDefnumber', 'FieldOrDatumDefWithConditionDatumDefnumberArray', 'FieldOrDatumDefWithConditionDatumDefstringnull', 'FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull', 'FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull', 'FieldOrDatumDefWithConditionMarkPropFieldDefnumber', 'FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray', 'FieldOrDatumDefWithConditionStringDatumDefText', 'FieldOrDatumDefWithConditionStringFieldDefText', 'FieldOrDatumDefWithConditionStringFieldDefstring', 'FieldRange', 'FieldRangePredicate', 'FieldValidPredicate', 'FilterTransform', 'Fit', 'FlattenTransform', 'FoldTransform', 'FontStyle', 'FontWeight', 'Format', 'FormatConfig', 'Generator', 'GenericUnitSpecEncodingAnyMark', 'GeoJsonFeature', 'GeoJsonFeatureCollection', 'GeoJsonProperties', 'Geometry', 'GeometryCollection', 'Gradient', 'GradientStop', 'GraticuleGenerator', 'GraticuleParams', 'HConcatSpecGenericSpec', 'Header', 'HeaderConfig', 'HexColor', 'ImputeMethod', 'ImputeParams', 'ImputeSequence', 'ImputeTransform', 'InlineData', 'InlineDataset', 'Interpolate', 'IntervalSelectionConfig', 'IntervalSelectionConfigWithoutType', 'JoinAggregateFieldDef', 'JoinAggregateTransform', 'JsonDataFormat', 'LabelOverlap', 'LatLongDef', 'LatLongFieldDef', 'LayerRepeatMapping', 'LayerRepeatSpec', 'LayerSpec', 'LayoutAlign', 'Legend', 'LegendBinding', 'LegendConfig', 'LegendOrient', 'LegendResolveMap', 'LegendStreamBinding', 'LineConfig', 'LineString', 'LinearGradient', 'LocalMultiTimeUnit', 'LocalSingleTimeUnit', 'Locale', 'LoessTransform', 'LogicalAndPredicate', 'LogicalNotPredicate', 'LogicalOrPredicate', 'LookupSelection', 'LookupTransform', 'Mark', 'MarkConfig', 'MarkDef', 'MarkInvalidDataMode', 'MarkPropDefGradientstringnull', 'MarkPropDefnumber', 'MarkPropDefnumberArray', 'MarkPropDefstringnullTypeForShape', 'MarkType', 'MergedStream', 'Month', 'MultiLineString', 'MultiPoint', 'MultiPolygon', 'MultiTimeUnit', 'NamedData', 'NonArgAggregateOp', 'NonLayerRepeatSpec', 'NonNormalizedSpec', 'NumberLocale', 'NumericArrayMarkPropDef', 'NumericMarkPropDef', 'OffsetDef', 'OrderFieldDef', 'OrderOnlyDef', 'OrderValueDef', 'Orient', 'Orientation', 'OverlayMarkDef', 'Padding', 'ParameterExtent', 'ParameterName', 'ParameterPredicate', 'Parse', 'ParseValue', 'PivotTransform', 'Point', 'PointSelectionConfig', 'PointSelectionConfigWithoutType', 'PolarDef', 'Polygon', 'Position', 'Position2Def', 'PositionDatumDef', 'PositionDatumDefBase', 'PositionDef', 'PositionFieldDef', 'PositionFieldDefBase', 'PositionValueDef', 'Predicate', 'PredicateComposition', 'PrimitiveValue', 'Projection', 'ProjectionConfig', 'ProjectionType', 'QuantileTransform', 'RadialGradient', 'RangeConfig', 'RangeEnum', 'RangeRaw', 'RangeRawArray', 'RangeScheme', 'RectConfig', 'RegressionTransform', 'RelativeBandSize', 'RepeatMapping', 'RepeatRef', 'RepeatSpec', 'Resolve', 'ResolveMode', 'Root', 'RowColLayoutAlign', 'RowColboolean', 'RowColnumber', 'RowColumnEncodingFieldDef', 'SampleTransform', 'Scale', 'ScaleBinParams', 'ScaleBins', 'ScaleConfig', 'ScaleDatumDef', 'ScaleFieldDef', 'ScaleInterpolateEnum', 'ScaleInterpolateParams', 'ScaleInvalidDataConfig', 'ScaleInvalidDataShowAsValueangle', 'ScaleInvalidDataShowAsValuecolor', 'ScaleInvalidDataShowAsValuefill', 'ScaleInvalidDataShowAsValuefillOpacity', 'ScaleInvalidDataShowAsValueopacity', 'ScaleInvalidDataShowAsValueradius', 'ScaleInvalidDataShowAsValueshape', 'ScaleInvalidDataShowAsValuesize', 'ScaleInvalidDataShowAsValuestroke', 'ScaleInvalidDataShowAsValuestrokeDash', 'ScaleInvalidDataShowAsValuestrokeOpacity', 'ScaleInvalidDataShowAsValuestrokeWidth', 'ScaleInvalidDataShowAsValuetheta', 'ScaleInvalidDataShowAsValuetime', 'ScaleInvalidDataShowAsValuex', 'ScaleInvalidDataShowAsValuexOffset', 'ScaleInvalidDataShowAsValuey', 'ScaleInvalidDataShowAsValueyOffset', 'ScaleInvalidDataShowAsangle', 'ScaleInvalidDataShowAscolor', 'ScaleInvalidDataShowAsfill', 'ScaleInvalidDataShowAsfillOpacity', 'ScaleInvalidDataShowAsopacity', 'ScaleInvalidDataShowAsradius', 'ScaleInvalidDataShowAsshape', 'ScaleInvalidDataShowAssize', 'ScaleInvalidDataShowAsstroke', 'ScaleInvalidDataShowAsstrokeDash', 'ScaleInvalidDataShowAsstrokeOpacity', 'ScaleInvalidDataShowAsstrokeWidth', 'ScaleInvalidDataShowAstheta', 'ScaleInvalidDataShowAstime', 'ScaleInvalidDataShowAsx', 'ScaleInvalidDataShowAsxOffset', 'ScaleInvalidDataShowAsy', 'ScaleInvalidDataShowAsyOffset', 'ScaleResolveMap', 'ScaleType', 'SchemaBase', 'SchemeParams', 'SecondaryFieldDef', 'SelectionConfig', 'SelectionInit', 'SelectionInitInterval', 'SelectionInitIntervalMapping', 'SelectionInitMapping', 'SelectionParameter', 'SelectionResolution', 'SelectionType', 'SequenceGenerator', 'SequenceParams', 'SequentialMultiHue', 'SequentialSingleHue', 'ShapeDef', 'SharedEncoding', 'SingleDefUnitChannel', 'SingleTimeUnit', 'Sort', 'SortArray', 'SortByChannel', 'SortByChannelDesc', 'SortByEncoding', 'SortField', 'SortOrder', 'Spec', 'SphereGenerator', 'StackOffset', 'StackTransform', 'StandardType', 'Step', 'StepFor', 'Stream', 'StringFieldDef', 'StringFieldDefWithCondition', 'StringValueDefWithCondition', 'StrokeCap', 'StrokeJoin', 'StyleConfigIndex', 'SymbolShape', 'TextBaseline', 'TextDef', 'TextDirection', 'TickConfig', 'TickCount', 'TimeDef', 'TimeFieldDef', 'TimeFormatSpecifier', 'TimeInterval', 'TimeIntervalStep', 'TimeLocale', 'TimeUnit', 'TimeUnitParams', 'TimeUnitTransform', 'TimeUnitTransformParams', 'TitleAnchor', 'TitleConfig', 'TitleFrame', 'TitleOrient', 'TitleParams', 'TooltipContent', 'TopLevelConcatSpec', 'TopLevelFacetSpec', 'TopLevelHConcatSpec', 'TopLevelLayerSpec', 'TopLevelParameter', 'TopLevelRepeatSpec', 'TopLevelSelectionParameter', 'TopLevelSpec', 'TopLevelUnitSpec', 'TopLevelVConcatSpec', 'TopoDataFormat', 'Transform', 'Type', 'TypeForShape', 'TypedFieldDef', 'UnitSpec', 'UnitSpecWithFrame', 'UrlData', 'UtcMultiTimeUnit', 'UtcSingleTimeUnit', 'VConcatSpecGenericSpec', 'ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull', 'ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull', 'ValueDefWithConditionMarkPropFieldOrDatumDefnumber', 'ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray', 'ValueDefWithConditionMarkPropFieldOrDatumDefstringnull', 'ValueDefWithConditionStringFieldDefText', 'ValueDefnumber', 'ValueDefnumberwidthheightExprRef', 'VariableParameter', 'Vector2DateTime', 'Vector2Vector2number', 'Vector2boolean', 'Vector2number', 'Vector2string', 'Vector3number', 'Vector7string', 'Vector10string', 'Vector12string', 'VegaLiteSchema', 'ViewBackground', 'ViewConfig', 'WindowEventType', 'WindowFieldDef', 'WindowOnlyOp', 'WindowTransform', 'load_schema']
 
 def load_schema() -> dict:
     """Load the json schema associated with this module's functions."""
-    schema_bytes = pkgutil.get_data(__name__, "vega-lite-schema.json")
-    if schema_bytes is None:
-        msg = "Unable to load vega-lite-schema.json"
-        raise ValueError(msg)
-    return json.loads(schema_bytes.decode("utf-8"))
-
+    pass
 
 class VegaLiteSchema(SchemaBase):
     _rootschema = load_schema()
 
     @classmethod
     def _default_wrapper_classes(cls) -> Iterator[type[Any]]:
-        return _subclasses(VegaLiteSchema)
-
+        pass
 
 class Root(VegaLiteSchema):
     """
@@ -509,30 +29,24 @@ class Root(VegaLiteSchema):
     A Vega-Lite top-level specification. This is the root class for all Vega-Lite
     specifications. (The json schema is generated from this type.)
     """
-
     _schema = VegaLiteSchema._rootschema
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class Aggregate(VegaLiteSchema):
     """Aggregate schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Aggregate"}
+    _schema = {'$ref': '#/definitions/Aggregate'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class AggregateOp(VegaLiteSchema):
     """AggregateOp schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/AggregateOp"}
+    _schema = {'$ref': '#/definitions/AggregateOp'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class AggregatedFieldDef(VegaLiteSchema):
     """
@@ -550,44 +64,31 @@ class AggregatedFieldDef(VegaLiteSchema):
     as : str, :class:`FieldName`
         The output field names to use for each aggregated field.
     """
+    _schema = {'$ref': '#/definitions/AggregatedFieldDef'}
 
-    _schema = {"$ref": "#/definitions/AggregatedFieldDef"}
-
-    def __init__(
-        self,
-        op: Optional[SchemaBase | AggregateOp_T] = Undefined,
-        field: Optional[str | SchemaBase] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, op: Optional[SchemaBase | AggregateOp_T]=Undefined, field: Optional[str | SchemaBase]=Undefined, **kwds):
         super().__init__(op=op, field=field, **kwds)
-
 
 class Align(VegaLiteSchema):
     """Align schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Align"}
+    _schema = {'$ref': '#/definitions/Align'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class AnyMark(VegaLiteSchema):
     """AnyMark schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/AnyMark"}
+    _schema = {'$ref': '#/definitions/AnyMark'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class AnyMarkConfig(VegaLiteSchema):
     """AnyMarkConfig schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/AnyMarkConfig"}
+    _schema = {'$ref': '#/definitions/AnyMarkConfig'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class AreaConfig(AnyMarkConfig):
     """
@@ -990,183 +491,10 @@ class AreaConfig(AnyMarkConfig):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
+    _schema = {'$ref': '#/definitions/AreaConfig'}
 
-    _schema = {"$ref": "#/definitions/AreaConfig"}
-
-    def __init__(
-        self,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        endAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        line: Optional[bool | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        point: Optional[bool | SchemaBase | Literal["transparent"] | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        startAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            baseline=baseline,
-            blend=blend,
-            color=color,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            endAngle=endAngle,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            line=line,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            point=point,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            startAngle=startAngle,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            y=y,
-            y2=y2,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, endAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, line: Optional[bool | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, point: Optional[bool | SchemaBase | Literal['transparent'] | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, startAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, **kwds):
+        super().__init__(align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, baseline=baseline, blend=blend, color=color, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, dx=dx, dy=dy, ellipsis=ellipsis, endAngle=endAngle, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, line=line, lineBreak=lineBreak, lineHeight=lineHeight, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, point=point, radius=radius, radius2=radius2, shape=shape, size=size, smooth=smooth, startAngle=startAngle, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, tension=tension, text=text, theta=theta, theta2=theta2, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, y=y, y2=y2, **kwds)
 
 class ArgmaxDef(Aggregate):
     """
@@ -1177,12 +505,10 @@ class ArgmaxDef(Aggregate):
     argmax : str, :class:`FieldName`
 
     """
+    _schema = {'$ref': '#/definitions/ArgmaxDef'}
 
-    _schema = {"$ref": "#/definitions/ArgmaxDef"}
-
-    def __init__(self, argmax: Optional[str | SchemaBase] = Undefined, **kwds):
+    def __init__(self, argmax: Optional[str | SchemaBase]=Undefined, **kwds):
         super().__init__(argmax=argmax, **kwds)
-
 
 class ArgminDef(Aggregate):
     """
@@ -1193,12 +519,10 @@ class ArgminDef(Aggregate):
     argmin : str, :class:`FieldName`
 
     """
+    _schema = {'$ref': '#/definitions/ArgminDef'}
 
-    _schema = {"$ref": "#/definitions/ArgminDef"}
-
-    def __init__(self, argmin: Optional[str | SchemaBase] = Undefined, **kwds):
+    def __init__(self, argmin: Optional[str | SchemaBase]=Undefined, **kwds):
         super().__init__(argmin=argmin, **kwds)
-
 
 class AutoSizeParams(VegaLiteSchema):
     """
@@ -1228,27 +552,17 @@ class AutoSizeParams(VegaLiteSchema):
 
         **Default value**: ``"pad"``
     """
+    _schema = {'$ref': '#/definitions/AutoSizeParams'}
 
-    _schema = {"$ref": "#/definitions/AutoSizeParams"}
-
-    def __init__(
-        self,
-        contains: Optional[Literal["content", "padding"]] = Undefined,
-        resize: Optional[bool] = Undefined,
-        type: Optional[SchemaBase | AutosizeType_T] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, contains: Optional[Literal['content', 'padding']]=Undefined, resize: Optional[bool]=Undefined, type: Optional[SchemaBase | AutosizeType_T]=Undefined, **kwds):
         super().__init__(contains=contains, resize=resize, type=type, **kwds)
-
 
 class AutosizeType(VegaLiteSchema):
     """AutosizeType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/AutosizeType"}
+    _schema = {'$ref': '#/definitions/AutosizeType'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Axis(VegaLiteSchema):
     """
@@ -1627,207 +941,10 @@ class Axis(VegaLiteSchema):
 
         **Default value:** ``0`` (behind the marks).
     """
+    _schema = {'$ref': '#/definitions/Axis'}
 
-    _schema = {"$ref": "#/definitions/Axis"}
-
-    def __init__(
-        self,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandPosition: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[bool] = Undefined,
-        domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        domainColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        domainDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        domainDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        grid: Optional[bool] = Undefined,
-        gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        gridColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        gridDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelBound: Optional[bool | float | Parameter | SchemaBase | Map] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFlush: Optional[bool | float] = Undefined,
-        labelFlushOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        maxExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T] = Undefined,
-        position: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tickBand: Optional[
-            Parameter | SchemaBase | Literal["center", "extent"] | Map
-        ] = Undefined,
-        tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        tickColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        tickDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickExtra: Optional[bool] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickRound: Optional[bool] = Undefined,
-        tickSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ticks: Optional[bool] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aria=aria,
-            bandPosition=bandPosition,
-            description=description,
-            domain=domain,
-            domainCap=domainCap,
-            domainColor=domainColor,
-            domainDash=domainDash,
-            domainDashOffset=domainDashOffset,
-            domainOpacity=domainOpacity,
-            domainWidth=domainWidth,
-            format=format,
-            formatType=formatType,
-            grid=grid,
-            gridCap=gridCap,
-            gridColor=gridColor,
-            gridDash=gridDash,
-            gridDashOffset=gridDashOffset,
-            gridOpacity=gridOpacity,
-            gridWidth=gridWidth,
-            labelAlign=labelAlign,
-            labelAngle=labelAngle,
-            labelBaseline=labelBaseline,
-            labelBound=labelBound,
-            labelColor=labelColor,
-            labelExpr=labelExpr,
-            labelFlush=labelFlush,
-            labelFlushOffset=labelFlushOffset,
-            labelFont=labelFont,
-            labelFontSize=labelFontSize,
-            labelFontStyle=labelFontStyle,
-            labelFontWeight=labelFontWeight,
-            labelLimit=labelLimit,
-            labelLineHeight=labelLineHeight,
-            labelOffset=labelOffset,
-            labelOpacity=labelOpacity,
-            labelOverlap=labelOverlap,
-            labelPadding=labelPadding,
-            labelSeparation=labelSeparation,
-            labels=labels,
-            maxExtent=maxExtent,
-            minExtent=minExtent,
-            offset=offset,
-            orient=orient,
-            position=position,
-            style=style,
-            tickBand=tickBand,
-            tickCap=tickCap,
-            tickColor=tickColor,
-            tickCount=tickCount,
-            tickDash=tickDash,
-            tickDashOffset=tickDashOffset,
-            tickExtra=tickExtra,
-            tickMinStep=tickMinStep,
-            tickOffset=tickOffset,
-            tickOpacity=tickOpacity,
-            tickRound=tickRound,
-            tickSize=tickSize,
-            tickWidth=tickWidth,
-            ticks=ticks,
-            title=title,
-            titleAlign=titleAlign,
-            titleAnchor=titleAnchor,
-            titleAngle=titleAngle,
-            titleBaseline=titleBaseline,
-            titleColor=titleColor,
-            titleFont=titleFont,
-            titleFontSize=titleFontSize,
-            titleFontStyle=titleFontStyle,
-            titleFontWeight=titleFontWeight,
-            titleLimit=titleLimit,
-            titleLineHeight=titleLineHeight,
-            titleOpacity=titleOpacity,
-            titlePadding=titlePadding,
-            titleX=titleX,
-            titleY=titleY,
-            translate=translate,
-            values=values,
-            zindex=zindex,
-            **kwds,
-        )
-
+    def __init__(self, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandPosition: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, domain: Optional[bool]=Undefined, domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, domainColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, domainDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, domainDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, grid: Optional[bool]=Undefined, gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, gridColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, gridDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelBound: Optional[bool | float | Parameter | SchemaBase | Map]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFlush: Optional[bool | float]=Undefined, labelFlushOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, maxExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, minExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T]=Undefined, position: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tickBand: Optional[Parameter | SchemaBase | Literal['center', 'extent'] | Map]=Undefined, tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, tickColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, tickDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickExtra: Optional[bool]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickRound: Optional[bool]=Undefined, tickSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, ticks: Optional[bool]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleX: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleY: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[float | Parameter | SchemaBase | Map]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined, **kwds):
+        super().__init__(aria=aria, bandPosition=bandPosition, description=description, domain=domain, domainCap=domainCap, domainColor=domainColor, domainDash=domainDash, domainDashOffset=domainDashOffset, domainOpacity=domainOpacity, domainWidth=domainWidth, format=format, formatType=formatType, grid=grid, gridCap=gridCap, gridColor=gridColor, gridDash=gridDash, gridDashOffset=gridDashOffset, gridOpacity=gridOpacity, gridWidth=gridWidth, labelAlign=labelAlign, labelAngle=labelAngle, labelBaseline=labelBaseline, labelBound=labelBound, labelColor=labelColor, labelExpr=labelExpr, labelFlush=labelFlush, labelFlushOffset=labelFlushOffset, labelFont=labelFont, labelFontSize=labelFontSize, labelFontStyle=labelFontStyle, labelFontWeight=labelFontWeight, labelLimit=labelLimit, labelLineHeight=labelLineHeight, labelOffset=labelOffset, labelOpacity=labelOpacity, labelOverlap=labelOverlap, labelPadding=labelPadding, labelSeparation=labelSeparation, labels=labels, maxExtent=maxExtent, minExtent=minExtent, offset=offset, orient=orient, position=position, style=style, tickBand=tickBand, tickCap=tickCap, tickColor=tickColor, tickCount=tickCount, tickDash=tickDash, tickDashOffset=tickDashOffset, tickExtra=tickExtra, tickMinStep=tickMinStep, tickOffset=tickOffset, tickOpacity=tickOpacity, tickRound=tickRound, tickSize=tickSize, tickWidth=tickWidth, ticks=ticks, title=title, titleAlign=titleAlign, titleAnchor=titleAnchor, titleAngle=titleAngle, titleBaseline=titleBaseline, titleColor=titleColor, titleFont=titleFont, titleFontSize=titleFontSize, titleFontStyle=titleFontStyle, titleFontWeight=titleFontWeight, titleLimit=titleLimit, titleLineHeight=titleLineHeight, titleOpacity=titleOpacity, titlePadding=titlePadding, titleX=titleX, titleY=titleY, translate=translate, values=values, zindex=zindex, **kwds)
 
 class AxisConfig(VegaLiteSchema):
     """
@@ -2208,218 +1325,17 @@ class AxisConfig(VegaLiteSchema):
 
         **Default value:** ``0`` (behind the marks).
     """
+    _schema = {'$ref': '#/definitions/AxisConfig'}
 
-    _schema = {"$ref": "#/definitions/AxisConfig"}
-
-    def __init__(
-        self,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandPosition: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        disable: Optional[bool] = Undefined,
-        domain: Optional[bool] = Undefined,
-        domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        domainColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        domainDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        domainDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        grid: Optional[bool] = Undefined,
-        gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        gridColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        gridDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelBound: Optional[bool | float | Parameter | SchemaBase | Map] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFlush: Optional[bool | float] = Undefined,
-        labelFlushOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        maxExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T] = Undefined,
-        position: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tickBand: Optional[
-            Parameter | SchemaBase | Literal["center", "extent"] | Map
-        ] = Undefined,
-        tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        tickColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        tickDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickExtra: Optional[bool] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickRound: Optional[bool] = Undefined,
-        tickSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ticks: Optional[bool] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aria=aria,
-            bandPosition=bandPosition,
-            description=description,
-            disable=disable,
-            domain=domain,
-            domainCap=domainCap,
-            domainColor=domainColor,
-            domainDash=domainDash,
-            domainDashOffset=domainDashOffset,
-            domainOpacity=domainOpacity,
-            domainWidth=domainWidth,
-            format=format,
-            formatType=formatType,
-            grid=grid,
-            gridCap=gridCap,
-            gridColor=gridColor,
-            gridDash=gridDash,
-            gridDashOffset=gridDashOffset,
-            gridOpacity=gridOpacity,
-            gridWidth=gridWidth,
-            labelAlign=labelAlign,
-            labelAngle=labelAngle,
-            labelBaseline=labelBaseline,
-            labelBound=labelBound,
-            labelColor=labelColor,
-            labelExpr=labelExpr,
-            labelFlush=labelFlush,
-            labelFlushOffset=labelFlushOffset,
-            labelFont=labelFont,
-            labelFontSize=labelFontSize,
-            labelFontStyle=labelFontStyle,
-            labelFontWeight=labelFontWeight,
-            labelLimit=labelLimit,
-            labelLineHeight=labelLineHeight,
-            labelOffset=labelOffset,
-            labelOpacity=labelOpacity,
-            labelOverlap=labelOverlap,
-            labelPadding=labelPadding,
-            labelSeparation=labelSeparation,
-            labels=labels,
-            maxExtent=maxExtent,
-            minExtent=minExtent,
-            offset=offset,
-            orient=orient,
-            position=position,
-            style=style,
-            tickBand=tickBand,
-            tickCap=tickCap,
-            tickColor=tickColor,
-            tickCount=tickCount,
-            tickDash=tickDash,
-            tickDashOffset=tickDashOffset,
-            tickExtra=tickExtra,
-            tickMinStep=tickMinStep,
-            tickOffset=tickOffset,
-            tickOpacity=tickOpacity,
-            tickRound=tickRound,
-            tickSize=tickSize,
-            tickWidth=tickWidth,
-            ticks=ticks,
-            title=title,
-            titleAlign=titleAlign,
-            titleAnchor=titleAnchor,
-            titleAngle=titleAngle,
-            titleBaseline=titleBaseline,
-            titleColor=titleColor,
-            titleFont=titleFont,
-            titleFontSize=titleFontSize,
-            titleFontStyle=titleFontStyle,
-            titleFontWeight=titleFontWeight,
-            titleLimit=titleLimit,
-            titleLineHeight=titleLineHeight,
-            titleOpacity=titleOpacity,
-            titlePadding=titlePadding,
-            titleX=titleX,
-            titleY=titleY,
-            translate=translate,
-            values=values,
-            zindex=zindex,
-            **kwds,
-        )
-
+    def __init__(self, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandPosition: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, disable: Optional[bool]=Undefined, domain: Optional[bool]=Undefined, domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, domainColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, domainDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, domainDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, grid: Optional[bool]=Undefined, gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, gridColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, gridDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelBound: Optional[bool | float | Parameter | SchemaBase | Map]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFlush: Optional[bool | float]=Undefined, labelFlushOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, maxExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, minExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T]=Undefined, position: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tickBand: Optional[Parameter | SchemaBase | Literal['center', 'extent'] | Map]=Undefined, tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, tickColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, tickDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickExtra: Optional[bool]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickRound: Optional[bool]=Undefined, tickSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, ticks: Optional[bool]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleX: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleY: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[float | Parameter | SchemaBase | Map]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined, **kwds):
+        super().__init__(aria=aria, bandPosition=bandPosition, description=description, disable=disable, domain=domain, domainCap=domainCap, domainColor=domainColor, domainDash=domainDash, domainDashOffset=domainDashOffset, domainOpacity=domainOpacity, domainWidth=domainWidth, format=format, formatType=formatType, grid=grid, gridCap=gridCap, gridColor=gridColor, gridDash=gridDash, gridDashOffset=gridDashOffset, gridOpacity=gridOpacity, gridWidth=gridWidth, labelAlign=labelAlign, labelAngle=labelAngle, labelBaseline=labelBaseline, labelBound=labelBound, labelColor=labelColor, labelExpr=labelExpr, labelFlush=labelFlush, labelFlushOffset=labelFlushOffset, labelFont=labelFont, labelFontSize=labelFontSize, labelFontStyle=labelFontStyle, labelFontWeight=labelFontWeight, labelLimit=labelLimit, labelLineHeight=labelLineHeight, labelOffset=labelOffset, labelOpacity=labelOpacity, labelOverlap=labelOverlap, labelPadding=labelPadding, labelSeparation=labelSeparation, labels=labels, maxExtent=maxExtent, minExtent=minExtent, offset=offset, orient=orient, position=position, style=style, tickBand=tickBand, tickCap=tickCap, tickColor=tickColor, tickCount=tickCount, tickDash=tickDash, tickDashOffset=tickDashOffset, tickExtra=tickExtra, tickMinStep=tickMinStep, tickOffset=tickOffset, tickOpacity=tickOpacity, tickRound=tickRound, tickSize=tickSize, tickWidth=tickWidth, ticks=ticks, title=title, titleAlign=titleAlign, titleAnchor=titleAnchor, titleAngle=titleAngle, titleBaseline=titleBaseline, titleColor=titleColor, titleFont=titleFont, titleFontSize=titleFontSize, titleFontStyle=titleFontStyle, titleFontWeight=titleFontWeight, titleLimit=titleLimit, titleLineHeight=titleLineHeight, titleOpacity=titleOpacity, titlePadding=titlePadding, titleX=titleX, titleY=titleY, translate=translate, values=values, zindex=zindex, **kwds)
 
 class AxisOrient(VegaLiteSchema):
     """AxisOrient schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/AxisOrient"}
+    _schema = {'$ref': '#/definitions/AxisOrient'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class AxisResolveMap(VegaLiteSchema):
     """
@@ -2432,17 +1348,10 @@ class AxisResolveMap(VegaLiteSchema):
     y : :class:`ResolveMode`, Literal['independent', 'shared']
 
     """
+    _schema = {'$ref': '#/definitions/AxisResolveMap'}
 
-    _schema = {"$ref": "#/definitions/AxisResolveMap"}
-
-    def __init__(
-        self,
-        x: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        y: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, x: Optional[SchemaBase | ResolveMode_T]=Undefined, y: Optional[SchemaBase | ResolveMode_T]=Undefined, **kwds):
         super().__init__(x=x, y=y, **kwds)
-
 
 class BBox(VegaLiteSchema):
     """
@@ -2450,12 +1359,10 @@ class BBox(VegaLiteSchema):
 
     Bounding box https://tools.ietf.org/html/rfc7946#section-5
     """
-
-    _schema = {"$ref": "#/definitions/BBox"}
+    _schema = {'$ref': '#/definitions/BBox'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class BarConfig(AnyMarkConfig):
     """
@@ -2852,189 +1759,10 @@ class BarConfig(AnyMarkConfig):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
+    _schema = {'$ref': '#/definitions/BarConfig'}
 
-    _schema = {"$ref": "#/definitions/BarConfig"}
-
-    def __init__(
-        self,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        binSpacing: Optional[float] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        continuousBandSize: Optional[float] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusEnd: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        discreteBandSize: Optional[float | SchemaBase | Map] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        endAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minBandSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        startAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            baseline=baseline,
-            binSpacing=binSpacing,
-            blend=blend,
-            color=color,
-            continuousBandSize=continuousBandSize,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusEnd=cornerRadiusEnd,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            discreteBandSize=discreteBandSize,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            endAngle=endAngle,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            minBandSize=minBandSize,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            startAngle=startAngle,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            y=y,
-            y2=y2,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, binSpacing: Optional[float]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, continuousBandSize: Optional[float]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusEnd: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, discreteBandSize: Optional[float | SchemaBase | Map]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, endAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, minBandSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, startAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, **kwds):
+        super().__init__(align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, baseline=baseline, binSpacing=binSpacing, blend=blend, color=color, continuousBandSize=continuousBandSize, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusEnd=cornerRadiusEnd, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, discreteBandSize=discreteBandSize, dx=dx, dy=dy, ellipsis=ellipsis, endAngle=endAngle, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, lineBreak=lineBreak, lineHeight=lineHeight, minBandSize=minBandSize, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, radius=radius, radius2=radius2, shape=shape, size=size, smooth=smooth, startAngle=startAngle, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, tension=tension, text=text, theta=theta, theta2=theta2, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, y=y, y2=y2, **kwds)
 
 class BaseTitleNoValueRefs(VegaLiteSchema):
     """
@@ -3116,82 +1844,17 @@ class BaseTitleNoValueRefs(VegaLiteSchema):
 
         **Default value:** ``0``.
     """
+    _schema = {'$ref': '#/definitions/BaseTitleNoValueRefs'}
 
-    _schema = {"$ref": "#/definitions/BaseTitleNoValueRefs"}
-
-    def __init__(
-        self,
-        align: Optional[SchemaBase | Align_T] = Undefined,
-        anchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[SchemaBase | TextBaseline_T] = Undefined,
-        color: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        frame: Optional[str | Parameter | SchemaBase | Map | TitleFrame_T] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | TitleOrient_T] = Undefined,
-        subtitleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        subtitleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        subtitleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        subtitlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        zindex: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            anchor=anchor,
-            angle=angle,
-            aria=aria,
-            baseline=baseline,
-            color=color,
-            dx=dx,
-            dy=dy,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            frame=frame,
-            limit=limit,
-            lineHeight=lineHeight,
-            offset=offset,
-            orient=orient,
-            subtitleColor=subtitleColor,
-            subtitleFont=subtitleFont,
-            subtitleFontSize=subtitleFontSize,
-            subtitleFontStyle=subtitleFontStyle,
-            subtitleFontWeight=subtitleFontWeight,
-            subtitleLineHeight=subtitleLineHeight,
-            subtitlePadding=subtitlePadding,
-            zindex=zindex,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[SchemaBase | Align_T]=Undefined, anchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[SchemaBase | TextBaseline_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, frame: Optional[str | Parameter | SchemaBase | Map | TitleFrame_T]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | TitleOrient_T]=Undefined, subtitleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, subtitleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, subtitleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, subtitleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, subtitleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, subtitleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, subtitlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, zindex: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(align=align, anchor=anchor, angle=angle, aria=aria, baseline=baseline, color=color, dx=dx, dy=dy, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, frame=frame, limit=limit, lineHeight=lineHeight, offset=offset, orient=orient, subtitleColor=subtitleColor, subtitleFont=subtitleFont, subtitleFontSize=subtitleFontSize, subtitleFontStyle=subtitleFontStyle, subtitleFontWeight=subtitleFontWeight, subtitleLineHeight=subtitleLineHeight, subtitlePadding=subtitlePadding, zindex=zindex, **kwds)
 
 class BinExtent(VegaLiteSchema):
     """BinExtent schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/BinExtent"}
+    _schema = {'$ref': '#/definitions/BinExtent'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class BinParams(VegaLiteSchema):
     """
@@ -3241,46 +1904,17 @@ class BinParams(VegaLiteSchema):
     steps : Sequence[float]
         An array of allowable step sizes to choose from.
     """
+    _schema = {'$ref': '#/definitions/BinParams'}
 
-    _schema = {"$ref": "#/definitions/BinParams"}
-
-    def __init__(
-        self,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            anchor=anchor,
-            base=base,
-            binned=binned,
-            divide=divide,
-            extent=extent,
-            maxbins=maxbins,
-            minstep=minstep,
-            nice=nice,
-            step=step,
-            steps=steps,
-            **kwds,
-        )
-
+    def __init__(self, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined, **kwds):
+        super().__init__(anchor=anchor, base=base, binned=binned, divide=divide, extent=extent, maxbins=maxbins, minstep=minstep, nice=nice, step=step, steps=steps, **kwds)
 
 class Binding(VegaLiteSchema):
     """Binding schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Binding"}
+    _schema = {'$ref': '#/definitions/Binding'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class BindCheckbox(Binding):
     """
@@ -3301,21 +1935,10 @@ class BindCheckbox(Binding):
         By default, the signal name is used to label input elements. This ``name`` property
         can be used instead to specify a custom label for the bound signal.
     """
+    _schema = {'$ref': '#/definitions/BindCheckbox'}
 
-    _schema = {"$ref": "#/definitions/BindCheckbox"}
-
-    def __init__(
-        self,
-        input: Optional[Literal["checkbox"]] = Undefined,
-        debounce: Optional[float] = Undefined,
-        element: Optional[str | SchemaBase] = Undefined,
-        name: Optional[str] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            input=input, debounce=debounce, element=element, name=name, **kwds
-        )
-
+    def __init__(self, input: Optional[Literal['checkbox']]=Undefined, debounce: Optional[float]=Undefined, element: Optional[str | SchemaBase]=Undefined, name: Optional[str]=Undefined, **kwds):
+        super().__init__(input=input, debounce=debounce, element=element, name=name, **kwds)
 
 class BindDirect(Binding):
     """
@@ -3337,18 +1960,10 @@ class BindDirect(Binding):
         The event (default ``"input"``) to listen for to track changes on the external
         element.
     """
+    _schema = {'$ref': '#/definitions/BindDirect'}
 
-    _schema = {"$ref": "#/definitions/BindDirect"}
-
-    def __init__(
-        self,
-        element: Optional[str | SchemaBase | Map] = Undefined,
-        debounce: Optional[float] = Undefined,
-        event: Optional[str] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, element: Optional[str | SchemaBase | Map]=Undefined, debounce: Optional[float]=Undefined, event: Optional[str]=Undefined, **kwds):
         super().__init__(element=element, debounce=debounce, event=event, **kwds)
-
 
 class BindInput(Binding):
     """
@@ -3377,29 +1992,10 @@ class BindInput(Binding):
     placeholder : str
         Text that appears in the form control when it has no value set.
     """
+    _schema = {'$ref': '#/definitions/BindInput'}
 
-    _schema = {"$ref": "#/definitions/BindInput"}
-
-    def __init__(
-        self,
-        autocomplete: Optional[str] = Undefined,
-        debounce: Optional[float] = Undefined,
-        element: Optional[str | SchemaBase] = Undefined,
-        input: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        placeholder: Optional[str] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            autocomplete=autocomplete,
-            debounce=debounce,
-            element=element,
-            input=input,
-            name=name,
-            placeholder=placeholder,
-            **kwds,
-        )
-
+    def __init__(self, autocomplete: Optional[str]=Undefined, debounce: Optional[float]=Undefined, element: Optional[str | SchemaBase]=Undefined, input: Optional[str]=Undefined, name: Optional[str]=Undefined, placeholder: Optional[str]=Undefined, **kwds):
+        super().__init__(autocomplete=autocomplete, debounce=debounce, element=element, input=input, name=name, placeholder=placeholder, **kwds)
 
 class BindRadioSelect(Binding):
     """
@@ -3425,29 +2021,10 @@ class BindRadioSelect(Binding):
         By default, the signal name is used to label input elements. This ``name`` property
         can be used instead to specify a custom label for the bound signal.
     """
+    _schema = {'$ref': '#/definitions/BindRadioSelect'}
 
-    _schema = {"$ref": "#/definitions/BindRadioSelect"}
-
-    def __init__(
-        self,
-        input: Optional[Literal["radio", "select"]] = Undefined,
-        options: Optional[Sequence[Any]] = Undefined,
-        debounce: Optional[float] = Undefined,
-        element: Optional[str | SchemaBase] = Undefined,
-        labels: Optional[Sequence[str]] = Undefined,
-        name: Optional[str] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            input=input,
-            options=options,
-            debounce=debounce,
-            element=element,
-            labels=labels,
-            name=name,
-            **kwds,
-        )
-
+    def __init__(self, input: Optional[Literal['radio', 'select']]=Undefined, options: Optional[Sequence[Any]]=Undefined, debounce: Optional[float]=Undefined, element: Optional[str | SchemaBase]=Undefined, labels: Optional[Sequence[str]]=Undefined, name: Optional[str]=Undefined, **kwds):
+        super().__init__(input=input, options=options, debounce=debounce, element=element, labels=labels, name=name, **kwds)
 
 class BindRange(Binding):
     """
@@ -3477,49 +2054,24 @@ class BindRange(Binding):
         Sets the minimum slider increment. If undefined, the step size will be automatically
         determined based on the ``min`` and ``max`` values.
     """
+    _schema = {'$ref': '#/definitions/BindRange'}
 
-    _schema = {"$ref": "#/definitions/BindRange"}
-
-    def __init__(
-        self,
-        input: Optional[Literal["range"]] = Undefined,
-        debounce: Optional[float] = Undefined,
-        element: Optional[str | SchemaBase] = Undefined,
-        max: Optional[float] = Undefined,
-        min: Optional[float] = Undefined,
-        name: Optional[str] = Undefined,
-        step: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            input=input,
-            debounce=debounce,
-            element=element,
-            max=max,
-            min=min,
-            name=name,
-            step=step,
-            **kwds,
-        )
-
+    def __init__(self, input: Optional[Literal['range']]=Undefined, debounce: Optional[float]=Undefined, element: Optional[str | SchemaBase]=Undefined, max: Optional[float]=Undefined, min: Optional[float]=Undefined, name: Optional[str]=Undefined, step: Optional[float]=Undefined, **kwds):
+        super().__init__(input=input, debounce=debounce, element=element, max=max, min=min, name=name, step=step, **kwds)
 
 class BinnedTimeUnit(VegaLiteSchema):
     """BinnedTimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/BinnedTimeUnit"}
+    _schema = {'$ref': '#/definitions/BinnedTimeUnit'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Blend(VegaLiteSchema):
     """Blend schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Blend"}
+    _schema = {'$ref': '#/definitions/Blend'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class BoxPlotConfig(VegaLiteSchema):
     """
@@ -3551,31 +2103,10 @@ class BoxPlotConfig(VegaLiteSchema):
     ticks : bool, dict, :class:`BarConfig`, :class:`AreaConfig`, :class:`LineConfig`, :class:`MarkConfig`, :class:`RectConfig`, :class:`TickConfig`, :class:`AnyMarkConfig`
 
     """
+    _schema = {'$ref': '#/definitions/BoxPlotConfig'}
 
-    _schema = {"$ref": "#/definitions/BoxPlotConfig"}
-
-    def __init__(
-        self,
-        box: Optional[bool | SchemaBase | Map] = Undefined,
-        extent: Optional[float | Literal["min-max"]] = Undefined,
-        median: Optional[bool | SchemaBase | Map] = Undefined,
-        outliers: Optional[bool | SchemaBase | Map] = Undefined,
-        rule: Optional[bool | SchemaBase | Map] = Undefined,
-        size: Optional[float] = Undefined,
-        ticks: Optional[bool | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            box=box,
-            extent=extent,
-            median=median,
-            outliers=outliers,
-            rule=rule,
-            size=size,
-            ticks=ticks,
-            **kwds,
-        )
-
+    def __init__(self, box: Optional[bool | SchemaBase | Map]=Undefined, extent: Optional[float | Literal['min-max']]=Undefined, median: Optional[bool | SchemaBase | Map]=Undefined, outliers: Optional[bool | SchemaBase | Map]=Undefined, rule: Optional[bool | SchemaBase | Map]=Undefined, size: Optional[float]=Undefined, ticks: Optional[bool | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(box=box, extent=extent, median=median, outliers=outliers, rule=rule, size=size, ticks=ticks, **kwds)
 
 class BrushConfig(VegaLiteSchema):
     """
@@ -3608,105 +2139,66 @@ class BrushConfig(VegaLiteSchema):
     strokeWidth : float
         The stroke width of the interval mark.
     """
+    _schema = {'$ref': '#/definitions/BrushConfig'}
 
-    _schema = {"$ref": "#/definitions/BrushConfig"}
-
-    def __init__(
-        self,
-        cursor: Optional[SchemaBase | Cursor_T] = Undefined,
-        fill: Optional[str | SchemaBase | ColorName_T] = Undefined,
-        fillOpacity: Optional[float] = Undefined,
-        stroke: Optional[str | SchemaBase | ColorName_T] = Undefined,
-        strokeDash: Optional[Sequence[float]] = Undefined,
-        strokeDashOffset: Optional[float] = Undefined,
-        strokeOpacity: Optional[float] = Undefined,
-        strokeWidth: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            cursor=cursor,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            stroke=stroke,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            **kwds,
-        )
-
+    def __init__(self, cursor: Optional[SchemaBase | Cursor_T]=Undefined, fill: Optional[str | SchemaBase | ColorName_T]=Undefined, fillOpacity: Optional[float]=Undefined, stroke: Optional[str | SchemaBase | ColorName_T]=Undefined, strokeDash: Optional[Sequence[float]]=Undefined, strokeDashOffset: Optional[float]=Undefined, strokeOpacity: Optional[float]=Undefined, strokeWidth: Optional[float]=Undefined, **kwds):
+        super().__init__(cursor=cursor, fill=fill, fillOpacity=fillOpacity, stroke=stroke, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, **kwds)
 
 class Color(VegaLiteSchema):
     """Color schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Color"}
+    _schema = {'$ref': '#/definitions/Color'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ColorDef(VegaLiteSchema):
     """ColorDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ColorDef"}
+    _schema = {'$ref': '#/definitions/ColorDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ColorName(Color):
     """ColorName schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ColorName"}
+    _schema = {'$ref': '#/definitions/ColorName'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ColorScheme(VegaLiteSchema):
     """ColorScheme schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ColorScheme"}
+    _schema = {'$ref': '#/definitions/ColorScheme'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class Categorical(ColorScheme):
     """Categorical schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Categorical"}
+    _schema = {'$ref': '#/definitions/Categorical'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class CompositeMark(AnyMark):
     """CompositeMark schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/CompositeMark"}
+    _schema = {'$ref': '#/definitions/CompositeMark'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class BoxPlot(CompositeMark):
     """BoxPlot schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/BoxPlot"}
+    _schema = {'$ref': '#/definitions/BoxPlot'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class CompositeMarkDef(AnyMark):
     """CompositeMarkDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/CompositeMarkDef"}
+    _schema = {'$ref': '#/definitions/CompositeMarkDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class BoxPlotDef(CompositeMarkDef):
     """
@@ -3795,43 +2287,10 @@ class BoxPlotDef(CompositeMarkDef):
     ticks : bool, dict, :class:`BarConfig`, :class:`AreaConfig`, :class:`LineConfig`, :class:`MarkConfig`, :class:`RectConfig`, :class:`TickConfig`, :class:`AnyMarkConfig`
 
     """
+    _schema = {'$ref': '#/definitions/BoxPlotDef'}
 
-    _schema = {"$ref": "#/definitions/BoxPlotDef"}
-
-    def __init__(
-        self,
-        type: Optional[SchemaBase | BoxPlot_T] = Undefined,
-        box: Optional[bool | SchemaBase | Map] = Undefined,
-        clip: Optional[bool] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        extent: Optional[float | Literal["min-max"]] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        median: Optional[bool | SchemaBase | Map] = Undefined,
-        opacity: Optional[float] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outliers: Optional[bool | SchemaBase | Map] = Undefined,
-        rule: Optional[bool | SchemaBase | Map] = Undefined,
-        size: Optional[float] = Undefined,
-        ticks: Optional[bool | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            type=type,
-            box=box,
-            clip=clip,
-            color=color,
-            extent=extent,
-            invalid=invalid,
-            median=median,
-            opacity=opacity,
-            orient=orient,
-            outliers=outliers,
-            rule=rule,
-            size=size,
-            ticks=ticks,
-            **kwds,
-        )
-
+    def __init__(self, type: Optional[SchemaBase | BoxPlot_T]=Undefined, box: Optional[bool | SchemaBase | Map]=Undefined, clip: Optional[bool]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, extent: Optional[float | Literal['min-max']]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, median: Optional[bool | SchemaBase | Map]=Undefined, opacity: Optional[float]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outliers: Optional[bool | SchemaBase | Map]=Undefined, rule: Optional[bool | SchemaBase | Map]=Undefined, size: Optional[float]=Undefined, ticks: Optional[bool | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(type=type, box=box, clip=clip, color=color, extent=extent, invalid=invalid, median=median, opacity=opacity, orient=orient, outliers=outliers, rule=rule, size=size, ticks=ticks, **kwds)
 
 class CompositionConfig(VegaLiteSchema):
     """
@@ -3861,312 +2320,223 @@ class CompositionConfig(VegaLiteSchema):
 
         **Default value**: ``20``
     """
+    _schema = {'$ref': '#/definitions/CompositionConfig'}
 
-    _schema = {"$ref": "#/definitions/CompositionConfig"}
-
-    def __init__(
-        self,
-        columns: Optional[float] = Undefined,
-        spacing: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, columns: Optional[float]=Undefined, spacing: Optional[float]=Undefined, **kwds):
         super().__init__(columns=columns, spacing=spacing, **kwds)
-
 
 class ConditionalAxisColor(VegaLiteSchema):
     """ConditionalAxisColor schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisColor"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisColor'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisLabelAlign(VegaLiteSchema):
     """ConditionalAxisLabelAlign schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisLabelAlign"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisLabelAlign'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisLabelBaseline(VegaLiteSchema):
     """ConditionalAxisLabelBaseline schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisLabelBaseline"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisLabelBaseline'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisLabelFontStyle(VegaLiteSchema):
     """ConditionalAxisLabelFontStyle schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisLabelFontStyle"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisLabelFontStyle'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisLabelFontWeight(VegaLiteSchema):
     """ConditionalAxisLabelFontWeight schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisLabelFontWeight"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisLabelFontWeight'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisNumber(VegaLiteSchema):
     """ConditionalAxisNumber schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisNumber"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisNumber'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisNumberArray(VegaLiteSchema):
     """ConditionalAxisNumberArray schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisNumberArray"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisNumberArray'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertyAlignnull(VegaLiteSchema):
     """ConditionalAxisPropertyAlignnull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(Align|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(Align|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertyColornull(VegaLiteSchema):
     """ConditionalAxisPropertyColornull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(Color|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(Color|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertyFontStylenull(VegaLiteSchema):
     """ConditionalAxisPropertyFontStylenull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(FontStyle|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(FontStyle|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertyFontWeightnull(VegaLiteSchema):
     """ConditionalAxisPropertyFontWeightnull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(FontWeight|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(FontWeight|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertyTextBaselinenull(VegaLiteSchema):
     """ConditionalAxisPropertyTextBaselinenull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(TextBaseline|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(TextBaseline|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertynumberArraynull(VegaLiteSchema):
     """ConditionalAxisPropertynumberArraynull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(number[]|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(number[]|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertynumbernull(VegaLiteSchema):
     """ConditionalAxisPropertynumbernull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(number|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(number|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisPropertystringnull(VegaLiteSchema):
     """ConditionalAxisPropertystringnull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisProperty<(string|null)>"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisProperty<(string|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalAxisString(VegaLiteSchema):
     """ConditionalAxisString schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalAxisString"}
+    _schema = {'$ref': '#/definitions/ConditionalAxisString'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalMarkPropFieldOrDatumDef(VegaLiteSchema):
     """ConditionalMarkPropFieldOrDatumDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalMarkPropFieldOrDatumDef"}
+    _schema = {'$ref': '#/definitions/ConditionalMarkPropFieldOrDatumDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalMarkPropFieldOrDatumDefTypeForShape(VegaLiteSchema):
     """ConditionalMarkPropFieldOrDatumDefTypeForShape schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalMarkPropFieldOrDatumDef<TypeForShape>"}
+    _schema = {'$ref': '#/definitions/ConditionalMarkPropFieldOrDatumDef<TypeForShape>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalParameterMarkPropFieldOrDatumDef(ConditionalMarkPropFieldOrDatumDef):
     """ConditionalParameterMarkPropFieldOrDatumDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalParameter<MarkPropFieldOrDatumDef>"}
+    _schema = {'$ref': '#/definitions/ConditionalParameter<MarkPropFieldOrDatumDef>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class ConditionalParameterMarkPropFieldOrDatumDefTypeForShape(
-    ConditionalMarkPropFieldOrDatumDefTypeForShape
-):
+class ConditionalParameterMarkPropFieldOrDatumDefTypeForShape(ConditionalMarkPropFieldOrDatumDefTypeForShape):
     """ConditionalParameterMarkPropFieldOrDatumDefTypeForShape schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalParameter<MarkPropFieldOrDatumDef<TypeForShape>>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalParameter<MarkPropFieldOrDatumDef<TypeForShape>>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateMarkPropFieldOrDatumDef(ConditionalMarkPropFieldOrDatumDef):
     """ConditionalPredicateMarkPropFieldOrDatumDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalPredicate<MarkPropFieldOrDatumDef>"}
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<MarkPropFieldOrDatumDef>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class ConditionalPredicateMarkPropFieldOrDatumDefTypeForShape(
-    ConditionalMarkPropFieldOrDatumDefTypeForShape
-):
+class ConditionalPredicateMarkPropFieldOrDatumDefTypeForShape(ConditionalMarkPropFieldOrDatumDefTypeForShape):
     """ConditionalPredicateMarkPropFieldOrDatumDefTypeForShape schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<MarkPropFieldOrDatumDef<TypeForShape>>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<MarkPropFieldOrDatumDef<TypeForShape>>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateValueDefAlignnullExprRef(VegaLiteSchema):
     """ConditionalPredicateValueDefAlignnullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<(ValueDef<(Align|null)>|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<(ValueDef<(Align|null)>|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateValueDefColornullExprRef(VegaLiteSchema):
     """ConditionalPredicateValueDefColornullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<(ValueDef<(Color|null)>|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<(ValueDef<(Color|null)>|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateValueDefFontStylenullExprRef(VegaLiteSchema):
     """ConditionalPredicateValueDefFontStylenullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<(ValueDef<(FontStyle|null)>|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<(ValueDef<(FontStyle|null)>|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateValueDefFontWeightnullExprRef(VegaLiteSchema):
     """ConditionalPredicateValueDefFontWeightnullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<(ValueDef<(FontWeight|null)>|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<(ValueDef<(FontWeight|null)>|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateValueDefTextBaselinenullExprRef(VegaLiteSchema):
     """ConditionalPredicateValueDefTextBaselinenullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<(ValueDef<(TextBaseline|null)>|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<(ValueDef<(TextBaseline|null)>|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateValueDefnumberArraynullExprRef(VegaLiteSchema):
     """ConditionalPredicateValueDefnumberArraynullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<(ValueDef<(number[]|null)>|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<(ValueDef<(number[]|null)>|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalPredicateValueDefnumbernullExprRef(VegaLiteSchema):
     """ConditionalPredicateValueDefnumbernullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<(ValueDef<(number|null)>|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<(ValueDef<(number|null)>|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalStringFieldDef(VegaLiteSchema):
     """ConditionalStringFieldDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalStringFieldDef"}
+    _schema = {'$ref': '#/definitions/ConditionalStringFieldDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class ConditionalParameterStringFieldDef(ConditionalStringFieldDef):
-    r"""
+    """
     ConditionalParameterStringFieldDef schema wrapper.
 
     Parameters
@@ -4219,8 +2589,8 @@ class ConditionalParameterStringFieldDef(ConditionalStringFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -4357,44 +2727,13 @@ class ConditionalParameterStringFieldDef(ConditionalStringFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<StringFieldDef>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalParameter<StringFieldDef>"}
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            param=param,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            empty=empty,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(param=param, aggregate=aggregate, bandPosition=bandPosition, bin=bin, empty=empty, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class ConditionalPredicateStringFieldDef(ConditionalStringFieldDef):
-    r"""
+    """
     ConditionalPredicateStringFieldDef schema wrapper.
 
     Parameters
@@ -4444,8 +2783,8 @@ class ConditionalPredicateStringFieldDef(ConditionalStringFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -4582,54 +2921,19 @@ class ConditionalPredicateStringFieldDef(ConditionalStringFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<StringFieldDef>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalPredicate<StringFieldDef>"}
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            test=test,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(test=test, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class ConditionalValueDefGradientstringnullExprRef(VegaLiteSchema):
     """ConditionalValueDefGradientstringnullExprRef schema wrapper."""
-
-    _schema = {
-        "$ref": "#/definitions/ConditionalValueDef<(Gradient|string|null|ExprRef)>"
-    }
+    _schema = {'$ref': '#/definitions/ConditionalValueDef<(Gradient|string|null|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class ConditionalParameterValueDefGradientstringnullExprRef(
-    ConditionalValueDefGradientstringnullExprRef
-):
+class ConditionalParameterValueDefGradientstringnullExprRef(ConditionalValueDefGradientstringnullExprRef):
     """
     ConditionalParameterValueDefGradientstringnullExprRef schema wrapper.
 
@@ -4645,24 +2949,12 @@ class ConditionalParameterValueDefGradientstringnullExprRef(
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<ValueDef<(Gradient|string|null|ExprRef)>>'}
 
-    _schema = {
-        "$ref": "#/definitions/ConditionalParameter<ValueDef<(Gradient|string|null|ExprRef)>>"
-    }
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, value=value, empty=empty, **kwds)
 
-
-class ConditionalPredicateValueDefGradientstringnullExprRef(
-    ConditionalValueDefGradientstringnullExprRef
-):
+class ConditionalPredicateValueDefGradientstringnullExprRef(ConditionalValueDefGradientstringnullExprRef):
     """
     ConditionalPredicateValueDefGradientstringnullExprRef schema wrapper.
 
@@ -4675,28 +2967,17 @@ class ConditionalPredicateValueDefGradientstringnullExprRef(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<ValueDef<(Gradient|string|null|ExprRef)>>'}
 
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<ValueDef<(Gradient|string|null|ExprRef)>>"
-    }
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, **kwds):
         super().__init__(test=test, value=value, **kwds)
-
 
 class ConditionalValueDefTextExprRef(VegaLiteSchema):
     """ConditionalValueDefTextExprRef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalValueDef<(Text|ExprRef)>"}
+    _schema = {'$ref': '#/definitions/ConditionalValueDef<(Text|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalParameterValueDefTextExprRef(ConditionalValueDefTextExprRef):
     """
@@ -4714,18 +2995,10 @@ class ConditionalParameterValueDefTextExprRef(ConditionalValueDefTextExprRef):
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<ValueDef<(Text|ExprRef)>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalParameter<ValueDef<(Text|ExprRef)>>"}
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, value=value, empty=empty, **kwds)
-
 
 class ConditionalPredicateValueDefTextExprRef(ConditionalValueDefTextExprRef):
     """
@@ -4740,26 +3013,17 @@ class ConditionalPredicateValueDefTextExprRef(ConditionalValueDefTextExprRef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<ValueDef<(Text|ExprRef)>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalPredicate<ValueDef<(Text|ExprRef)>>"}
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, **kwds):
         super().__init__(test=test, value=value, **kwds)
-
 
 class ConditionalValueDefnumber(VegaLiteSchema):
     """ConditionalValueDefnumber schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalValueDef<number>"}
+    _schema = {'$ref': '#/definitions/ConditionalValueDef<number>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalParameterValueDefnumber(ConditionalValueDefnumber):
     """
@@ -4777,18 +3041,10 @@ class ConditionalParameterValueDefnumber(ConditionalValueDefnumber):
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<ValueDef<number>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalParameter<ValueDef<number>>"}
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, value: Optional[float]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, value=value, empty=empty, **kwds)
-
 
 class ConditionalPredicateValueDefnumber(ConditionalValueDefnumber):
     """
@@ -4803,30 +3059,19 @@ class ConditionalPredicateValueDefnumber(ConditionalValueDefnumber):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<ValueDef<number>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalPredicate<ValueDef<number>>"}
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float]=Undefined, **kwds):
         super().__init__(test=test, value=value, **kwds)
-
 
 class ConditionalValueDefnumberArrayExprRef(VegaLiteSchema):
     """ConditionalValueDefnumberArrayExprRef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalValueDef<(number[]|ExprRef)>"}
+    _schema = {'$ref': '#/definitions/ConditionalValueDef<(number[]|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class ConditionalParameterValueDefnumberArrayExprRef(
-    ConditionalValueDefnumberArrayExprRef
-):
+class ConditionalParameterValueDefnumberArrayExprRef(ConditionalValueDefnumberArrayExprRef):
     """
     ConditionalParameterValueDefnumberArrayExprRef schema wrapper.
 
@@ -4842,24 +3087,12 @@ class ConditionalParameterValueDefnumberArrayExprRef(
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<ValueDef<(number[]|ExprRef)>>'}
 
-    _schema = {
-        "$ref": "#/definitions/ConditionalParameter<ValueDef<(number[]|ExprRef)>>"
-    }
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, value=value, empty=empty, **kwds)
 
-
-class ConditionalPredicateValueDefnumberArrayExprRef(
-    ConditionalValueDefnumberArrayExprRef
-):
+class ConditionalPredicateValueDefnumberArrayExprRef(ConditionalValueDefnumberArrayExprRef):
     """
     ConditionalPredicateValueDefnumberArrayExprRef schema wrapper.
 
@@ -4872,28 +3105,17 @@ class ConditionalPredicateValueDefnumberArrayExprRef(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<ValueDef<(number[]|ExprRef)>>'}
 
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<ValueDef<(number[]|ExprRef)>>"
-    }
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, **kwds):
         super().__init__(test=test, value=value, **kwds)
-
 
 class ConditionalValueDefnumberExprRef(VegaLiteSchema):
     """ConditionalValueDefnumberExprRef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalValueDef<(number|ExprRef)>"}
+    _schema = {'$ref': '#/definitions/ConditionalValueDef<(number|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalParameterValueDefnumberExprRef(ConditionalValueDefnumberExprRef):
     """
@@ -4911,18 +3133,10 @@ class ConditionalParameterValueDefnumberExprRef(ConditionalValueDefnumberExprRef
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<ValueDef<(number|ExprRef)>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalParameter<ValueDef<(number|ExprRef)>>"}
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, value=value, empty=empty, **kwds)
-
 
 class ConditionalPredicateValueDefnumberExprRef(ConditionalValueDefnumberExprRef):
     """
@@ -4937,26 +3151,17 @@ class ConditionalPredicateValueDefnumberExprRef(ConditionalValueDefnumberExprRef
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<ValueDef<(number|ExprRef)>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalPredicate<ValueDef<(number|ExprRef)>>"}
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
         super().__init__(test=test, value=value, **kwds)
-
 
 class ConditionalValueDefstringExprRef(VegaLiteSchema):
     """ConditionalValueDefstringExprRef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalValueDef<(string|ExprRef)>"}
+    _schema = {'$ref': '#/definitions/ConditionalValueDef<(string|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConditionalParameterValueDefstringExprRef(ConditionalValueDefstringExprRef):
     """
@@ -4974,18 +3179,10 @@ class ConditionalParameterValueDefstringExprRef(ConditionalValueDefstringExprRef
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<ValueDef<(string|ExprRef)>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalParameter<ValueDef<(string|ExprRef)>>"}
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, value=value, empty=empty, **kwds)
-
 
 class ConditionalPredicateValueDefstringExprRef(ConditionalValueDefstringExprRef):
     """
@@ -5000,30 +3197,19 @@ class ConditionalPredicateValueDefstringExprRef(ConditionalValueDefstringExprRef
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<ValueDef<(string|ExprRef)>>'}
 
-    _schema = {"$ref": "#/definitions/ConditionalPredicate<ValueDef<(string|ExprRef)>>"}
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined, **kwds):
         super().__init__(test=test, value=value, **kwds)
-
 
 class ConditionalValueDefstringnullExprRef(VegaLiteSchema):
     """ConditionalValueDefstringnullExprRef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ConditionalValueDef<(string|null|ExprRef)>"}
+    _schema = {'$ref': '#/definitions/ConditionalValueDef<(string|null|ExprRef)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class ConditionalParameterValueDefstringnullExprRef(
-    ConditionalValueDefstringnullExprRef
-):
+class ConditionalParameterValueDefstringnullExprRef(ConditionalValueDefstringnullExprRef):
     """
     ConditionalParameterValueDefstringnullExprRef schema wrapper.
 
@@ -5039,24 +3225,12 @@ class ConditionalParameterValueDefstringnullExprRef(
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ConditionalParameter<ValueDef<(string|null|ExprRef)>>'}
 
-    _schema = {
-        "$ref": "#/definitions/ConditionalParameter<ValueDef<(string|null|ExprRef)>>"
-    }
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, value=value, empty=empty, **kwds)
 
-
-class ConditionalPredicateValueDefstringnullExprRef(
-    ConditionalValueDefstringnullExprRef
-):
+class ConditionalPredicateValueDefstringnullExprRef(ConditionalValueDefstringnullExprRef):
     """
     ConditionalPredicateValueDefstringnullExprRef schema wrapper.
 
@@ -5069,19 +3243,10 @@ class ConditionalPredicateValueDefstringnullExprRef(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ConditionalPredicate<ValueDef<(string|null|ExprRef)>>'}
 
-    _schema = {
-        "$ref": "#/definitions/ConditionalPredicate<ValueDef<(string|null|ExprRef)>>"
-    }
-
-    def __init__(
-        self,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, **kwds):
         super().__init__(test=test, value=value, **kwds)
-
 
 class Config(VegaLiteSchema):
     """
@@ -5357,199 +3522,38 @@ class Config(VegaLiteSchema):
         Default properties for `single view plots
         <https://vega.github.io/vega-lite/docs/spec.html#single>`__.
     """
+    _schema = {'$ref': '#/definitions/Config'}
 
-    _schema = {"$ref": "#/definitions/Config"}
-
-    def __init__(
-        self,
-        arc: Optional[SchemaBase | Map] = Undefined,
-        area: Optional[SchemaBase | Map] = Undefined,
-        aria: Optional[bool] = Undefined,
-        autosize: Optional[SchemaBase | Map | AutosizeType_T] = Undefined,
-        axis: Optional[SchemaBase | Map] = Undefined,
-        axisBand: Optional[SchemaBase | Map] = Undefined,
-        axisBottom: Optional[SchemaBase | Map] = Undefined,
-        axisDiscrete: Optional[SchemaBase | Map] = Undefined,
-        axisLeft: Optional[SchemaBase | Map] = Undefined,
-        axisPoint: Optional[SchemaBase | Map] = Undefined,
-        axisQuantitative: Optional[SchemaBase | Map] = Undefined,
-        axisRight: Optional[SchemaBase | Map] = Undefined,
-        axisTemporal: Optional[SchemaBase | Map] = Undefined,
-        axisTop: Optional[SchemaBase | Map] = Undefined,
-        axisX: Optional[SchemaBase | Map] = Undefined,
-        axisXBand: Optional[SchemaBase | Map] = Undefined,
-        axisXDiscrete: Optional[SchemaBase | Map] = Undefined,
-        axisXPoint: Optional[SchemaBase | Map] = Undefined,
-        axisXQuantitative: Optional[SchemaBase | Map] = Undefined,
-        axisXTemporal: Optional[SchemaBase | Map] = Undefined,
-        axisY: Optional[SchemaBase | Map] = Undefined,
-        axisYBand: Optional[SchemaBase | Map] = Undefined,
-        axisYDiscrete: Optional[SchemaBase | Map] = Undefined,
-        axisYPoint: Optional[SchemaBase | Map] = Undefined,
-        axisYQuantitative: Optional[SchemaBase | Map] = Undefined,
-        axisYTemporal: Optional[SchemaBase | Map] = Undefined,
-        background: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        bar: Optional[SchemaBase | Map] = Undefined,
-        boxplot: Optional[SchemaBase | Map] = Undefined,
-        circle: Optional[SchemaBase | Map] = Undefined,
-        concat: Optional[SchemaBase | Map] = Undefined,
-        countTitle: Optional[str] = Undefined,
-        customFormatTypes: Optional[bool] = Undefined,
-        errorband: Optional[SchemaBase | Map] = Undefined,
-        errorbar: Optional[SchemaBase | Map] = Undefined,
-        facet: Optional[SchemaBase | Map] = Undefined,
-        fieldTitle: Optional[Literal["verbal", "functional", "plain"]] = Undefined,
-        font: Optional[str] = Undefined,
-        geoshape: Optional[SchemaBase | Map] = Undefined,
-        header: Optional[SchemaBase | Map] = Undefined,
-        headerColumn: Optional[SchemaBase | Map] = Undefined,
-        headerFacet: Optional[SchemaBase | Map] = Undefined,
-        headerRow: Optional[SchemaBase | Map] = Undefined,
-        image: Optional[SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map] = Undefined,
-        line: Optional[SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        locale: Optional[SchemaBase | Map] = Undefined,
-        mark: Optional[SchemaBase | Map] = Undefined,
-        normalizedNumberFormat: Optional[str] = Undefined,
-        normalizedNumberFormatType: Optional[str] = Undefined,
-        numberFormat: Optional[str] = Undefined,
-        numberFormatType: Optional[str] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        point: Optional[SchemaBase | Map] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        range: Optional[SchemaBase | Map] = Undefined,
-        rect: Optional[SchemaBase | Map] = Undefined,
-        rule: Optional[SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map] = Undefined,
-        selection: Optional[SchemaBase | Map] = Undefined,
-        square: Optional[SchemaBase | Map] = Undefined,
-        style: Optional[SchemaBase | Map] = Undefined,
-        text: Optional[SchemaBase | Map] = Undefined,
-        tick: Optional[SchemaBase | Map] = Undefined,
-        timeFormat: Optional[str] = Undefined,
-        timeFormatType: Optional[str] = Undefined,
-        title: Optional[SchemaBase | Map] = Undefined,
-        tooltipFormat: Optional[SchemaBase | Map] = Undefined,
-        trail: Optional[SchemaBase | Map] = Undefined,
-        view: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            arc=arc,
-            area=area,
-            aria=aria,
-            autosize=autosize,
-            axis=axis,
-            axisBand=axisBand,
-            axisBottom=axisBottom,
-            axisDiscrete=axisDiscrete,
-            axisLeft=axisLeft,
-            axisPoint=axisPoint,
-            axisQuantitative=axisQuantitative,
-            axisRight=axisRight,
-            axisTemporal=axisTemporal,
-            axisTop=axisTop,
-            axisX=axisX,
-            axisXBand=axisXBand,
-            axisXDiscrete=axisXDiscrete,
-            axisXPoint=axisXPoint,
-            axisXQuantitative=axisXQuantitative,
-            axisXTemporal=axisXTemporal,
-            axisY=axisY,
-            axisYBand=axisYBand,
-            axisYDiscrete=axisYDiscrete,
-            axisYPoint=axisYPoint,
-            axisYQuantitative=axisYQuantitative,
-            axisYTemporal=axisYTemporal,
-            background=background,
-            bar=bar,
-            boxplot=boxplot,
-            circle=circle,
-            concat=concat,
-            countTitle=countTitle,
-            customFormatTypes=customFormatTypes,
-            errorband=errorband,
-            errorbar=errorbar,
-            facet=facet,
-            fieldTitle=fieldTitle,
-            font=font,
-            geoshape=geoshape,
-            header=header,
-            headerColumn=headerColumn,
-            headerFacet=headerFacet,
-            headerRow=headerRow,
-            image=image,
-            legend=legend,
-            line=line,
-            lineBreak=lineBreak,
-            locale=locale,
-            mark=mark,
-            normalizedNumberFormat=normalizedNumberFormat,
-            normalizedNumberFormatType=normalizedNumberFormatType,
-            numberFormat=numberFormat,
-            numberFormatType=numberFormatType,
-            padding=padding,
-            params=params,
-            point=point,
-            projection=projection,
-            range=range,
-            rect=rect,
-            rule=rule,
-            scale=scale,
-            selection=selection,
-            square=square,
-            style=style,
-            text=text,
-            tick=tick,
-            timeFormat=timeFormat,
-            timeFormatType=timeFormatType,
-            title=title,
-            tooltipFormat=tooltipFormat,
-            trail=trail,
-            view=view,
-            **kwds,
-        )
-
+    def __init__(self, arc: Optional[SchemaBase | Map]=Undefined, area: Optional[SchemaBase | Map]=Undefined, aria: Optional[bool]=Undefined, autosize: Optional[SchemaBase | Map | AutosizeType_T]=Undefined, axis: Optional[SchemaBase | Map]=Undefined, axisBand: Optional[SchemaBase | Map]=Undefined, axisBottom: Optional[SchemaBase | Map]=Undefined, axisDiscrete: Optional[SchemaBase | Map]=Undefined, axisLeft: Optional[SchemaBase | Map]=Undefined, axisPoint: Optional[SchemaBase | Map]=Undefined, axisQuantitative: Optional[SchemaBase | Map]=Undefined, axisRight: Optional[SchemaBase | Map]=Undefined, axisTemporal: Optional[SchemaBase | Map]=Undefined, axisTop: Optional[SchemaBase | Map]=Undefined, axisX: Optional[SchemaBase | Map]=Undefined, axisXBand: Optional[SchemaBase | Map]=Undefined, axisXDiscrete: Optional[SchemaBase | Map]=Undefined, axisXPoint: Optional[SchemaBase | Map]=Undefined, axisXQuantitative: Optional[SchemaBase | Map]=Undefined, axisXTemporal: Optional[SchemaBase | Map]=Undefined, axisY: Optional[SchemaBase | Map]=Undefined, axisYBand: Optional[SchemaBase | Map]=Undefined, axisYDiscrete: Optional[SchemaBase | Map]=Undefined, axisYPoint: Optional[SchemaBase | Map]=Undefined, axisYQuantitative: Optional[SchemaBase | Map]=Undefined, axisYTemporal: Optional[SchemaBase | Map]=Undefined, background: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, bar: Optional[SchemaBase | Map]=Undefined, boxplot: Optional[SchemaBase | Map]=Undefined, circle: Optional[SchemaBase | Map]=Undefined, concat: Optional[SchemaBase | Map]=Undefined, countTitle: Optional[str]=Undefined, customFormatTypes: Optional[bool]=Undefined, errorband: Optional[SchemaBase | Map]=Undefined, errorbar: Optional[SchemaBase | Map]=Undefined, facet: Optional[SchemaBase | Map]=Undefined, fieldTitle: Optional[Literal['verbal', 'functional', 'plain']]=Undefined, font: Optional[str]=Undefined, geoshape: Optional[SchemaBase | Map]=Undefined, header: Optional[SchemaBase | Map]=Undefined, headerColumn: Optional[SchemaBase | Map]=Undefined, headerFacet: Optional[SchemaBase | Map]=Undefined, headerRow: Optional[SchemaBase | Map]=Undefined, image: Optional[SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map]=Undefined, line: Optional[SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, locale: Optional[SchemaBase | Map]=Undefined, mark: Optional[SchemaBase | Map]=Undefined, normalizedNumberFormat: Optional[str]=Undefined, normalizedNumberFormatType: Optional[str]=Undefined, numberFormat: Optional[str]=Undefined, numberFormatType: Optional[str]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, point: Optional[SchemaBase | Map]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Map]=Undefined, rect: Optional[SchemaBase | Map]=Undefined, rule: Optional[SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map]=Undefined, selection: Optional[SchemaBase | Map]=Undefined, square: Optional[SchemaBase | Map]=Undefined, style: Optional[SchemaBase | Map]=Undefined, text: Optional[SchemaBase | Map]=Undefined, tick: Optional[SchemaBase | Map]=Undefined, timeFormat: Optional[str]=Undefined, timeFormatType: Optional[str]=Undefined, title: Optional[SchemaBase | Map]=Undefined, tooltipFormat: Optional[SchemaBase | Map]=Undefined, trail: Optional[SchemaBase | Map]=Undefined, view: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(arc=arc, area=area, aria=aria, autosize=autosize, axis=axis, axisBand=axisBand, axisBottom=axisBottom, axisDiscrete=axisDiscrete, axisLeft=axisLeft, axisPoint=axisPoint, axisQuantitative=axisQuantitative, axisRight=axisRight, axisTemporal=axisTemporal, axisTop=axisTop, axisX=axisX, axisXBand=axisXBand, axisXDiscrete=axisXDiscrete, axisXPoint=axisXPoint, axisXQuantitative=axisXQuantitative, axisXTemporal=axisXTemporal, axisY=axisY, axisYBand=axisYBand, axisYDiscrete=axisYDiscrete, axisYPoint=axisYPoint, axisYQuantitative=axisYQuantitative, axisYTemporal=axisYTemporal, background=background, bar=bar, boxplot=boxplot, circle=circle, concat=concat, countTitle=countTitle, customFormatTypes=customFormatTypes, errorband=errorband, errorbar=errorbar, facet=facet, fieldTitle=fieldTitle, font=font, geoshape=geoshape, header=header, headerColumn=headerColumn, headerFacet=headerFacet, headerRow=headerRow, image=image, legend=legend, line=line, lineBreak=lineBreak, locale=locale, mark=mark, normalizedNumberFormat=normalizedNumberFormat, normalizedNumberFormatType=normalizedNumberFormatType, numberFormat=numberFormat, numberFormatType=numberFormatType, padding=padding, params=params, point=point, projection=projection, range=range, rect=rect, rule=rule, scale=scale, selection=selection, square=square, style=style, text=text, tick=tick, timeFormat=timeFormat, timeFormatType=timeFormatType, title=title, tooltipFormat=tooltipFormat, trail=trail, view=view, **kwds)
 
 class Cursor(VegaLiteSchema):
     """Cursor schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Cursor"}
+    _schema = {'$ref': '#/definitions/Cursor'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Cyclical(ColorScheme):
     """Cyclical schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Cyclical"}
+    _schema = {'$ref': '#/definitions/Cyclical'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class Data(VegaLiteSchema):
     """Data schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Data"}
+    _schema = {'$ref': '#/definitions/Data'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class DataFormat(VegaLiteSchema):
     """DataFormat schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/DataFormat"}
+    _schema = {'$ref': '#/definitions/DataFormat'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class CsvDataFormat(DataFormat):
     """
@@ -5579,80 +3583,59 @@ class CsvDataFormat(DataFormat):
         **Default value:**  The default format type is determined by the extension of the
         file URL. If no extension is detected, ``"json"`` will be used by default.
     """
+    _schema = {'$ref': '#/definitions/CsvDataFormat'}
 
-    _schema = {"$ref": "#/definitions/CsvDataFormat"}
-
-    def __init__(
-        self,
-        parse: Optional[SchemaBase | Map | None] = Undefined,
-        type: Optional[Literal["csv", "tsv"]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, parse: Optional[SchemaBase | Map | None]=Undefined, type: Optional[Literal['csv', 'tsv']]=Undefined, **kwds):
         super().__init__(parse=parse, type=type, **kwds)
-
 
 class DataSource(Data):
     """DataSource schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/DataSource"}
+    _schema = {'$ref': '#/definitions/DataSource'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class Datasets(VegaLiteSchema):
     """Datasets schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Datasets"}
+    _schema = {'$ref': '#/definitions/Datasets'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class Day(VegaLiteSchema):
     """Day schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Day"}
+    _schema = {'$ref': '#/definitions/Day'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class DictInlineDataset(VegaLiteSchema):
     """DictInlineDataset schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Dict<InlineDataset>"}
+    _schema = {'$ref': '#/definitions/Dict<InlineDataset>'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class DictSelectionInit(VegaLiteSchema):
     """DictSelectionInit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Dict<SelectionInit>"}
+    _schema = {'$ref': '#/definitions/Dict<SelectionInit>'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class DictSelectionInitInterval(VegaLiteSchema):
     """DictSelectionInitInterval schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Dict<SelectionInitInterval>"}
+    _schema = {'$ref': '#/definitions/Dict<SelectionInitInterval>'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
 
-
 class Diverging(ColorScheme):
     """Diverging schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Diverging"}
+    _schema = {'$ref': '#/definitions/Diverging'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class DomainUnionWith(VegaLiteSchema):
     """
@@ -5664,18 +3647,10 @@ class DomainUnionWith(VegaLiteSchema):
         Customized domain values to be union with the field's values or explicitly defined
         domain. Should be an array of valid scale domain values.
     """
+    _schema = {'$ref': '#/definitions/DomainUnionWith'}
 
-    _schema = {"$ref": "#/definitions/DomainUnionWith"}
-
-    def __init__(
-        self,
-        unionWith: Optional[
-            Sequence[str | bool | float | Temporal | SchemaBase | Map]
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, unionWith: Optional[Sequence[str | bool | float | Temporal | SchemaBase | Map]]=Undefined, **kwds):
         super().__init__(unionWith=unionWith, **kwds)
-
 
 class DsvDataFormat(DataFormat):
     """
@@ -5709,27 +3684,17 @@ class DsvDataFormat(DataFormat):
         **Default value:**  The default format type is determined by the extension of the
         file URL. If no extension is detected, ``"json"`` will be used by default.
     """
+    _schema = {'$ref': '#/definitions/DsvDataFormat'}
 
-    _schema = {"$ref": "#/definitions/DsvDataFormat"}
-
-    def __init__(
-        self,
-        delimiter: Optional[str] = Undefined,
-        parse: Optional[SchemaBase | Map | None] = Undefined,
-        type: Optional[Literal["dsv"]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, delimiter: Optional[str]=Undefined, parse: Optional[SchemaBase | Map | None]=Undefined, type: Optional[Literal['dsv']]=Undefined, **kwds):
         super().__init__(delimiter=delimiter, parse=parse, type=type, **kwds)
-
 
 class Element(VegaLiteSchema):
     """Element schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Element"}
+    _schema = {'$ref': '#/definitions/Element'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Encoding(VegaLiteSchema):
     """
@@ -5924,104 +3889,17 @@ class Encoding(VegaLiteSchema):
     yOffset : dict, :class:`OffsetDef`, :class:`ScaleDatumDef`, :class:`ScaleFieldDef`, :class:`ValueDefnumber`
         Offset of y-position of the marks
     """
+    _schema = {'$ref': '#/definitions/Encoding'}
 
-    _schema = {"$ref": "#/definitions/Encoding"}
-
-    def __init__(
-        self,
-        angle: Optional[SchemaBase | Map] = Undefined,
-        color: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[SchemaBase | Map] = Undefined,
-        detail: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        fill: Optional[SchemaBase | Map] = Undefined,
-        fillOpacity: Optional[SchemaBase | Map] = Undefined,
-        href: Optional[SchemaBase | Map] = Undefined,
-        key: Optional[SchemaBase | Map] = Undefined,
-        latitude: Optional[SchemaBase | Map] = Undefined,
-        latitude2: Optional[SchemaBase | Map] = Undefined,
-        longitude: Optional[SchemaBase | Map] = Undefined,
-        longitude2: Optional[SchemaBase | Map] = Undefined,
-        opacity: Optional[SchemaBase | Map] = Undefined,
-        order: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        radius: Optional[SchemaBase | Map] = Undefined,
-        radius2: Optional[SchemaBase | Map] = Undefined,
-        shape: Optional[SchemaBase | Map] = Undefined,
-        size: Optional[SchemaBase | Map] = Undefined,
-        stroke: Optional[SchemaBase | Map] = Undefined,
-        strokeDash: Optional[SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[SchemaBase | Map] = Undefined,
-        text: Optional[SchemaBase | Map] = Undefined,
-        theta: Optional[SchemaBase | Map] = Undefined,
-        theta2: Optional[SchemaBase | Map] = Undefined,
-        time: Optional[SchemaBase | Map] = Undefined,
-        tooltip: Optional[
-            SchemaBase | Sequence[SchemaBase | Map] | Map | None
-        ] = Undefined,
-        url: Optional[SchemaBase | Map] = Undefined,
-        x: Optional[SchemaBase | Map] = Undefined,
-        x2: Optional[SchemaBase | Map] = Undefined,
-        xError: Optional[SchemaBase | Map] = Undefined,
-        xError2: Optional[SchemaBase | Map] = Undefined,
-        xOffset: Optional[SchemaBase | Map] = Undefined,
-        y: Optional[SchemaBase | Map] = Undefined,
-        y2: Optional[SchemaBase | Map] = Undefined,
-        yError: Optional[SchemaBase | Map] = Undefined,
-        yError2: Optional[SchemaBase | Map] = Undefined,
-        yOffset: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            angle=angle,
-            color=color,
-            description=description,
-            detail=detail,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            href=href,
-            key=key,
-            latitude=latitude,
-            latitude2=latitude2,
-            longitude=longitude,
-            longitude2=longitude2,
-            opacity=opacity,
-            order=order,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            stroke=stroke,
-            strokeDash=strokeDash,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            tooltip=tooltip,
-            url=url,
-            x=x,
-            x2=x2,
-            xError=xError,
-            xError2=xError2,
-            xOffset=xOffset,
-            y=y,
-            y2=y2,
-            yError=yError,
-            yError2=yError2,
-            yOffset=yOffset,
-            **kwds,
-        )
-
+    def __init__(self, angle: Optional[SchemaBase | Map]=Undefined, color: Optional[SchemaBase | Map]=Undefined, description: Optional[SchemaBase | Map]=Undefined, detail: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, fill: Optional[SchemaBase | Map]=Undefined, fillOpacity: Optional[SchemaBase | Map]=Undefined, href: Optional[SchemaBase | Map]=Undefined, key: Optional[SchemaBase | Map]=Undefined, latitude: Optional[SchemaBase | Map]=Undefined, latitude2: Optional[SchemaBase | Map]=Undefined, longitude: Optional[SchemaBase | Map]=Undefined, longitude2: Optional[SchemaBase | Map]=Undefined, opacity: Optional[SchemaBase | Map]=Undefined, order: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, radius: Optional[SchemaBase | Map]=Undefined, radius2: Optional[SchemaBase | Map]=Undefined, shape: Optional[SchemaBase | Map]=Undefined, size: Optional[SchemaBase | Map]=Undefined, stroke: Optional[SchemaBase | Map]=Undefined, strokeDash: Optional[SchemaBase | Map]=Undefined, strokeOpacity: Optional[SchemaBase | Map]=Undefined, strokeWidth: Optional[SchemaBase | Map]=Undefined, text: Optional[SchemaBase | Map]=Undefined, theta: Optional[SchemaBase | Map]=Undefined, theta2: Optional[SchemaBase | Map]=Undefined, time: Optional[SchemaBase | Map]=Undefined, tooltip: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map | None]=Undefined, url: Optional[SchemaBase | Map]=Undefined, x: Optional[SchemaBase | Map]=Undefined, x2: Optional[SchemaBase | Map]=Undefined, xError: Optional[SchemaBase | Map]=Undefined, xError2: Optional[SchemaBase | Map]=Undefined, xOffset: Optional[SchemaBase | Map]=Undefined, y: Optional[SchemaBase | Map]=Undefined, y2: Optional[SchemaBase | Map]=Undefined, yError: Optional[SchemaBase | Map]=Undefined, yError2: Optional[SchemaBase | Map]=Undefined, yOffset: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(angle=angle, color=color, description=description, detail=detail, fill=fill, fillOpacity=fillOpacity, href=href, key=key, latitude=latitude, latitude2=latitude2, longitude=longitude, longitude2=longitude2, opacity=opacity, order=order, radius=radius, radius2=radius2, shape=shape, size=size, stroke=stroke, strokeDash=strokeDash, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, text=text, theta=theta, theta2=theta2, time=time, tooltip=tooltip, url=url, x=x, x2=x2, xError=xError, xError2=xError2, xOffset=xOffset, y=y, y2=y2, yError=yError, yError2=yError2, yOffset=yOffset, **kwds)
 
 class ErrorBand(CompositeMark):
     """ErrorBand schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ErrorBand"}
+    _schema = {'$ref': '#/definitions/ErrorBand'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ErrorBandConfig(VegaLiteSchema):
     """
@@ -6069,27 +3947,10 @@ class ErrorBandConfig(VegaLiteSchema):
     tension : float
         The tension parameter for the interpolation type of the error band.
     """
+    _schema = {'$ref': '#/definitions/ErrorBandConfig'}
 
-    _schema = {"$ref": "#/definitions/ErrorBandConfig"}
-
-    def __init__(
-        self,
-        band: Optional[bool | SchemaBase | Map] = Undefined,
-        borders: Optional[bool | SchemaBase | Map] = Undefined,
-        extent: Optional[SchemaBase | ErrorBarExtent_T] = Undefined,
-        interpolate: Optional[SchemaBase | Interpolate_T] = Undefined,
-        tension: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            band=band,
-            borders=borders,
-            extent=extent,
-            interpolate=interpolate,
-            tension=tension,
-            **kwds,
-        )
-
+    def __init__(self, band: Optional[bool | SchemaBase | Map]=Undefined, borders: Optional[bool | SchemaBase | Map]=Undefined, extent: Optional[SchemaBase | ErrorBarExtent_T]=Undefined, interpolate: Optional[SchemaBase | Interpolate_T]=Undefined, tension: Optional[float]=Undefined, **kwds):
+        super().__init__(band=band, borders=borders, extent=extent, interpolate=interpolate, tension=tension, **kwds)
 
 class ErrorBandDef(CompositeMarkDef):
     """
@@ -6160,46 +4021,17 @@ class ErrorBandDef(CompositeMarkDef):
     tension : float
         The tension parameter for the interpolation type of the error band.
     """
+    _schema = {'$ref': '#/definitions/ErrorBandDef'}
 
-    _schema = {"$ref": "#/definitions/ErrorBandDef"}
-
-    def __init__(
-        self,
-        type: Optional[SchemaBase | ErrorBand_T] = Undefined,
-        band: Optional[bool | SchemaBase | Map] = Undefined,
-        borders: Optional[bool | SchemaBase | Map] = Undefined,
-        clip: Optional[bool] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        extent: Optional[SchemaBase | ErrorBarExtent_T] = Undefined,
-        interpolate: Optional[SchemaBase | Interpolate_T] = Undefined,
-        opacity: Optional[float] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        tension: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            type=type,
-            band=band,
-            borders=borders,
-            clip=clip,
-            color=color,
-            extent=extent,
-            interpolate=interpolate,
-            opacity=opacity,
-            orient=orient,
-            tension=tension,
-            **kwds,
-        )
-
+    def __init__(self, type: Optional[SchemaBase | ErrorBand_T]=Undefined, band: Optional[bool | SchemaBase | Map]=Undefined, borders: Optional[bool | SchemaBase | Map]=Undefined, clip: Optional[bool]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, extent: Optional[SchemaBase | ErrorBarExtent_T]=Undefined, interpolate: Optional[SchemaBase | Interpolate_T]=Undefined, opacity: Optional[float]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, tension: Optional[float]=Undefined, **kwds):
+        super().__init__(type=type, band=band, borders=borders, clip=clip, color=color, extent=extent, interpolate=interpolate, opacity=opacity, orient=orient, tension=tension, **kwds)
 
 class ErrorBar(CompositeMark):
     """ErrorBar schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ErrorBar"}
+    _schema = {'$ref': '#/definitions/ErrorBar'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ErrorBarConfig(VegaLiteSchema):
     """
@@ -6227,27 +4059,10 @@ class ErrorBarConfig(VegaLiteSchema):
     ticks : bool, dict, :class:`BarConfig`, :class:`AreaConfig`, :class:`LineConfig`, :class:`MarkConfig`, :class:`RectConfig`, :class:`TickConfig`, :class:`AnyMarkConfig`
 
     """
+    _schema = {'$ref': '#/definitions/ErrorBarConfig'}
 
-    _schema = {"$ref": "#/definitions/ErrorBarConfig"}
-
-    def __init__(
-        self,
-        extent: Optional[SchemaBase | ErrorBarExtent_T] = Undefined,
-        rule: Optional[bool | SchemaBase | Map] = Undefined,
-        size: Optional[float] = Undefined,
-        thickness: Optional[float] = Undefined,
-        ticks: Optional[bool | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            extent=extent,
-            rule=rule,
-            size=size,
-            thickness=thickness,
-            ticks=ticks,
-            **kwds,
-        )
-
+    def __init__(self, extent: Optional[SchemaBase | ErrorBarExtent_T]=Undefined, rule: Optional[bool | SchemaBase | Map]=Undefined, size: Optional[float]=Undefined, thickness: Optional[float]=Undefined, ticks: Optional[bool | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(extent=extent, rule=rule, size=size, thickness=thickness, ticks=ticks, **kwds)
 
 class ErrorBarDef(CompositeMarkDef):
     """
@@ -6298,55 +4113,24 @@ class ErrorBarDef(CompositeMarkDef):
     ticks : bool, dict, :class:`BarConfig`, :class:`AreaConfig`, :class:`LineConfig`, :class:`MarkConfig`, :class:`RectConfig`, :class:`TickConfig`, :class:`AnyMarkConfig`
 
     """
+    _schema = {'$ref': '#/definitions/ErrorBarDef'}
 
-    _schema = {"$ref": "#/definitions/ErrorBarDef"}
-
-    def __init__(
-        self,
-        type: Optional[SchemaBase | ErrorBar_T] = Undefined,
-        clip: Optional[bool] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        extent: Optional[SchemaBase | ErrorBarExtent_T] = Undefined,
-        opacity: Optional[float] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        rule: Optional[bool | SchemaBase | Map] = Undefined,
-        size: Optional[float] = Undefined,
-        thickness: Optional[float] = Undefined,
-        ticks: Optional[bool | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            type=type,
-            clip=clip,
-            color=color,
-            extent=extent,
-            opacity=opacity,
-            orient=orient,
-            rule=rule,
-            size=size,
-            thickness=thickness,
-            ticks=ticks,
-            **kwds,
-        )
-
+    def __init__(self, type: Optional[SchemaBase | ErrorBar_T]=Undefined, clip: Optional[bool]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, extent: Optional[SchemaBase | ErrorBarExtent_T]=Undefined, opacity: Optional[float]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, rule: Optional[bool | SchemaBase | Map]=Undefined, size: Optional[float]=Undefined, thickness: Optional[float]=Undefined, ticks: Optional[bool | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(type=type, clip=clip, color=color, extent=extent, opacity=opacity, orient=orient, rule=rule, size=size, thickness=thickness, ticks=ticks, **kwds)
 
 class ErrorBarExtent(VegaLiteSchema):
     """ErrorBarExtent schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ErrorBarExtent"}
+    _schema = {'$ref': '#/definitions/ErrorBarExtent'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Expr(VegaLiteSchema):
     """Expr schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Expr"}
+    _schema = {'$ref': '#/definitions/Expr'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ExprRef(VegaLiteSchema):
     """
@@ -6357,15 +4141,13 @@ class ExprRef(VegaLiteSchema):
     expr : str
         Vega expression (which can refer to Vega-Lite parameters).
     """
+    _schema = {'$ref': '#/definitions/ExprRef'}
 
-    _schema = {"$ref": "#/definitions/ExprRef"}
-
-    def __init__(self, expr: Optional[str] = Undefined, **kwds):
+    def __init__(self, expr: Optional[str]=Undefined, **kwds):
         super().__init__(expr=expr, **kwds)
 
-
 class FacetEncodingFieldDef(VegaLiteSchema):
-    r"""
+    """
     FacetEncodingFieldDef schema wrapper.
 
     Parameters
@@ -6467,8 +4249,8 @@ class FacetEncodingFieldDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -6604,61 +4386,13 @@ class FacetEncodingFieldDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FacetEncodingFieldDef'}
 
-    _schema = {"$ref": "#/definitions/FacetEncodingFieldDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        header: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | SortOrder_T
-            | None
-        ] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            align=align,
-            bandPosition=bandPosition,
-            bin=bin,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            field=field,
-            header=header,
-            sort=sort,
-            spacing=spacing,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, header: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | SortOrder_T | None]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, align=align, bandPosition=bandPosition, bin=bin, bounds=bounds, center=center, columns=columns, field=field, header=header, sort=sort, spacing=spacing, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class FacetFieldDef(VegaLiteSchema):
-    r"""
+    """
     FacetFieldDef schema wrapper.
 
     Parameters
@@ -6706,8 +4440,8 @@ class FacetFieldDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -6835,46 +4569,10 @@ class FacetFieldDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FacetFieldDef'}
 
-    _schema = {"$ref": "#/definitions/FacetFieldDef"}
-
-    def __init__(
-        self,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        header: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | SortOrder_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            header=header,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, header: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | SortOrder_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, header=header, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class FacetMapping(VegaLiteSchema):
     """
@@ -6887,17 +4585,10 @@ class FacetMapping(VegaLiteSchema):
     row : dict, :class:`FacetFieldDef`
         A field definition for the vertical facet of trellis plots.
     """
+    _schema = {'$ref': '#/definitions/FacetMapping'}
 
-    _schema = {"$ref": "#/definitions/FacetMapping"}
-
-    def __init__(
-        self,
-        column: Optional[SchemaBase | Map] = Undefined,
-        row: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, column: Optional[SchemaBase | Map]=Undefined, row: Optional[SchemaBase | Map]=Undefined, **kwds):
         super().__init__(column=column, row=row, **kwds)
-
 
 class FacetedEncoding(VegaLiteSchema):
     """
@@ -7100,101 +4791,10 @@ class FacetedEncoding(VegaLiteSchema):
     yOffset : dict, :class:`OffsetDef`, :class:`ScaleDatumDef`, :class:`ScaleFieldDef`, :class:`ValueDefnumber`
         Offset of y-position of the marks
     """
+    _schema = {'$ref': '#/definitions/FacetedEncoding'}
 
-    _schema = {"$ref": "#/definitions/FacetedEncoding"}
-
-    def __init__(
-        self,
-        angle: Optional[SchemaBase | Map] = Undefined,
-        color: Optional[SchemaBase | Map] = Undefined,
-        column: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[SchemaBase | Map] = Undefined,
-        detail: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        facet: Optional[SchemaBase | Map] = Undefined,
-        fill: Optional[SchemaBase | Map] = Undefined,
-        fillOpacity: Optional[SchemaBase | Map] = Undefined,
-        href: Optional[SchemaBase | Map] = Undefined,
-        key: Optional[SchemaBase | Map] = Undefined,
-        latitude: Optional[SchemaBase | Map] = Undefined,
-        latitude2: Optional[SchemaBase | Map] = Undefined,
-        longitude: Optional[SchemaBase | Map] = Undefined,
-        longitude2: Optional[SchemaBase | Map] = Undefined,
-        opacity: Optional[SchemaBase | Map] = Undefined,
-        order: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        radius: Optional[SchemaBase | Map] = Undefined,
-        radius2: Optional[SchemaBase | Map] = Undefined,
-        row: Optional[SchemaBase | Map] = Undefined,
-        shape: Optional[SchemaBase | Map] = Undefined,
-        size: Optional[SchemaBase | Map] = Undefined,
-        stroke: Optional[SchemaBase | Map] = Undefined,
-        strokeDash: Optional[SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[SchemaBase | Map] = Undefined,
-        text: Optional[SchemaBase | Map] = Undefined,
-        theta: Optional[SchemaBase | Map] = Undefined,
-        theta2: Optional[SchemaBase | Map] = Undefined,
-        time: Optional[SchemaBase | Map] = Undefined,
-        tooltip: Optional[
-            SchemaBase | Sequence[SchemaBase | Map] | Map | None
-        ] = Undefined,
-        url: Optional[SchemaBase | Map] = Undefined,
-        x: Optional[SchemaBase | Map] = Undefined,
-        x2: Optional[SchemaBase | Map] = Undefined,
-        xError: Optional[SchemaBase | Map] = Undefined,
-        xError2: Optional[SchemaBase | Map] = Undefined,
-        xOffset: Optional[SchemaBase | Map] = Undefined,
-        y: Optional[SchemaBase | Map] = Undefined,
-        y2: Optional[SchemaBase | Map] = Undefined,
-        yError: Optional[SchemaBase | Map] = Undefined,
-        yError2: Optional[SchemaBase | Map] = Undefined,
-        yOffset: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            angle=angle,
-            color=color,
-            column=column,
-            description=description,
-            detail=detail,
-            facet=facet,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            href=href,
-            key=key,
-            latitude=latitude,
-            latitude2=latitude2,
-            longitude=longitude,
-            longitude2=longitude2,
-            opacity=opacity,
-            order=order,
-            radius=radius,
-            radius2=radius2,
-            row=row,
-            shape=shape,
-            size=size,
-            stroke=stroke,
-            strokeDash=strokeDash,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            tooltip=tooltip,
-            url=url,
-            x=x,
-            x2=x2,
-            xError=xError,
-            xError2=xError2,
-            xOffset=xOffset,
-            y=y,
-            y2=y2,
-            yError=yError,
-            yError2=yError2,
-            yOffset=yOffset,
-            **kwds,
-        )
-
+    def __init__(self, angle: Optional[SchemaBase | Map]=Undefined, color: Optional[SchemaBase | Map]=Undefined, column: Optional[SchemaBase | Map]=Undefined, description: Optional[SchemaBase | Map]=Undefined, detail: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, facet: Optional[SchemaBase | Map]=Undefined, fill: Optional[SchemaBase | Map]=Undefined, fillOpacity: Optional[SchemaBase | Map]=Undefined, href: Optional[SchemaBase | Map]=Undefined, key: Optional[SchemaBase | Map]=Undefined, latitude: Optional[SchemaBase | Map]=Undefined, latitude2: Optional[SchemaBase | Map]=Undefined, longitude: Optional[SchemaBase | Map]=Undefined, longitude2: Optional[SchemaBase | Map]=Undefined, opacity: Optional[SchemaBase | Map]=Undefined, order: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, radius: Optional[SchemaBase | Map]=Undefined, radius2: Optional[SchemaBase | Map]=Undefined, row: Optional[SchemaBase | Map]=Undefined, shape: Optional[SchemaBase | Map]=Undefined, size: Optional[SchemaBase | Map]=Undefined, stroke: Optional[SchemaBase | Map]=Undefined, strokeDash: Optional[SchemaBase | Map]=Undefined, strokeOpacity: Optional[SchemaBase | Map]=Undefined, strokeWidth: Optional[SchemaBase | Map]=Undefined, text: Optional[SchemaBase | Map]=Undefined, theta: Optional[SchemaBase | Map]=Undefined, theta2: Optional[SchemaBase | Map]=Undefined, time: Optional[SchemaBase | Map]=Undefined, tooltip: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map | None]=Undefined, url: Optional[SchemaBase | Map]=Undefined, x: Optional[SchemaBase | Map]=Undefined, x2: Optional[SchemaBase | Map]=Undefined, xError: Optional[SchemaBase | Map]=Undefined, xError2: Optional[SchemaBase | Map]=Undefined, xOffset: Optional[SchemaBase | Map]=Undefined, y: Optional[SchemaBase | Map]=Undefined, y2: Optional[SchemaBase | Map]=Undefined, yError: Optional[SchemaBase | Map]=Undefined, yError2: Optional[SchemaBase | Map]=Undefined, yOffset: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(angle=angle, color=color, column=column, description=description, detail=detail, facet=facet, fill=fill, fillOpacity=fillOpacity, href=href, key=key, latitude=latitude, latitude2=latitude2, longitude=longitude, longitude2=longitude2, opacity=opacity, order=order, radius=radius, radius2=radius2, row=row, shape=shape, size=size, stroke=stroke, strokeDash=strokeDash, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, text=text, theta=theta, theta2=theta2, time=time, tooltip=tooltip, url=url, x=x, x2=x2, xError=xError, xError2=xError2, xOffset=xOffset, y=y, y2=y2, yError=yError, yError2=yError2, yOffset=yOffset, **kwds)
 
 class Feature(VegaLiteSchema):
     """
@@ -7222,27 +4822,10 @@ class Feature(VegaLiteSchema):
         A value that uniquely identifies this feature in a
         https://tools.ietf.org/html/rfc7946#section-3.2.
     """
+    _schema = {'$ref': '#/definitions/Feature'}
 
-    _schema = {"$ref": "#/definitions/Feature"}
-
-    def __init__(
-        self,
-        geometry: Optional[SchemaBase | Map] = Undefined,
-        properties: Optional[SchemaBase | Map | None] = Undefined,
-        type: Optional[Literal["Feature"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        id: Optional[str | float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            geometry=geometry,
-            properties=properties,
-            type=type,
-            bbox=bbox,
-            id=id,
-            **kwds,
-        )
-
+    def __init__(self, geometry: Optional[SchemaBase | Map]=Undefined, properties: Optional[SchemaBase | Map | None]=Undefined, type: Optional[Literal['Feature']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, id: Optional[str | float]=Undefined, **kwds):
+        super().__init__(geometry=geometry, properties=properties, type=type, bbox=bbox, id=id, **kwds)
 
 class FeatureCollection(VegaLiteSchema):
     """
@@ -7264,18 +4847,10 @@ class FeatureCollection(VegaLiteSchema):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/FeatureCollection'}
 
-    _schema = {"$ref": "#/definitions/FeatureCollection"}
-
-    def __init__(
-        self,
-        features: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        type: Optional[Literal["FeatureCollection"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, features: Optional[Sequence[SchemaBase | Map]]=Undefined, type: Optional[Literal['FeatureCollection']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(features=features, type=type, bbox=bbox, **kwds)
-
 
 class FeatureGeometryGeoJsonProperties(VegaLiteSchema):
     """
@@ -7303,39 +4878,20 @@ class FeatureGeometryGeoJsonProperties(VegaLiteSchema):
         A value that uniquely identifies this feature in a
         https://tools.ietf.org/html/rfc7946#section-3.2.
     """
+    _schema = {'$ref': '#/definitions/Feature<Geometry,GeoJsonProperties>'}
 
-    _schema = {"$ref": "#/definitions/Feature<Geometry,GeoJsonProperties>"}
-
-    def __init__(
-        self,
-        geometry: Optional[SchemaBase | Map] = Undefined,
-        properties: Optional[SchemaBase | Map | None] = Undefined,
-        type: Optional[Literal["Feature"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        id: Optional[str | float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            geometry=geometry,
-            properties=properties,
-            type=type,
-            bbox=bbox,
-            id=id,
-            **kwds,
-        )
-
+    def __init__(self, geometry: Optional[SchemaBase | Map]=Undefined, properties: Optional[SchemaBase | Map | None]=Undefined, type: Optional[Literal['Feature']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, id: Optional[str | float]=Undefined, **kwds):
+        super().__init__(geometry=geometry, properties=properties, type=type, bbox=bbox, id=id, **kwds)
 
 class Field(VegaLiteSchema):
     """Field schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Field"}
+    _schema = {'$ref': '#/definitions/Field'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class FieldDefWithoutScale(VegaLiteSchema):
-    r"""
+    """
     FieldDefWithoutScale schema wrapper.
 
     Definition object for a data field, its type and transformation of an encoding channel.
@@ -7387,8 +4943,8 @@ class FieldDefWithoutScale(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -7488,47 +5044,20 @@ class FieldDefWithoutScale(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldDefWithoutScale'}
 
-    _schema = {"$ref": "#/definitions/FieldDefWithoutScale"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class FieldName(Field):
     """FieldName schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/FieldName"}
+    _schema = {'$ref': '#/definitions/FieldName'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class FieldOrDatumDefWithConditionStringFieldDefstring(VegaLiteSchema):
-    r"""
+    """
     FieldOrDatumDefWithConditionStringFieldDefstring schema wrapper.
 
     Parameters
@@ -7583,8 +5112,8 @@ class FieldOrDatumDefWithConditionStringFieldDefstring(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -7721,41 +5250,10 @@ class FieldOrDatumDefWithConditionStringFieldDefstring(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<StringFieldDef,string>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<StringFieldDef,string>"
-    }
-
-    def __init__(
-        self,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class FieldRange(VegaLiteSchema):
     """
@@ -7766,57 +5264,45 @@ class FieldRange(VegaLiteSchema):
     field : str
 
     """
+    _schema = {'$ref': '#/definitions/FieldRange'}
 
-    _schema = {"$ref": "#/definitions/FieldRange"}
-
-    def __init__(self, field: Optional[str] = Undefined, **kwds):
+    def __init__(self, field: Optional[str]=Undefined, **kwds):
         super().__init__(field=field, **kwds)
-
 
 class Fit(VegaLiteSchema):
     """Fit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Fit"}
+    _schema = {'$ref': '#/definitions/Fit'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class FontStyle(VegaLiteSchema):
     """FontStyle schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/FontStyle"}
+    _schema = {'$ref': '#/definitions/FontStyle'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class FontWeight(VegaLiteSchema):
     """FontWeight schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/FontWeight"}
+    _schema = {'$ref': '#/definitions/FontWeight'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class Format(VegaLiteSchema):
     """Format schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Format"}
+    _schema = {'$ref': '#/definitions/Format'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class Dict(Format):
     """Dict schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Dict"}
+    _schema = {'$ref': '#/definitions/Dict'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class FormatConfig(VegaLiteSchema):
     """
@@ -7878,38 +5364,17 @@ class FormatConfig(VegaLiteSchema):
         also set ``customFormatTypes`` to ``true`` and there must *not* be a ``timeUnit``
         defined to use this feature.
     """
+    _schema = {'$ref': '#/definitions/FormatConfig'}
 
-    _schema = {"$ref": "#/definitions/FormatConfig"}
-
-    def __init__(
-        self,
-        normalizedNumberFormat: Optional[str] = Undefined,
-        normalizedNumberFormatType: Optional[str] = Undefined,
-        numberFormat: Optional[str] = Undefined,
-        numberFormatType: Optional[str] = Undefined,
-        timeFormat: Optional[str] = Undefined,
-        timeFormatType: Optional[str] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            normalizedNumberFormat=normalizedNumberFormat,
-            normalizedNumberFormatType=normalizedNumberFormatType,
-            numberFormat=numberFormat,
-            numberFormatType=numberFormatType,
-            timeFormat=timeFormat,
-            timeFormatType=timeFormatType,
-            **kwds,
-        )
-
+    def __init__(self, normalizedNumberFormat: Optional[str]=Undefined, normalizedNumberFormatType: Optional[str]=Undefined, numberFormat: Optional[str]=Undefined, numberFormatType: Optional[str]=Undefined, timeFormat: Optional[str]=Undefined, timeFormatType: Optional[str]=Undefined, **kwds):
+        super().__init__(normalizedNumberFormat=normalizedNumberFormat, normalizedNumberFormatType=normalizedNumberFormatType, numberFormat=numberFormat, numberFormatType=numberFormatType, timeFormat=timeFormat, timeFormatType=timeFormatType, **kwds)
 
 class Generator(Data):
     """Generator schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Generator"}
+    _schema = {'$ref': '#/definitions/Generator'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class GenericUnitSpecEncodingAnyMark(VegaLiteSchema):
     """
@@ -7945,35 +5410,10 @@ class GenericUnitSpecEncodingAnyMark(VegaLiteSchema):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/GenericUnitSpec<Encoding,AnyMark>'}
 
-    _schema = {"$ref": "#/definitions/GenericUnitSpec<Encoding,AnyMark>"}
-
-    def __init__(
-        self,
-        mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        encoding: Optional[SchemaBase | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            mark=mark,
-            data=data,
-            description=description,
-            encoding=encoding,
-            name=name,
-            params=params,
-            projection=projection,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
+    def __init__(self, mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, encoding: Optional[SchemaBase | Map]=Undefined, name: Optional[str]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(mark=mark, data=data, description=description, encoding=encoding, name=name, params=params, projection=projection, title=title, transform=transform, **kwds)
 
 class GeoJsonFeature(Fit):
     """
@@ -8001,27 +5441,10 @@ class GeoJsonFeature(Fit):
         A value that uniquely identifies this feature in a
         https://tools.ietf.org/html/rfc7946#section-3.2.
     """
+    _schema = {'$ref': '#/definitions/GeoJsonFeature'}
 
-    _schema = {"$ref": "#/definitions/GeoJsonFeature"}
-
-    def __init__(
-        self,
-        geometry: Optional[SchemaBase | Map] = Undefined,
-        properties: Optional[SchemaBase | Map | None] = Undefined,
-        type: Optional[Literal["Feature"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        id: Optional[str | float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            geometry=geometry,
-            properties=properties,
-            type=type,
-            bbox=bbox,
-            id=id,
-            **kwds,
-        )
-
+    def __init__(self, geometry: Optional[SchemaBase | Map]=Undefined, properties: Optional[SchemaBase | Map | None]=Undefined, type: Optional[Literal['Feature']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, id: Optional[str | float]=Undefined, **kwds):
+        super().__init__(geometry=geometry, properties=properties, type=type, bbox=bbox, id=id, **kwds)
 
 class GeoJsonFeatureCollection(Fit):
     """
@@ -8043,27 +5466,17 @@ class GeoJsonFeatureCollection(Fit):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/GeoJsonFeatureCollection'}
 
-    _schema = {"$ref": "#/definitions/GeoJsonFeatureCollection"}
-
-    def __init__(
-        self,
-        features: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        type: Optional[Literal["FeatureCollection"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, features: Optional[Sequence[SchemaBase | Map]]=Undefined, type: Optional[Literal['FeatureCollection']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(features=features, type=type, bbox=bbox, **kwds)
-
 
 class GeoJsonProperties(VegaLiteSchema):
     """GeoJsonProperties schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/GeoJsonProperties"}
+    _schema = {'$ref': '#/definitions/GeoJsonProperties'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class Geometry(VegaLiteSchema):
     """
@@ -8071,12 +5484,10 @@ class Geometry(VegaLiteSchema):
 
     Geometry object. https://tools.ietf.org/html/rfc7946#section-3
     """
-
-    _schema = {"$ref": "#/definitions/Geometry"}
+    _schema = {'$ref': '#/definitions/Geometry'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class GeometryCollection(Geometry):
     """
@@ -8098,27 +5509,17 @@ class GeometryCollection(Geometry):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/GeometryCollection'}
 
-    _schema = {"$ref": "#/definitions/GeometryCollection"}
-
-    def __init__(
-        self,
-        geometries: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        type: Optional[Literal["GeometryCollection"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, geometries: Optional[Sequence[SchemaBase | Map]]=Undefined, type: Optional[Literal['GeometryCollection']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(geometries=geometries, type=type, bbox=bbox, **kwds)
-
 
 class Gradient(VegaLiteSchema):
     """Gradient schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Gradient"}
+    _schema = {'$ref': '#/definitions/Gradient'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class GradientStop(VegaLiteSchema):
     """
@@ -8131,17 +5532,10 @@ class GradientStop(VegaLiteSchema):
     offset : float
         The offset fraction for the color stop, indicating its position within the gradient.
     """
+    _schema = {'$ref': '#/definitions/GradientStop'}
 
-    _schema = {"$ref": "#/definitions/GradientStop"}
-
-    def __init__(
-        self,
-        color: Optional[str | SchemaBase | ColorName_T] = Undefined,
-        offset: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, color: Optional[str | SchemaBase | ColorName_T]=Undefined, offset: Optional[float]=Undefined, **kwds):
         super().__init__(color=color, offset=offset, **kwds)
-
 
 class GraticuleGenerator(Generator):
     """
@@ -8154,17 +5548,10 @@ class GraticuleGenerator(Generator):
     name : str
         Provide a placeholder name and bind data at runtime.
     """
+    _schema = {'$ref': '#/definitions/GraticuleGenerator'}
 
-    _schema = {"$ref": "#/definitions/GraticuleGenerator"}
-
-    def __init__(
-        self,
-        graticule: Optional[SchemaBase | Literal[True] | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, graticule: Optional[SchemaBase | Literal[True] | Map]=Undefined, name: Optional[str]=Undefined, **kwds):
         super().__init__(graticule=graticule, name=name, **kwds)
-
 
 class GraticuleParams(VegaLiteSchema):
     """
@@ -8193,37 +5580,10 @@ class GraticuleParams(VegaLiteSchema):
 
         **Default value:** ``[10, 10]``
     """
+    _schema = {'$ref': '#/definitions/GraticuleParams'}
 
-    _schema = {"$ref": "#/definitions/GraticuleParams"}
-
-    def __init__(
-        self,
-        extent: Optional[
-            SchemaBase | Sequence[SchemaBase | Sequence[float]]
-        ] = Undefined,
-        extentMajor: Optional[
-            SchemaBase | Sequence[SchemaBase | Sequence[float]]
-        ] = Undefined,
-        extentMinor: Optional[
-            SchemaBase | Sequence[SchemaBase | Sequence[float]]
-        ] = Undefined,
-        precision: Optional[float] = Undefined,
-        step: Optional[SchemaBase | Sequence[float]] = Undefined,
-        stepMajor: Optional[SchemaBase | Sequence[float]] = Undefined,
-        stepMinor: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            extent=extent,
-            extentMajor=extentMajor,
-            extentMinor=extentMinor,
-            precision=precision,
-            step=step,
-            stepMajor=stepMajor,
-            stepMinor=stepMinor,
-            **kwds,
-        )
-
+    def __init__(self, extent: Optional[SchemaBase | Sequence[SchemaBase | Sequence[float]]]=Undefined, extentMajor: Optional[SchemaBase | Sequence[SchemaBase | Sequence[float]]]=Undefined, extentMinor: Optional[SchemaBase | Sequence[SchemaBase | Sequence[float]]]=Undefined, precision: Optional[float]=Undefined, step: Optional[SchemaBase | Sequence[float]]=Undefined, stepMajor: Optional[SchemaBase | Sequence[float]]=Undefined, stepMinor: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
+        super().__init__(extent=extent, extentMajor=extentMajor, extentMinor=extentMinor, precision=precision, step=step, stepMajor=stepMajor, stepMinor=stepMinor, **kwds)
 
 class Header(VegaLiteSchema):
     """
@@ -8390,93 +5750,10 @@ class Header(VegaLiteSchema):
 
         **Default value:** ``10``
     """
+    _schema = {'$ref': '#/definitions/Header'}
 
-    _schema = {"$ref": "#/definitions/Header"}
-
-    def __init__(
-        self,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        labelAngle: Optional[float] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        orient: Optional[SchemaBase | Orient_T] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            format=format,
-            formatType=formatType,
-            labelAlign=labelAlign,
-            labelAnchor=labelAnchor,
-            labelAngle=labelAngle,
-            labelBaseline=labelBaseline,
-            labelColor=labelColor,
-            labelExpr=labelExpr,
-            labelFont=labelFont,
-            labelFontSize=labelFontSize,
-            labelFontStyle=labelFontStyle,
-            labelFontWeight=labelFontWeight,
-            labelLimit=labelLimit,
-            labelLineHeight=labelLineHeight,
-            labelOrient=labelOrient,
-            labelPadding=labelPadding,
-            labels=labels,
-            orient=orient,
-            title=title,
-            titleAlign=titleAlign,
-            titleAnchor=titleAnchor,
-            titleAngle=titleAngle,
-            titleBaseline=titleBaseline,
-            titleColor=titleColor,
-            titleFont=titleFont,
-            titleFontSize=titleFontSize,
-            titleFontStyle=titleFontStyle,
-            titleFontWeight=titleFontWeight,
-            titleLimit=titleLimit,
-            titleLineHeight=titleLineHeight,
-            titleOrient=titleOrient,
-            titlePadding=titlePadding,
-            **kwds,
-        )
-
+    def __init__(self, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, labelAngle: Optional[float]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOrient: Optional[SchemaBase | Orient_T]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, orient: Optional[SchemaBase | Orient_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, titleAngle: Optional[float]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[SchemaBase | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(format=format, formatType=formatType, labelAlign=labelAlign, labelAnchor=labelAnchor, labelAngle=labelAngle, labelBaseline=labelBaseline, labelColor=labelColor, labelExpr=labelExpr, labelFont=labelFont, labelFontSize=labelFontSize, labelFontStyle=labelFontStyle, labelFontWeight=labelFontWeight, labelLimit=labelLimit, labelLineHeight=labelLineHeight, labelOrient=labelOrient, labelPadding=labelPadding, labels=labels, orient=orient, title=title, titleAlign=titleAlign, titleAnchor=titleAnchor, titleAngle=titleAngle, titleBaseline=titleBaseline, titleColor=titleColor, titleFont=titleFont, titleFontSize=titleFontSize, titleFontStyle=titleFontStyle, titleFontWeight=titleFontWeight, titleLimit=titleLimit, titleLineHeight=titleLineHeight, titleOrient=titleOrient, titlePadding=titlePadding, **kwds)
 
 class HeaderConfig(VegaLiteSchema):
     """
@@ -8623,111 +5900,24 @@ class HeaderConfig(VegaLiteSchema):
 
         **Default value:** ``10``
     """
+    _schema = {'$ref': '#/definitions/HeaderConfig'}
 
-    _schema = {"$ref": "#/definitions/HeaderConfig"}
-
-    def __init__(
-        self,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        labelAngle: Optional[float] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        orient: Optional[SchemaBase | Orient_T] = Undefined,
-        title: Optional[None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            format=format,
-            formatType=formatType,
-            labelAlign=labelAlign,
-            labelAnchor=labelAnchor,
-            labelAngle=labelAngle,
-            labelBaseline=labelBaseline,
-            labelColor=labelColor,
-            labelExpr=labelExpr,
-            labelFont=labelFont,
-            labelFontSize=labelFontSize,
-            labelFontStyle=labelFontStyle,
-            labelFontWeight=labelFontWeight,
-            labelLimit=labelLimit,
-            labelLineHeight=labelLineHeight,
-            labelOrient=labelOrient,
-            labelPadding=labelPadding,
-            labels=labels,
-            orient=orient,
-            title=title,
-            titleAlign=titleAlign,
-            titleAnchor=titleAnchor,
-            titleAngle=titleAngle,
-            titleBaseline=titleBaseline,
-            titleColor=titleColor,
-            titleFont=titleFont,
-            titleFontSize=titleFontSize,
-            titleFontStyle=titleFontStyle,
-            titleFontWeight=titleFontWeight,
-            titleLimit=titleLimit,
-            titleLineHeight=titleLineHeight,
-            titleOrient=titleOrient,
-            titlePadding=titlePadding,
-            **kwds,
-        )
-
+    def __init__(self, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, labelAngle: Optional[float]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOrient: Optional[SchemaBase | Orient_T]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, orient: Optional[SchemaBase | Orient_T]=Undefined, title: Optional[None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, titleAngle: Optional[float]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[SchemaBase | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(format=format, formatType=formatType, labelAlign=labelAlign, labelAnchor=labelAnchor, labelAngle=labelAngle, labelBaseline=labelBaseline, labelColor=labelColor, labelExpr=labelExpr, labelFont=labelFont, labelFontSize=labelFontSize, labelFontStyle=labelFontStyle, labelFontWeight=labelFontWeight, labelLimit=labelLimit, labelLineHeight=labelLineHeight, labelOrient=labelOrient, labelPadding=labelPadding, labels=labels, orient=orient, title=title, titleAlign=titleAlign, titleAnchor=titleAnchor, titleAngle=titleAngle, titleBaseline=titleBaseline, titleColor=titleColor, titleFont=titleFont, titleFontSize=titleFontSize, titleFontStyle=titleFontStyle, titleFontWeight=titleFontWeight, titleLimit=titleLimit, titleLineHeight=titleLineHeight, titleOrient=titleOrient, titlePadding=titlePadding, **kwds)
 
 class HexColor(Color):
     """HexColor schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/HexColor"}
+    _schema = {'$ref': '#/definitions/HexColor'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ImputeMethod(VegaLiteSchema):
     """ImputeMethod schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ImputeMethod"}
+    _schema = {'$ref': '#/definitions/ImputeMethod'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ImputeParams(VegaLiteSchema):
     """
@@ -8764,21 +5954,10 @@ class ImputeParams(VegaLiteSchema):
     value : Any
         The field value to use when the imputation ``method`` is ``"value"``.
     """
+    _schema = {'$ref': '#/definitions/ImputeParams'}
 
-    _schema = {"$ref": "#/definitions/ImputeParams"}
-
-    def __init__(
-        self,
-        frame: Optional[Sequence[float | None]] = Undefined,
-        keyvals: Optional[SchemaBase | Sequence[Any] | Map] = Undefined,
-        method: Optional[SchemaBase | ImputeMethod_T] = Undefined,
-        value: Optional[Any] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            frame=frame, keyvals=keyvals, method=method, value=value, **kwds
-        )
-
+    def __init__(self, frame: Optional[Sequence[float | None]]=Undefined, keyvals: Optional[SchemaBase | Sequence[Any] | Map]=Undefined, method: Optional[SchemaBase | ImputeMethod_T]=Undefined, value: Optional[Any]=Undefined, **kwds):
+        super().__init__(frame=frame, keyvals=keyvals, method=method, value=value, **kwds)
 
 class ImputeSequence(VegaLiteSchema):
     """
@@ -8794,18 +5973,10 @@ class ImputeSequence(VegaLiteSchema):
         The step value between sequence entries. **Default value:** ``1`` or ``-1`` if
         ``stop < start``
     """
+    _schema = {'$ref': '#/definitions/ImputeSequence'}
 
-    _schema = {"$ref": "#/definitions/ImputeSequence"}
-
-    def __init__(
-        self,
-        stop: Optional[float] = Undefined,
-        start: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, stop: Optional[float]=Undefined, start: Optional[float]=Undefined, step: Optional[float]=Undefined, **kwds):
         super().__init__(stop=stop, start=start, step=step, **kwds)
-
 
 class InlineData(DataSource):
     """
@@ -8822,44 +5993,24 @@ class InlineData(DataSource):
     name : str
         Provide a placeholder name and bind data at runtime.
     """
+    _schema = {'$ref': '#/definitions/InlineData'}
 
-    _schema = {"$ref": "#/definitions/InlineData"}
-
-    def __init__(
-        self,
-        values: Optional[
-            str
-            | SchemaBase
-            | Sequence[Map]
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Map
-        ] = Undefined,
-        format: Optional[SchemaBase | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, values: Optional[str | SchemaBase | Sequence[Map] | Sequence[str] | Sequence[bool] | Sequence[float] | Map]=Undefined, format: Optional[SchemaBase | Map]=Undefined, name: Optional[str]=Undefined, **kwds):
         super().__init__(values=values, format=format, name=name, **kwds)
-
 
 class InlineDataset(VegaLiteSchema):
     """InlineDataset schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/InlineDataset"}
+    _schema = {'$ref': '#/definitions/InlineDataset'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class Interpolate(VegaLiteSchema):
     """Interpolate schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Interpolate"}
+    _schema = {'$ref': '#/definitions/Interpolate'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class IntervalSelectionConfig(VegaLiteSchema):
     """
@@ -8959,35 +6110,10 @@ class IntervalSelectionConfig(VegaLiteSchema):
         **See also:** `zoom examples
         <https://vega.github.io/vega-lite/docs/selection.html#zoom>`__ in the documentation.
     """
+    _schema = {'$ref': '#/definitions/IntervalSelectionConfig'}
 
-    _schema = {"$ref": "#/definitions/IntervalSelectionConfig"}
-
-    def __init__(
-        self,
-        type: Optional[Literal["interval"]] = Undefined,
-        clear: Optional[str | bool | SchemaBase | Map] = Undefined,
-        encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]] = Undefined,
-        fields: Optional[Sequence[str | SchemaBase]] = Undefined,
-        mark: Optional[SchemaBase | Map] = Undefined,
-        on: Optional[str | SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | SelectionResolution_T] = Undefined,
-        translate: Optional[str | bool] = Undefined,
-        zoom: Optional[str | bool] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            type=type,
-            clear=clear,
-            encodings=encodings,
-            fields=fields,
-            mark=mark,
-            on=on,
-            resolve=resolve,
-            translate=translate,
-            zoom=zoom,
-            **kwds,
-        )
-
+    def __init__(self, type: Optional[Literal['interval']]=Undefined, clear: Optional[str | bool | SchemaBase | Map]=Undefined, encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]]=Undefined, fields: Optional[Sequence[str | SchemaBase]]=Undefined, mark: Optional[SchemaBase | Map]=Undefined, on: Optional[str | SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | SelectionResolution_T]=Undefined, translate: Optional[str | bool]=Undefined, zoom: Optional[str | bool]=Undefined, **kwds):
+        super().__init__(type=type, clear=clear, encodings=encodings, fields=fields, mark=mark, on=on, resolve=resolve, translate=translate, zoom=zoom, **kwds)
 
 class IntervalSelectionConfigWithoutType(VegaLiteSchema):
     """
@@ -9080,33 +6206,10 @@ class IntervalSelectionConfigWithoutType(VegaLiteSchema):
         **See also:** `zoom examples
         <https://vega.github.io/vega-lite/docs/selection.html#zoom>`__ in the documentation.
     """
+    _schema = {'$ref': '#/definitions/IntervalSelectionConfigWithoutType'}
 
-    _schema = {"$ref": "#/definitions/IntervalSelectionConfigWithoutType"}
-
-    def __init__(
-        self,
-        clear: Optional[str | bool | SchemaBase | Map] = Undefined,
-        encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]] = Undefined,
-        fields: Optional[Sequence[str | SchemaBase]] = Undefined,
-        mark: Optional[SchemaBase | Map] = Undefined,
-        on: Optional[str | SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | SelectionResolution_T] = Undefined,
-        translate: Optional[str | bool] = Undefined,
-        zoom: Optional[str | bool] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            clear=clear,
-            encodings=encodings,
-            fields=fields,
-            mark=mark,
-            on=on,
-            resolve=resolve,
-            translate=translate,
-            zoom=zoom,
-            **kwds,
-        )
-
+    def __init__(self, clear: Optional[str | bool | SchemaBase | Map]=Undefined, encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]]=Undefined, fields: Optional[Sequence[str | SchemaBase]]=Undefined, mark: Optional[SchemaBase | Map]=Undefined, on: Optional[str | SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | SelectionResolution_T]=Undefined, translate: Optional[str | bool]=Undefined, zoom: Optional[str | bool]=Undefined, **kwds):
+        super().__init__(clear=clear, encodings=encodings, fields=fields, mark=mark, on=on, resolve=resolve, translate=translate, zoom=zoom, **kwds)
 
 class JoinAggregateFieldDef(VegaLiteSchema):
     """
@@ -9124,17 +6227,10 @@ class JoinAggregateFieldDef(VegaLiteSchema):
     as : str, :class:`FieldName`
         The output name for the join aggregate operation.
     """
+    _schema = {'$ref': '#/definitions/JoinAggregateFieldDef'}
 
-    _schema = {"$ref": "#/definitions/JoinAggregateFieldDef"}
-
-    def __init__(
-        self,
-        op: Optional[SchemaBase | AggregateOp_T] = Undefined,
-        field: Optional[str | SchemaBase] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, op: Optional[SchemaBase | AggregateOp_T]=Undefined, field: Optional[str | SchemaBase]=Undefined, **kwds):
         super().__init__(op=op, field=field, **kwds)
-
 
 class JsonDataFormat(DataFormat):
     """
@@ -9169,39 +6265,27 @@ class JsonDataFormat(DataFormat):
         **Default value:**  The default format type is determined by the extension of the
         file URL. If no extension is detected, ``"json"`` will be used by default.
     """
+    _schema = {'$ref': '#/definitions/JsonDataFormat'}
 
-    _schema = {"$ref": "#/definitions/JsonDataFormat"}
-
-    def __init__(
-        self,
-        parse: Optional[SchemaBase | Map | None] = Undefined,
-        property: Optional[str] = Undefined,
-        type: Optional[Literal["json"]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, parse: Optional[SchemaBase | Map | None]=Undefined, property: Optional[str]=Undefined, type: Optional[Literal['json']]=Undefined, **kwds):
         super().__init__(parse=parse, property=property, type=type, **kwds)
-
 
 class LabelOverlap(VegaLiteSchema):
     """LabelOverlap schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/LabelOverlap"}
+    _schema = {'$ref': '#/definitions/LabelOverlap'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class LatLongDef(VegaLiteSchema):
     """LatLongDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/LatLongDef"}
+    _schema = {'$ref': '#/definitions/LatLongDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class LatLongFieldDef(LatLongDef):
-    r"""
+    """
     LatLongFieldDef schema wrapper.
 
     Parameters
@@ -9251,8 +6335,8 @@ class LatLongFieldDef(LatLongDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -9352,35 +6436,10 @@ class LatLongFieldDef(LatLongDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/LatLongFieldDef'}
 
-    _schema = {"$ref": "#/definitions/LatLongFieldDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[Literal["quantitative"]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[Literal['quantitative']]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class LayerRepeatMapping(VegaLiteSchema):
     """
@@ -9395,27 +6454,17 @@ class LayerRepeatMapping(VegaLiteSchema):
     row : Sequence[str]
         An array of fields to be repeated vertically.
     """
+    _schema = {'$ref': '#/definitions/LayerRepeatMapping'}
 
-    _schema = {"$ref": "#/definitions/LayerRepeatMapping"}
-
-    def __init__(
-        self,
-        layer: Optional[Sequence[str]] = Undefined,
-        column: Optional[Sequence[str]] = Undefined,
-        row: Optional[Sequence[str]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, layer: Optional[Sequence[str]]=Undefined, column: Optional[Sequence[str]]=Undefined, row: Optional[Sequence[str]]=Undefined, **kwds):
         super().__init__(layer=layer, column=column, row=row, **kwds)
-
 
 class LayoutAlign(VegaLiteSchema):
     """LayoutAlign schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/LayoutAlign"}
+    _schema = {'$ref': '#/definitions/LayoutAlign'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Legend(VegaLiteSchema):
     """
@@ -9716,194 +6765,17 @@ class Legend(VegaLiteSchema):
         A non-negative integer indicating the z-index of the legend. If zindex is 0, legend
         should be drawn behind all chart elements. To put them in front, use zindex = 1.
     """
+    _schema = {'$ref': '#/definitions/Legend'}
 
-    _schema = {"$ref": "#/definitions/Legend"}
-
-    def __init__(
-        self,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aria=aria,
-            clipHeight=clipHeight,
-            columnPadding=columnPadding,
-            columns=columns,
-            cornerRadius=cornerRadius,
-            description=description,
-            direction=direction,
-            fillColor=fillColor,
-            format=format,
-            formatType=formatType,
-            gradientLength=gradientLength,
-            gradientOpacity=gradientOpacity,
-            gradientStrokeColor=gradientStrokeColor,
-            gradientStrokeWidth=gradientStrokeWidth,
-            gradientThickness=gradientThickness,
-            gridAlign=gridAlign,
-            labelAlign=labelAlign,
-            labelBaseline=labelBaseline,
-            labelColor=labelColor,
-            labelExpr=labelExpr,
-            labelFont=labelFont,
-            labelFontSize=labelFontSize,
-            labelFontStyle=labelFontStyle,
-            labelFontWeight=labelFontWeight,
-            labelLimit=labelLimit,
-            labelOffset=labelOffset,
-            labelOpacity=labelOpacity,
-            labelOverlap=labelOverlap,
-            labelPadding=labelPadding,
-            labelSeparation=labelSeparation,
-            legendX=legendX,
-            legendY=legendY,
-            offset=offset,
-            orient=orient,
-            padding=padding,
-            rowPadding=rowPadding,
-            strokeColor=strokeColor,
-            symbolDash=symbolDash,
-            symbolDashOffset=symbolDashOffset,
-            symbolFillColor=symbolFillColor,
-            symbolLimit=symbolLimit,
-            symbolOffset=symbolOffset,
-            symbolOpacity=symbolOpacity,
-            symbolSize=symbolSize,
-            symbolStrokeColor=symbolStrokeColor,
-            symbolStrokeWidth=symbolStrokeWidth,
-            symbolType=symbolType,
-            tickCount=tickCount,
-            tickMinStep=tickMinStep,
-            title=title,
-            titleAlign=titleAlign,
-            titleAnchor=titleAnchor,
-            titleBaseline=titleBaseline,
-            titleColor=titleColor,
-            titleFont=titleFont,
-            titleFontSize=titleFontSize,
-            titleFontStyle=titleFontStyle,
-            titleFontWeight=titleFontWeight,
-            titleLimit=titleLimit,
-            titleLineHeight=titleLineHeight,
-            titleOpacity=titleOpacity,
-            titleOrient=titleOrient,
-            titlePadding=titlePadding,
-            type=type,
-            values=values,
-            zindex=zindex,
-            **kwds,
-        )
-
+    def __init__(self, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined, **kwds):
+        super().__init__(aria=aria, clipHeight=clipHeight, columnPadding=columnPadding, columns=columns, cornerRadius=cornerRadius, description=description, direction=direction, fillColor=fillColor, format=format, formatType=formatType, gradientLength=gradientLength, gradientOpacity=gradientOpacity, gradientStrokeColor=gradientStrokeColor, gradientStrokeWidth=gradientStrokeWidth, gradientThickness=gradientThickness, gridAlign=gridAlign, labelAlign=labelAlign, labelBaseline=labelBaseline, labelColor=labelColor, labelExpr=labelExpr, labelFont=labelFont, labelFontSize=labelFontSize, labelFontStyle=labelFontStyle, labelFontWeight=labelFontWeight, labelLimit=labelLimit, labelOffset=labelOffset, labelOpacity=labelOpacity, labelOverlap=labelOverlap, labelPadding=labelPadding, labelSeparation=labelSeparation, legendX=legendX, legendY=legendY, offset=offset, orient=orient, padding=padding, rowPadding=rowPadding, strokeColor=strokeColor, symbolDash=symbolDash, symbolDashOffset=symbolDashOffset, symbolFillColor=symbolFillColor, symbolLimit=symbolLimit, symbolOffset=symbolOffset, symbolOpacity=symbolOpacity, symbolSize=symbolSize, symbolStrokeColor=symbolStrokeColor, symbolStrokeWidth=symbolStrokeWidth, symbolType=symbolType, tickCount=tickCount, tickMinStep=tickMinStep, title=title, titleAlign=titleAlign, titleAnchor=titleAnchor, titleBaseline=titleBaseline, titleColor=titleColor, titleFont=titleFont, titleFontSize=titleFontSize, titleFontStyle=titleFontStyle, titleFontWeight=titleFontWeight, titleLimit=titleLimit, titleLineHeight=titleLineHeight, titleOpacity=titleOpacity, titleOrient=titleOrient, titlePadding=titlePadding, type=type, values=values, zindex=zindex, **kwds)
 
 class LegendBinding(VegaLiteSchema):
     """LegendBinding schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/LegendBinding"}
+    _schema = {'$ref': '#/definitions/LegendBinding'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class LegendConfig(VegaLiteSchema):
     """
@@ -10182,214 +7054,17 @@ class LegendConfig(VegaLiteSchema):
         The integer z-index indicating the layering of the legend group relative to other
         axis, mark, and legend groups.
     """
+    _schema = {'$ref': '#/definitions/LegendConfig'}
 
-    _schema = {"$ref": "#/definitions/LegendConfig"}
-
-    def __init__(
-        self,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        disable: Optional[bool] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientDirection: Optional[
-            Parameter | SchemaBase | Map | Orientation_T
-        ] = Undefined,
-        gradientHorizontalMaxLength: Optional[float] = Undefined,
-        gradientHorizontalMinLength: Optional[float] = Undefined,
-        gradientLabelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientLabelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientVerticalMaxLength: Optional[float] = Undefined,
-        gradientVerticalMinLength: Optional[float] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        layout: Optional[Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolBaseFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolBaseStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolDirection: Optional[
-            Parameter | SchemaBase | Map | Orientation_T
-        ] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        title: Optional[None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        unselectedOpacity: Optional[float] = Undefined,
-        zindex: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aria=aria,
-            clipHeight=clipHeight,
-            columnPadding=columnPadding,
-            columns=columns,
-            cornerRadius=cornerRadius,
-            description=description,
-            direction=direction,
-            disable=disable,
-            fillColor=fillColor,
-            gradientDirection=gradientDirection,
-            gradientHorizontalMaxLength=gradientHorizontalMaxLength,
-            gradientHorizontalMinLength=gradientHorizontalMinLength,
-            gradientLabelLimit=gradientLabelLimit,
-            gradientLabelOffset=gradientLabelOffset,
-            gradientLength=gradientLength,
-            gradientOpacity=gradientOpacity,
-            gradientStrokeColor=gradientStrokeColor,
-            gradientStrokeWidth=gradientStrokeWidth,
-            gradientThickness=gradientThickness,
-            gradientVerticalMaxLength=gradientVerticalMaxLength,
-            gradientVerticalMinLength=gradientVerticalMinLength,
-            gridAlign=gridAlign,
-            labelAlign=labelAlign,
-            labelBaseline=labelBaseline,
-            labelColor=labelColor,
-            labelFont=labelFont,
-            labelFontSize=labelFontSize,
-            labelFontStyle=labelFontStyle,
-            labelFontWeight=labelFontWeight,
-            labelLimit=labelLimit,
-            labelOffset=labelOffset,
-            labelOpacity=labelOpacity,
-            labelOverlap=labelOverlap,
-            labelPadding=labelPadding,
-            labelSeparation=labelSeparation,
-            layout=layout,
-            legendX=legendX,
-            legendY=legendY,
-            offset=offset,
-            orient=orient,
-            padding=padding,
-            rowPadding=rowPadding,
-            strokeColor=strokeColor,
-            strokeDash=strokeDash,
-            strokeWidth=strokeWidth,
-            symbolBaseFillColor=symbolBaseFillColor,
-            symbolBaseStrokeColor=symbolBaseStrokeColor,
-            symbolDash=symbolDash,
-            symbolDashOffset=symbolDashOffset,
-            symbolDirection=symbolDirection,
-            symbolFillColor=symbolFillColor,
-            symbolLimit=symbolLimit,
-            symbolOffset=symbolOffset,
-            symbolOpacity=symbolOpacity,
-            symbolSize=symbolSize,
-            symbolStrokeColor=symbolStrokeColor,
-            symbolStrokeWidth=symbolStrokeWidth,
-            symbolType=symbolType,
-            tickCount=tickCount,
-            title=title,
-            titleAlign=titleAlign,
-            titleAnchor=titleAnchor,
-            titleBaseline=titleBaseline,
-            titleColor=titleColor,
-            titleFont=titleFont,
-            titleFontSize=titleFontSize,
-            titleFontStyle=titleFontStyle,
-            titleFontWeight=titleFontWeight,
-            titleLimit=titleLimit,
-            titleLineHeight=titleLineHeight,
-            titleOpacity=titleOpacity,
-            titleOrient=titleOrient,
-            titlePadding=titlePadding,
-            unselectedOpacity=unselectedOpacity,
-            zindex=zindex,
-            **kwds,
-        )
-
+    def __init__(self, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, disable: Optional[bool]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientDirection: Optional[Parameter | SchemaBase | Map | Orientation_T]=Undefined, gradientHorizontalMaxLength: Optional[float]=Undefined, gradientHorizontalMinLength: Optional[float]=Undefined, gradientLabelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientLabelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientVerticalMaxLength: Optional[float]=Undefined, gradientVerticalMinLength: Optional[float]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, layout: Optional[Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolBaseFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolBaseStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolDirection: Optional[Parameter | SchemaBase | Map | Orientation_T]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, title: Optional[None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, unselectedOpacity: Optional[float]=Undefined, zindex: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(aria=aria, clipHeight=clipHeight, columnPadding=columnPadding, columns=columns, cornerRadius=cornerRadius, description=description, direction=direction, disable=disable, fillColor=fillColor, gradientDirection=gradientDirection, gradientHorizontalMaxLength=gradientHorizontalMaxLength, gradientHorizontalMinLength=gradientHorizontalMinLength, gradientLabelLimit=gradientLabelLimit, gradientLabelOffset=gradientLabelOffset, gradientLength=gradientLength, gradientOpacity=gradientOpacity, gradientStrokeColor=gradientStrokeColor, gradientStrokeWidth=gradientStrokeWidth, gradientThickness=gradientThickness, gradientVerticalMaxLength=gradientVerticalMaxLength, gradientVerticalMinLength=gradientVerticalMinLength, gridAlign=gridAlign, labelAlign=labelAlign, labelBaseline=labelBaseline, labelColor=labelColor, labelFont=labelFont, labelFontSize=labelFontSize, labelFontStyle=labelFontStyle, labelFontWeight=labelFontWeight, labelLimit=labelLimit, labelOffset=labelOffset, labelOpacity=labelOpacity, labelOverlap=labelOverlap, labelPadding=labelPadding, labelSeparation=labelSeparation, layout=layout, legendX=legendX, legendY=legendY, offset=offset, orient=orient, padding=padding, rowPadding=rowPadding, strokeColor=strokeColor, strokeDash=strokeDash, strokeWidth=strokeWidth, symbolBaseFillColor=symbolBaseFillColor, symbolBaseStrokeColor=symbolBaseStrokeColor, symbolDash=symbolDash, symbolDashOffset=symbolDashOffset, symbolDirection=symbolDirection, symbolFillColor=symbolFillColor, symbolLimit=symbolLimit, symbolOffset=symbolOffset, symbolOpacity=symbolOpacity, symbolSize=symbolSize, symbolStrokeColor=symbolStrokeColor, symbolStrokeWidth=symbolStrokeWidth, symbolType=symbolType, tickCount=tickCount, title=title, titleAlign=titleAlign, titleAnchor=titleAnchor, titleBaseline=titleBaseline, titleColor=titleColor, titleFont=titleFont, titleFontSize=titleFontSize, titleFontStyle=titleFontStyle, titleFontWeight=titleFontWeight, titleLimit=titleLimit, titleLineHeight=titleLineHeight, titleOpacity=titleOpacity, titleOrient=titleOrient, titlePadding=titlePadding, unselectedOpacity=unselectedOpacity, zindex=zindex, **kwds)
 
 class LegendOrient(VegaLiteSchema):
     """LegendOrient schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/LegendOrient"}
+    _schema = {'$ref': '#/definitions/LegendOrient'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class LegendResolveMap(VegaLiteSchema):
     """
@@ -10422,41 +7097,10 @@ class LegendResolveMap(VegaLiteSchema):
     time : :class:`ResolveMode`, Literal['independent', 'shared']
 
     """
+    _schema = {'$ref': '#/definitions/LegendResolveMap'}
 
-    _schema = {"$ref": "#/definitions/LegendResolveMap"}
-
-    def __init__(
-        self,
-        angle: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        color: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        fill: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        fillOpacity: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        opacity: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        shape: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        size: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        stroke: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        strokeDash: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        strokeOpacity: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        strokeWidth: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        time: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            angle=angle,
-            color=color,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            opacity=opacity,
-            shape=shape,
-            size=size,
-            stroke=stroke,
-            strokeDash=strokeDash,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            time=time,
-            **kwds,
-        )
-
+    def __init__(self, angle: Optional[SchemaBase | ResolveMode_T]=Undefined, color: Optional[SchemaBase | ResolveMode_T]=Undefined, fill: Optional[SchemaBase | ResolveMode_T]=Undefined, fillOpacity: Optional[SchemaBase | ResolveMode_T]=Undefined, opacity: Optional[SchemaBase | ResolveMode_T]=Undefined, shape: Optional[SchemaBase | ResolveMode_T]=Undefined, size: Optional[SchemaBase | ResolveMode_T]=Undefined, stroke: Optional[SchemaBase | ResolveMode_T]=Undefined, strokeDash: Optional[SchemaBase | ResolveMode_T]=Undefined, strokeOpacity: Optional[SchemaBase | ResolveMode_T]=Undefined, strokeWidth: Optional[SchemaBase | ResolveMode_T]=Undefined, time: Optional[SchemaBase | ResolveMode_T]=Undefined, **kwds):
+        super().__init__(angle=angle, color=color, fill=fill, fillOpacity=fillOpacity, opacity=opacity, shape=shape, size=size, stroke=stroke, strokeDash=strokeDash, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, time=time, **kwds)
 
 class LegendStreamBinding(LegendBinding):
     """
@@ -10467,12 +7111,10 @@ class LegendStreamBinding(LegendBinding):
     legend : str, dict, :class:`Stream`, :class:`EventStream`, :class:`MergedStream`, :class:`DerivedStream`
 
     """
+    _schema = {'$ref': '#/definitions/LegendStreamBinding'}
 
-    _schema = {"$ref": "#/definitions/LegendStreamBinding"}
-
-    def __init__(self, legend: Optional[str | SchemaBase | Map] = Undefined, **kwds):
+    def __init__(self, legend: Optional[str | SchemaBase | Map]=Undefined, **kwds):
         super().__init__(legend=legend, **kwds)
-
 
 class LineConfig(AnyMarkConfig):
     """
@@ -10865,181 +7507,10 @@ class LineConfig(AnyMarkConfig):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
+    _schema = {'$ref': '#/definitions/LineConfig'}
 
-    _schema = {"$ref": "#/definitions/LineConfig"}
-
-    def __init__(
-        self,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        endAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        point: Optional[bool | SchemaBase | Literal["transparent"] | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        startAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            baseline=baseline,
-            blend=blend,
-            color=color,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            endAngle=endAngle,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            point=point,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            startAngle=startAngle,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            y=y,
-            y2=y2,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, endAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, point: Optional[bool | SchemaBase | Literal['transparent'] | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, startAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, **kwds):
+        super().__init__(align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, baseline=baseline, blend=blend, color=color, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, dx=dx, dy=dy, ellipsis=ellipsis, endAngle=endAngle, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, lineBreak=lineBreak, lineHeight=lineHeight, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, point=point, radius=radius, radius2=radius2, shape=shape, size=size, smooth=smooth, startAngle=startAngle, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, tension=tension, text=text, theta=theta, theta2=theta2, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, y=y, y2=y2, **kwds)
 
 class LineString(Geometry):
     """
@@ -11061,18 +7532,10 @@ class LineString(Geometry):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/LineString'}
 
-    _schema = {"$ref": "#/definitions/LineString"}
-
-    def __init__(
-        self,
-        coordinates: Optional[Sequence[SchemaBase | Sequence[float]]] = Undefined,
-        type: Optional[Literal["LineString"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, coordinates: Optional[Sequence[SchemaBase | Sequence[float]]]=Undefined, type: Optional[Literal['LineString']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(coordinates=coordinates, type=type, bbox=bbox, **kwds)
-
 
 class LinearGradient(Gradient):
     """
@@ -11103,24 +7566,10 @@ class LinearGradient(Gradient):
 
         **Default value:** ``0``
     """
+    _schema = {'$ref': '#/definitions/LinearGradient'}
 
-    _schema = {"$ref": "#/definitions/LinearGradient"}
-
-    def __init__(
-        self,
-        gradient: Optional[Literal["linear"]] = Undefined,
-        stops: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        id: Optional[str] = Undefined,
-        x1: Optional[float] = Undefined,
-        x2: Optional[float] = Undefined,
-        y1: Optional[float] = Undefined,
-        y2: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            gradient=gradient, stops=stops, id=id, x1=x1, x2=x2, y1=y1, y2=y2, **kwds
-        )
-
+    def __init__(self, gradient: Optional[Literal['linear']]=Undefined, stops: Optional[Sequence[SchemaBase | Map]]=Undefined, id: Optional[str]=Undefined, x1: Optional[float]=Undefined, x2: Optional[float]=Undefined, y1: Optional[float]=Undefined, y2: Optional[float]=Undefined, **kwds):
+        super().__init__(gradient=gradient, stops=stops, id=id, x1=x1, x2=x2, y1=y1, y2=y2, **kwds)
 
 class Locale(VegaLiteSchema):
     """
@@ -11133,17 +7582,10 @@ class Locale(VegaLiteSchema):
     time : dict, :class:`TimeLocale`
         Locale definition for formatting dates and times.
     """
+    _schema = {'$ref': '#/definitions/Locale'}
 
-    _schema = {"$ref": "#/definitions/Locale"}
-
-    def __init__(
-        self,
-        number: Optional[SchemaBase | Map] = Undefined,
-        time: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, number: Optional[SchemaBase | Map]=Undefined, time: Optional[SchemaBase | Map]=Undefined, **kwds):
         super().__init__(number=number, time=time, **kwds)
-
 
 class LookupData(VegaLiteSchema):
     """
@@ -11159,18 +7601,10 @@ class LookupData(VegaLiteSchema):
         Fields in foreign data or selection to lookup. If not specified, the entire object
         is queried.
     """
+    _schema = {'$ref': '#/definitions/LookupData'}
 
-    _schema = {"$ref": "#/definitions/LookupData"}
-
-    def __init__(
-        self,
-        data: Optional[SchemaBase | ChartDataType | Map] = Undefined,
-        key: Optional[str | SchemaBase] = Undefined,
-        fields: Optional[Sequence[str | SchemaBase]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, data: Optional[SchemaBase | ChartDataType | Map]=Undefined, key: Optional[str | SchemaBase]=Undefined, fields: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
         super().__init__(data=data, key=key, fields=fields, **kwds)
-
 
 class LookupSelection(VegaLiteSchema):
     """
@@ -11186,18 +7620,10 @@ class LookupSelection(VegaLiteSchema):
         Fields in foreign data or selection to lookup. If not specified, the entire object
         is queried.
     """
+    _schema = {'$ref': '#/definitions/LookupSelection'}
 
-    _schema = {"$ref": "#/definitions/LookupSelection"}
-
-    def __init__(
-        self,
-        key: Optional[str | SchemaBase] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        fields: Optional[Sequence[str | SchemaBase]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, key: Optional[str | SchemaBase]=Undefined, param: Optional[str | SchemaBase]=Undefined, fields: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
         super().__init__(key=key, param=param, fields=fields, **kwds)
-
 
 class Mark(AnyMark):
     """
@@ -11205,12 +7631,10 @@ class Mark(AnyMark):
 
     All types of primitive marks.
     """
-
-    _schema = {"$ref": "#/definitions/Mark"}
+    _schema = {'$ref': '#/definitions/Mark'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class MarkConfig(AnyMarkConfig):
     """
@@ -11589,179 +8013,10 @@ class MarkConfig(AnyMarkConfig):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
+    _schema = {'$ref': '#/definitions/MarkConfig'}
 
-    _schema = {"$ref": "#/definitions/MarkConfig"}
-
-    def __init__(
-        self,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        endAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        startAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            baseline=baseline,
-            blend=blend,
-            color=color,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            endAngle=endAngle,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            startAngle=startAngle,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            y=y,
-            y2=y2,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, endAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, startAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, **kwds):
+        super().__init__(align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, baseline=baseline, blend=blend, color=color, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, dx=dx, dy=dy, ellipsis=ellipsis, endAngle=endAngle, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, lineBreak=lineBreak, lineHeight=lineHeight, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, radius=radius, radius2=radius2, shape=shape, size=size, smooth=smooth, startAngle=startAngle, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, tension=tension, text=text, theta=theta, theta2=theta2, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, y=y, y2=y2, **kwds)
 
 class MarkDef(AnyMark):
     """
@@ -12232,237 +8487,26 @@ class MarkDef(AnyMark):
     yOffset : dict, float, :class:`ExprRef`
         Offset for y-position.
     """
+    _schema = {'$ref': '#/definitions/MarkDef'}
 
-    _schema = {"$ref": "#/definitions/MarkDef"}
-
-    def __init__(
-        self,
-        type: Optional[SchemaBase | Mark_T] = Undefined,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandSize: Optional[float] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        binSpacing: Optional[float] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        clip: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        continuousBandSize: Optional[float] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusEnd: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        discreteBandSize: Optional[float | SchemaBase | Map] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        line: Optional[bool | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minBandSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        point: Optional[bool | SchemaBase | Literal["transparent"] | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radiusOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        thetaOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        thickness: Optional[float] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        xOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        yOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            type=type,
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            bandSize=bandSize,
-            baseline=baseline,
-            binSpacing=binSpacing,
-            blend=blend,
-            clip=clip,
-            color=color,
-            continuousBandSize=continuousBandSize,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusEnd=cornerRadiusEnd,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            discreteBandSize=discreteBandSize,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            line=line,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            minBandSize=minBandSize,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            point=point,
-            radius=radius,
-            radius2=radius2,
-            radius2Offset=radius2Offset,
-            radiusOffset=radiusOffset,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            style=style,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            theta2Offset=theta2Offset,
-            thetaOffset=thetaOffset,
-            thickness=thickness,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            x2Offset=x2Offset,
-            xOffset=xOffset,
-            y=y,
-            y2=y2,
-            y2Offset=y2Offset,
-            yOffset=yOffset,
-            **kwds,
-        )
-
+    def __init__(self, type: Optional[SchemaBase | Mark_T]=Undefined, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandSize: Optional[float]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, binSpacing: Optional[float]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, clip: Optional[bool | Parameter | SchemaBase | Map]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, continuousBandSize: Optional[float]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusEnd: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, discreteBandSize: Optional[float | SchemaBase | Map]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, line: Optional[bool | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, minBandSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, point: Optional[bool | SchemaBase | Literal['transparent'] | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, radiusOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, thetaOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, thickness: Optional[float]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, xOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, yOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(type=type, align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, bandSize=bandSize, baseline=baseline, binSpacing=binSpacing, blend=blend, clip=clip, color=color, continuousBandSize=continuousBandSize, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusEnd=cornerRadiusEnd, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, discreteBandSize=discreteBandSize, dx=dx, dy=dy, ellipsis=ellipsis, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, line=line, lineBreak=lineBreak, lineHeight=lineHeight, minBandSize=minBandSize, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, point=point, radius=radius, radius2=radius2, radius2Offset=radius2Offset, radiusOffset=radiusOffset, shape=shape, size=size, smooth=smooth, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, style=style, tension=tension, text=text, theta=theta, theta2=theta2, theta2Offset=theta2Offset, thetaOffset=thetaOffset, thickness=thickness, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, x2Offset=x2Offset, xOffset=xOffset, y=y, y2=y2, y2Offset=y2Offset, yOffset=yOffset, **kwds)
 
 class MarkInvalidDataMode(VegaLiteSchema):
     """MarkInvalidDataMode schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/MarkInvalidDataMode"}
+    _schema = {'$ref': '#/definitions/MarkInvalidDataMode'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class MarkPropDefGradientstringnull(VegaLiteSchema):
     """MarkPropDefGradientstringnull schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/MarkPropDef<(Gradient|string|null)>"}
+    _schema = {'$ref': '#/definitions/MarkPropDef<(Gradient|string|null)>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class FieldOrDatumDefWithConditionDatumDefGradientstringnull(
-    ColorDef, MarkPropDefGradientstringnull
-):
+class FieldOrDatumDefWithConditionDatumDefGradientstringnull(ColorDef, MarkPropDefGradientstringnull):
     """
     FieldOrDatumDefWithConditionDatumDefGradientstringnull schema wrapper.
 
@@ -12568,36 +8612,13 @@ class FieldOrDatumDefWithConditionDatumDefGradientstringnull(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<DatumDef,(Gradient|string|null)>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<DatumDef,(Gradient|string|null)>"
-    }
+    def __init__(self, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, condition=condition, datum=datum, title=title, type=type, **kwds)
 
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition,
-            condition=condition,
-            datum=datum,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
-
-class FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull(
-    ColorDef, MarkPropDefGradientstringnull
-):
-    r"""
+class FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull(ColorDef, MarkPropDefGradientstringnull):
+    """
     FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull schema wrapper.
 
     Parameters
@@ -12654,8 +8675,8 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -12815,99 +8836,45 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef,(Gradient|string|null)>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef,(Gradient|string|null)>"
-    }
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class MarkPropDefnumber(VegaLiteSchema):
     """MarkPropDefnumber schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/MarkPropDef<number>"}
+    _schema = {'$ref': '#/definitions/MarkPropDef<number>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class MarkPropDefnumberArray(VegaLiteSchema):
     """MarkPropDefnumberArray schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/MarkPropDef<number[]>"}
+    _schema = {'$ref': '#/definitions/MarkPropDef<number[]>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class MarkPropDefstringnullTypeForShape(VegaLiteSchema):
     """MarkPropDefstringnullTypeForShape schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/MarkPropDef<(string|null),TypeForShape>"}
+    _schema = {'$ref': '#/definitions/MarkPropDef<(string|null),TypeForShape>'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class MarkType(VegaLiteSchema):
     """MarkType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/MarkType"}
+    _schema = {'$ref': '#/definitions/MarkType'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Month(VegaLiteSchema):
     """Month schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Month"}
+    _schema = {'$ref': '#/definitions/Month'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class MultiLineString(Geometry):
     """
@@ -12929,20 +8896,10 @@ class MultiLineString(Geometry):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/MultiLineString'}
 
-    _schema = {"$ref": "#/definitions/MultiLineString"}
-
-    def __init__(
-        self,
-        coordinates: Optional[
-            Sequence[Sequence[SchemaBase | Sequence[float]]]
-        ] = Undefined,
-        type: Optional[Literal["MultiLineString"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, coordinates: Optional[Sequence[Sequence[SchemaBase | Sequence[float]]]]=Undefined, type: Optional[Literal['MultiLineString']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(coordinates=coordinates, type=type, bbox=bbox, **kwds)
-
 
 class MultiPoint(Geometry):
     """
@@ -12964,18 +8921,10 @@ class MultiPoint(Geometry):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/MultiPoint'}
 
-    _schema = {"$ref": "#/definitions/MultiPoint"}
-
-    def __init__(
-        self,
-        coordinates: Optional[Sequence[SchemaBase | Sequence[float]]] = Undefined,
-        type: Optional[Literal["MultiPoint"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, coordinates: Optional[Sequence[SchemaBase | Sequence[float]]]=Undefined, type: Optional[Literal['MultiPoint']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(coordinates=coordinates, type=type, bbox=bbox, **kwds)
-
 
 class MultiPolygon(Geometry):
     """
@@ -12997,20 +8946,10 @@ class MultiPolygon(Geometry):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/MultiPolygon'}
 
-    _schema = {"$ref": "#/definitions/MultiPolygon"}
-
-    def __init__(
-        self,
-        coordinates: Optional[
-            Sequence[Sequence[Sequence[SchemaBase | Sequence[float]]]]
-        ] = Undefined,
-        type: Optional[Literal["MultiPolygon"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, coordinates: Optional[Sequence[Sequence[Sequence[SchemaBase | Sequence[float]]]]]=Undefined, type: Optional[Literal['MultiPolygon']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(coordinates=coordinates, type=type, bbox=bbox, **kwds)
-
 
 class NamedData(DataSource):
     """
@@ -13028,26 +8967,17 @@ class NamedData(DataSource):
     format : dict, :class:`DataFormat`, :class:`CsvDataFormat`, :class:`DsvDataFormat`, :class:`JsonDataFormat`, :class:`TopoDataFormat`
         An object that specifies the format for parsing the data.
     """
+    _schema = {'$ref': '#/definitions/NamedData'}
 
-    _schema = {"$ref": "#/definitions/NamedData"}
-
-    def __init__(
-        self,
-        name: Optional[str] = Undefined,
-        format: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, name: Optional[str]=Undefined, format: Optional[SchemaBase | Map]=Undefined, **kwds):
         super().__init__(name=name, format=format, **kwds)
-
 
 class NonArgAggregateOp(Aggregate):
     """NonArgAggregateOp schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/NonArgAggregateOp"}
+    _schema = {'$ref': '#/definitions/NonArgAggregateOp'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class NonNormalizedSpec(VegaLiteSchema):
     """
@@ -13055,12 +8985,10 @@ class NonNormalizedSpec(VegaLiteSchema):
 
     Any specification in Vega-Lite.
     """
-
-    _schema = {"$ref": "#/definitions/NonNormalizedSpec"}
+    _schema = {'$ref': '#/definitions/NonNormalizedSpec'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class NumberLocale(VegaLiteSchema):
     """
@@ -13087,46 +9015,19 @@ class NumberLocale(VegaLiteSchema):
     percent : str
         The percent sign (defaults to "%").
     """
+    _schema = {'$ref': '#/definitions/NumberLocale'}
 
-    _schema = {"$ref": "#/definitions/NumberLocale"}
-
-    def __init__(
-        self,
-        currency: Optional[SchemaBase | Sequence[str]] = Undefined,
-        decimal: Optional[str] = Undefined,
-        grouping: Optional[Sequence[float]] = Undefined,
-        thousands: Optional[str] = Undefined,
-        minus: Optional[str] = Undefined,
-        nan: Optional[str] = Undefined,
-        numerals: Optional[SchemaBase | Sequence[str]] = Undefined,
-        percent: Optional[str] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            currency=currency,
-            decimal=decimal,
-            grouping=grouping,
-            thousands=thousands,
-            minus=minus,
-            nan=nan,
-            numerals=numerals,
-            percent=percent,
-            **kwds,
-        )
-
+    def __init__(self, currency: Optional[SchemaBase | Sequence[str]]=Undefined, decimal: Optional[str]=Undefined, grouping: Optional[Sequence[float]]=Undefined, thousands: Optional[str]=Undefined, minus: Optional[str]=Undefined, nan: Optional[str]=Undefined, numerals: Optional[SchemaBase | Sequence[str]]=Undefined, percent: Optional[str]=Undefined, **kwds):
+        super().__init__(currency=currency, decimal=decimal, grouping=grouping, thousands=thousands, minus=minus, nan=nan, numerals=numerals, percent=percent, **kwds)
 
 class NumericArrayMarkPropDef(VegaLiteSchema):
     """NumericArrayMarkPropDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/NumericArrayMarkPropDef"}
+    _schema = {'$ref': '#/definitions/NumericArrayMarkPropDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class FieldOrDatumDefWithConditionDatumDefnumberArray(
-    MarkPropDefnumberArray, NumericArrayMarkPropDef
-):
+class FieldOrDatumDefWithConditionDatumDefnumberArray(MarkPropDefnumberArray, NumericArrayMarkPropDef):
     """
     FieldOrDatumDefWithConditionDatumDefnumberArray schema wrapper.
 
@@ -13232,34 +9133,13 @@ class FieldOrDatumDefWithConditionDatumDefnumberArray(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<DatumDef,number[]>'}
 
-    _schema = {"$ref": "#/definitions/FieldOrDatumDefWithCondition<DatumDef,number[]>"}
+    def __init__(self, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, condition=condition, datum=datum, title=title, type=type, **kwds)
 
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition,
-            condition=condition,
-            datum=datum,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
-
-class FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray(
-    MarkPropDefnumberArray, NumericArrayMarkPropDef
-):
-    r"""
+class FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray(MarkPropDefnumberArray, NumericArrayMarkPropDef):
+    """
     FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray schema wrapper.
 
     Parameters
@@ -13316,8 +9196,8 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -13477,63 +9357,17 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef,number[]>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef,number[]>"
-    }
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class NumericMarkPropDef(VegaLiteSchema):
     """NumericMarkPropDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/NumericMarkPropDef"}
+    _schema = {'$ref': '#/definitions/NumericMarkPropDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class FieldOrDatumDefWithConditionDatumDefnumber(MarkPropDefnumber, NumericMarkPropDef):
     """
@@ -13641,34 +9475,13 @@ class FieldOrDatumDefWithConditionDatumDefnumber(MarkPropDefnumber, NumericMarkP
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<DatumDef,number>'}
 
-    _schema = {"$ref": "#/definitions/FieldOrDatumDefWithCondition<DatumDef,number>"}
+    def __init__(self, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, condition=condition, datum=datum, title=title, type=type, **kwds)
 
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition,
-            condition=condition,
-            datum=datum,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
-
-class FieldOrDatumDefWithConditionMarkPropFieldDefnumber(
-    MarkPropDefnumber, NumericMarkPropDef
-):
-    r"""
+class FieldOrDatumDefWithConditionMarkPropFieldDefnumber(MarkPropDefnumber, NumericMarkPropDef):
+    """
     FieldOrDatumDefWithConditionMarkPropFieldDefnumber schema wrapper.
 
     Parameters
@@ -13725,8 +9538,8 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefnumber(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -13886,66 +9699,20 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefnumber(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef,number>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef,number>"
-    }
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class OffsetDef(VegaLiteSchema):
     """OffsetDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/OffsetDef"}
+    _schema = {'$ref': '#/definitions/OffsetDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class OrderFieldDef(VegaLiteSchema):
-    r"""
+    """
     OrderFieldDef schema wrapper.
 
     Parameters
@@ -13995,8 +9762,8 @@ class OrderFieldDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -14098,37 +9865,10 @@ class OrderFieldDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/OrderFieldDef'}
 
-    _schema = {"$ref": "#/definitions/OrderFieldDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        sort: Optional[SchemaBase | SortOrder_T] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, sort: Optional[SchemaBase | SortOrder_T]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class OrderOnlyDef(VegaLiteSchema):
     """
@@ -14139,12 +9879,10 @@ class OrderOnlyDef(VegaLiteSchema):
     sort : :class:`SortOrder`, Literal['ascending', 'descending']
         The sort order. One of ``"ascending"`` (default) or ``"descending"``.
     """
+    _schema = {'$ref': '#/definitions/OrderOnlyDef'}
 
-    _schema = {"$ref": "#/definitions/OrderOnlyDef"}
-
-    def __init__(self, sort: Optional[SchemaBase | SortOrder_T] = Undefined, **kwds):
+    def __init__(self, sort: Optional[SchemaBase | SortOrder_T]=Undefined, **kwds):
         super().__init__(sort=sort, **kwds)
-
 
 class OrderValueDef(VegaLiteSchema):
     """
@@ -14164,35 +9902,24 @@ class OrderValueDef(VegaLiteSchema):
         value definitions <https://vega.github.io/vega-lite/docs/condition.html#value>`__
         since Vega-Lite only allows at most one encoded field per encoding channel.
     """
+    _schema = {'$ref': '#/definitions/OrderValueDef'}
 
-    _schema = {"$ref": "#/definitions/OrderValueDef"}
-
-    def __init__(
-        self,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, value: Optional[float | Parameter | SchemaBase | Map]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 class Orient(VegaLiteSchema):
     """Orient schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Orient"}
+    _schema = {'$ref': '#/definitions/Orient'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Orientation(VegaLiteSchema):
     """Orientation schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Orientation"}
+    _schema = {'$ref': '#/definitions/Orientation'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class OverlayMarkDef(VegaLiteSchema):
     """
@@ -14603,244 +10330,45 @@ class OverlayMarkDef(VegaLiteSchema):
     yOffset : dict, float, :class:`ExprRef`
         Offset for y-position.
     """
+    _schema = {'$ref': '#/definitions/OverlayMarkDef'}
 
-    _schema = {"$ref": "#/definitions/OverlayMarkDef"}
-
-    def __init__(
-        self,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        clip: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        endAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radiusOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        startAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        thetaOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        xOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2Offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        yOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            baseline=baseline,
-            blend=blend,
-            clip=clip,
-            color=color,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            endAngle=endAngle,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            radius=radius,
-            radius2=radius2,
-            radius2Offset=radius2Offset,
-            radiusOffset=radiusOffset,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            startAngle=startAngle,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            style=style,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            theta2Offset=theta2Offset,
-            thetaOffset=thetaOffset,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            x2Offset=x2Offset,
-            xOffset=xOffset,
-            y=y,
-            y2=y2,
-            y2Offset=y2Offset,
-            yOffset=yOffset,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, clip: Optional[bool | Parameter | SchemaBase | Map]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, endAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, radiusOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, startAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, thetaOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, xOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2Offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, yOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, baseline=baseline, blend=blend, clip=clip, color=color, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, dx=dx, dy=dy, ellipsis=ellipsis, endAngle=endAngle, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, lineBreak=lineBreak, lineHeight=lineHeight, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, radius=radius, radius2=radius2, radius2Offset=radius2Offset, radiusOffset=radiusOffset, shape=shape, size=size, smooth=smooth, startAngle=startAngle, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, style=style, tension=tension, text=text, theta=theta, theta2=theta2, theta2Offset=theta2Offset, thetaOffset=thetaOffset, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, x2Offset=x2Offset, xOffset=xOffset, y=y, y2=y2, y2Offset=y2Offset, yOffset=yOffset, **kwds)
 
 class Padding(VegaLiteSchema):
     """Padding schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Padding"}
+    _schema = {'$ref': '#/definitions/Padding'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ParameterExtent(BinExtent):
     """ParameterExtent schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ParameterExtent"}
+    _schema = {'$ref': '#/definitions/ParameterExtent'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class ParameterName(VegaLiteSchema):
     """ParameterName schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ParameterName"}
+    _schema = {'$ref': '#/definitions/ParameterName'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class Parse(VegaLiteSchema):
     """Parse schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Parse"}
+    _schema = {'$ref': '#/definitions/Parse'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
 
-
 class ParseValue(VegaLiteSchema):
     """ParseValue schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ParseValue"}
+    _schema = {'$ref': '#/definitions/ParseValue'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Point(Geometry):
     """
@@ -14882,18 +10410,10 @@ class Point(Geometry):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/Point'}
 
-    _schema = {"$ref": "#/definitions/Point"}
-
-    def __init__(
-        self,
-        coordinates: Optional[SchemaBase | Sequence[float]] = Undefined,
-        type: Optional[Literal["Point"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, coordinates: Optional[SchemaBase | Sequence[float]]=Undefined, type: Optional[Literal['Point']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(coordinates=coordinates, type=type, bbox=bbox, **kwds)
-
 
 class PointSelectionConfig(VegaLiteSchema):
     """
@@ -14992,33 +10512,10 @@ class PointSelectionConfig(VegaLiteSchema):
         <https://vega.github.io/vega-lite/docs/selection.html#toggle>`__ in the
         documentation.
     """
+    _schema = {'$ref': '#/definitions/PointSelectionConfig'}
 
-    _schema = {"$ref": "#/definitions/PointSelectionConfig"}
-
-    def __init__(
-        self,
-        type: Optional[Literal["point"]] = Undefined,
-        clear: Optional[str | bool | SchemaBase | Map] = Undefined,
-        encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]] = Undefined,
-        fields: Optional[Sequence[str | SchemaBase]] = Undefined,
-        nearest: Optional[bool] = Undefined,
-        on: Optional[str | SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | SelectionResolution_T] = Undefined,
-        toggle: Optional[str | bool] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            type=type,
-            clear=clear,
-            encodings=encodings,
-            fields=fields,
-            nearest=nearest,
-            on=on,
-            resolve=resolve,
-            toggle=toggle,
-            **kwds,
-        )
-
+    def __init__(self, type: Optional[Literal['point']]=Undefined, clear: Optional[str | bool | SchemaBase | Map]=Undefined, encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]]=Undefined, fields: Optional[Sequence[str | SchemaBase]]=Undefined, nearest: Optional[bool]=Undefined, on: Optional[str | SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | SelectionResolution_T]=Undefined, toggle: Optional[str | bool]=Undefined, **kwds):
+        super().__init__(type=type, clear=clear, encodings=encodings, fields=fields, nearest=nearest, on=on, resolve=resolve, toggle=toggle, **kwds)
 
 class PointSelectionConfigWithoutType(VegaLiteSchema):
     """
@@ -15110,40 +10607,17 @@ class PointSelectionConfigWithoutType(VegaLiteSchema):
         <https://vega.github.io/vega-lite/docs/selection.html#toggle>`__ in the
         documentation.
     """
+    _schema = {'$ref': '#/definitions/PointSelectionConfigWithoutType'}
 
-    _schema = {"$ref": "#/definitions/PointSelectionConfigWithoutType"}
-
-    def __init__(
-        self,
-        clear: Optional[str | bool | SchemaBase | Map] = Undefined,
-        encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]] = Undefined,
-        fields: Optional[Sequence[str | SchemaBase]] = Undefined,
-        nearest: Optional[bool] = Undefined,
-        on: Optional[str | SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | SelectionResolution_T] = Undefined,
-        toggle: Optional[str | bool] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            clear=clear,
-            encodings=encodings,
-            fields=fields,
-            nearest=nearest,
-            on=on,
-            resolve=resolve,
-            toggle=toggle,
-            **kwds,
-        )
-
+    def __init__(self, clear: Optional[str | bool | SchemaBase | Map]=Undefined, encodings: Optional[Sequence[SchemaBase | SingleDefUnitChannel_T]]=Undefined, fields: Optional[Sequence[str | SchemaBase]]=Undefined, nearest: Optional[bool]=Undefined, on: Optional[str | SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | SelectionResolution_T]=Undefined, toggle: Optional[str | bool]=Undefined, **kwds):
+        super().__init__(clear=clear, encodings=encodings, fields=fields, nearest=nearest, on=on, resolve=resolve, toggle=toggle, **kwds)
 
 class PolarDef(VegaLiteSchema):
     """PolarDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/PolarDef"}
+    _schema = {'$ref': '#/definitions/PolarDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class Polygon(Geometry):
     """
@@ -15165,20 +10639,10 @@ class Polygon(Geometry):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
+    _schema = {'$ref': '#/definitions/Polygon'}
 
-    _schema = {"$ref": "#/definitions/Polygon"}
-
-    def __init__(
-        self,
-        coordinates: Optional[
-            Sequence[Sequence[SchemaBase | Sequence[float]]]
-        ] = Undefined,
-        type: Optional[Literal["Polygon"]] = Undefined,
-        bbox: Optional[SchemaBase | Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, coordinates: Optional[Sequence[Sequence[SchemaBase | Sequence[float]]]]=Undefined, type: Optional[Literal['Polygon']]=Undefined, bbox: Optional[SchemaBase | Sequence[float]]=Undefined, **kwds):
         super().__init__(coordinates=coordinates, type=type, bbox=bbox, **kwds)
-
 
 class Position(VegaLiteSchema):
     """
@@ -15203,21 +10667,17 @@ class Position(VegaLiteSchema):
     user-defined type guard that returns a type predicate }  to determine if a position is a 2D
     or 3D position.
     """
-
-    _schema = {"$ref": "#/definitions/Position"}
+    _schema = {'$ref': '#/definitions/Position'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class Position2Def(VegaLiteSchema):
     """Position2Def schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Position2Def"}
+    _schema = {'$ref': '#/definitions/Position2Def'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class DatumDef(LatLongDef, Position2Def):
     """
@@ -15318,23 +10778,10 @@ class DatumDef(LatLongDef, Position2Def):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/DatumDef'}
 
-    _schema = {"$ref": "#/definitions/DatumDef"}
-
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition, datum=datum, title=title, type=type, **kwds
-        )
-
+    def __init__(self, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, datum=datum, title=title, type=type, **kwds)
 
 class PositionDatumDefBase(PolarDef):
     """
@@ -15478,40 +10925,17 @@ class PositionDatumDefBase(PolarDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/PositionDatumDefBase'}
 
-    _schema = {"$ref": "#/definitions/PositionDatumDefBase"}
-
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition,
-            datum=datum,
-            scale=scale,
-            stack=stack,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, datum=datum, scale=scale, stack=stack, title=title, type=type, **kwds)
 
 class PositionDef(VegaLiteSchema):
     """PositionDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/PositionDef"}
+    _schema = {'$ref': '#/definitions/PositionDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class PositionDatumDef(PositionDef):
     """
@@ -15672,38 +11096,13 @@ class PositionDatumDef(PositionDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/PositionDatumDef'}
 
-    _schema = {"$ref": "#/definitions/PositionDatumDef"}
-
-    def __init__(
-        self,
-        axis: Optional[SchemaBase | Map | None] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        impute: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            axis=axis,
-            bandPosition=bandPosition,
-            datum=datum,
-            impute=impute,
-            scale=scale,
-            stack=stack,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, axis: Optional[SchemaBase | Map | None]=Undefined, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, impute: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(axis=axis, bandPosition=bandPosition, datum=datum, impute=impute, scale=scale, stack=stack, title=title, type=type, **kwds)
 
 class PositionFieldDef(PositionDef):
-    r"""
+    """
     PositionFieldDef schema wrapper.
 
     Parameters
@@ -15762,8 +11161,8 @@ class PositionFieldDef(PositionDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -15952,57 +11351,13 @@ class PositionFieldDef(PositionDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/PositionFieldDef'}
 
-    _schema = {"$ref": "#/definitions/PositionFieldDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        axis: Optional[SchemaBase | Map | None] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        impute: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            axis=axis,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            impute=impute,
-            scale=scale,
-            sort=sort,
-            stack=stack,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, axis: Optional[SchemaBase | Map | None]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, impute: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, axis=axis, bandPosition=bandPosition, bin=bin, field=field, impute=impute, scale=scale, sort=sort, stack=stack, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class PositionFieldDefBase(PolarDef):
-    r"""
+    """
     PositionFieldDefBase schema wrapper.
 
     Parameters
@@ -16052,8 +11407,8 @@ class PositionFieldDefBase(PolarDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -16234,50 +11589,10 @@ class PositionFieldDefBase(PolarDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/PositionFieldDefBase'}
 
-    _schema = {"$ref": "#/definitions/PositionFieldDefBase"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            scale=scale,
-            sort=sort,
-            stack=stack,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, scale=scale, sort=sort, stack=stack, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class PositionValueDef(PolarDef, Position2Def, PositionDef):
     """
@@ -16293,36 +11608,26 @@ class PositionValueDef(PolarDef, Position2Def, PositionDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/PositionValueDef'}
 
-    _schema = {"$ref": "#/definitions/PositionValueDef"}
-
-    def __init__(
-        self,
-        value: Optional[
-            float | Parameter | SchemaBase | Literal["height", "width"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, value: Optional[float | Parameter | SchemaBase | Literal['height', 'width'] | Map]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class PredicateComposition(VegaLiteSchema):
     """PredicateComposition schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/PredicateComposition"}
+    _schema = {'$ref': '#/definitions/PredicateComposition'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
     def __invert__(self) -> PredicateComposition:
-        return PredicateComposition({"not": self.to_dict()})
+        return PredicateComposition({'not': self.to_dict()})
 
     def __and__(self, other: SchemaBase) -> PredicateComposition:
-        return PredicateComposition({"and": [self.to_dict(), other.to_dict()]})
+        return PredicateComposition({'and': [self.to_dict(), other.to_dict()]})
 
     def __or__(self, other: SchemaBase) -> PredicateComposition:
-        return PredicateComposition({"or": [self.to_dict(), other.to_dict()]})
-
+        return PredicateComposition({'or': [self.to_dict(), other.to_dict()]})
 
 class LogicalAndPredicate(PredicateComposition):
     """
@@ -16333,12 +11638,10 @@ class LogicalAndPredicate(PredicateComposition):
     and : Sequence[str, dict, :class:`Predicate`, :class:`FieldGTPredicate`, :class:`FieldLTPredicate`, :class:`FieldGTEPredicate`, :class:`FieldLTEPredicate`, :class:`LogicalOrPredicate`, :class:`ParameterPredicate`, :class:`FieldEqualPredicate`, :class:`FieldOneOfPredicate`, :class:`FieldRangePredicate`, :class:`FieldValidPredicate`, :class:`LogicalAndPredicate`, :class:`LogicalNotPredicate`, :class:`PredicateComposition`]
 
     """
-
-    _schema = {"$ref": "#/definitions/LogicalAnd<Predicate>"}
+    _schema = {'$ref': '#/definitions/LogicalAnd<Predicate>'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class LogicalNotPredicate(PredicateComposition):
     """
@@ -16349,12 +11652,10 @@ class LogicalNotPredicate(PredicateComposition):
     not : str, dict, :class:`Predicate`, :class:`FieldGTPredicate`, :class:`FieldLTPredicate`, :class:`FieldGTEPredicate`, :class:`FieldLTEPredicate`, :class:`LogicalOrPredicate`, :class:`ParameterPredicate`, :class:`FieldEqualPredicate`, :class:`FieldOneOfPredicate`, :class:`FieldRangePredicate`, :class:`FieldValidPredicate`, :class:`LogicalAndPredicate`, :class:`LogicalNotPredicate`, :class:`PredicateComposition`
 
     """
-
-    _schema = {"$ref": "#/definitions/LogicalNot<Predicate>"}
+    _schema = {'$ref': '#/definitions/LogicalNot<Predicate>'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class LogicalOrPredicate(PredicateComposition):
     """
@@ -16365,21 +11666,17 @@ class LogicalOrPredicate(PredicateComposition):
     or : Sequence[str, dict, :class:`Predicate`, :class:`FieldGTPredicate`, :class:`FieldLTPredicate`, :class:`FieldGTEPredicate`, :class:`FieldLTEPredicate`, :class:`LogicalOrPredicate`, :class:`ParameterPredicate`, :class:`FieldEqualPredicate`, :class:`FieldOneOfPredicate`, :class:`FieldRangePredicate`, :class:`FieldValidPredicate`, :class:`LogicalAndPredicate`, :class:`LogicalNotPredicate`, :class:`PredicateComposition`]
 
     """
-
-    _schema = {"$ref": "#/definitions/LogicalOr<Predicate>"}
+    _schema = {'$ref': '#/definitions/LogicalOr<Predicate>'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
 
-
 class Predicate(PredicateComposition):
     """Predicate schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Predicate"}
+    _schema = {'$ref': '#/definitions/Predicate'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class FieldEqualPredicate(Predicate):
     """
@@ -16394,22 +11691,10 @@ class FieldEqualPredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldEqualPredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldEqualPredicate"}
-
-    def __init__(
-        self,
-        equal: Optional[
-            str | bool | float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        field: Optional[str | SchemaBase] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, equal: Optional[str | bool | float | Temporal | Parameter | SchemaBase | Map]=Undefined, field: Optional[str | SchemaBase]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(equal=equal, field=field, timeUnit=timeUnit, **kwds)
-
 
 class FieldGTEPredicate(Predicate):
     """
@@ -16424,22 +11709,10 @@ class FieldGTEPredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldGTEPredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldGTEPredicate"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        gte: Optional[
-            str | float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, gte: Optional[str | float | Temporal | Parameter | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, gte=gte, timeUnit=timeUnit, **kwds)
-
 
 class FieldGTPredicate(Predicate):
     """
@@ -16454,20 +11727,10 @@ class FieldGTPredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldGTPredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldGTPredicate"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        gt: Optional[str | float | Temporal | Parameter | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, gt: Optional[str | float | Temporal | Parameter | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, gt=gt, timeUnit=timeUnit, **kwds)
-
 
 class FieldLTEPredicate(Predicate):
     """
@@ -16482,22 +11745,10 @@ class FieldLTEPredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldLTEPredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldLTEPredicate"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        lte: Optional[
-            str | float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, lte: Optional[str | float | Temporal | Parameter | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, lte=lte, timeUnit=timeUnit, **kwds)
-
 
 class FieldLTPredicate(Predicate):
     """
@@ -16512,20 +11763,10 @@ class FieldLTPredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldLTPredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldLTPredicate"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        lt: Optional[str | float | Temporal | Parameter | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, lt: Optional[str | float | Temporal | Parameter | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, lt=lt, timeUnit=timeUnit, **kwds)
-
 
 class FieldOneOfPredicate(Predicate):
     """
@@ -16541,25 +11782,10 @@ class FieldOneOfPredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldOneOfPredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldOneOfPredicate"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        oneOf: Optional[
-            Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, oneOf: Optional[Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map]]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, oneOf=oneOf, timeUnit=timeUnit, **kwds)
-
 
 class FieldRangePredicate(Predicate):
     """
@@ -16575,25 +11801,10 @@ class FieldRangePredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldRangePredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldRangePredicate"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        range: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[float | Temporal | Parameter | SchemaBase | Map | None]
-            | Map
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, range: Optional[Parameter | SchemaBase | Sequence[float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, range=range, timeUnit=timeUnit, **kwds)
-
 
 class FieldValidPredicate(Predicate):
     """
@@ -16610,20 +11821,10 @@ class FieldValidPredicate(Predicate):
     timeUnit : dict, :class:`TimeUnit`, :class:`MultiTimeUnit`, :class:`BinnedTimeUnit`, :class:`SingleTimeUnit`, :class:`TimeUnitParams`, :class:`UtcMultiTimeUnit`, :class:`UtcSingleTimeUnit`, :class:`LocalMultiTimeUnit`, :class:`LocalSingleTimeUnit`, Literal['binnedyear', 'binnedyearquarter', 'binnedyearquartermonth', 'binnedyearmonth', 'binnedyearmonthdate', 'binnedyearmonthdatehours', 'binnedyearmonthdatehoursminutes', 'binnedyearmonthdatehoursminutesseconds', 'binnedyearweek', 'binnedyearweekday', 'binnedyearweekdayhours', 'binnedyearweekdayhoursminutes', 'binnedyearweekdayhoursminutesseconds', 'binnedyeardayofyear', 'binnedutcyear', 'binnedutcyearquarter', 'binnedutcyearquartermonth', 'binnedutcyearmonth', 'binnedutcyearmonthdate', 'binnedutcyearmonthdatehours', 'binnedutcyearmonthdatehoursminutes', 'binnedutcyearmonthdatehoursminutesseconds', 'binnedutcyearweek', 'binnedutcyearweekday', 'binnedutcyearweekdayhours', 'binnedutcyearweekdayhoursminutes', 'binnedutcyearweekdayhoursminutesseconds', 'binnedutcyeardayofyear', 'utcyear', 'utcquarter', 'utcmonth', 'utcweek', 'utcday', 'utcdayofyear', 'utcdate', 'utchours', 'utcminutes', 'utcseconds', 'utcmilliseconds', 'year', 'quarter', 'month', 'week', 'day', 'dayofyear', 'date', 'hours', 'minutes', 'seconds', 'milliseconds', 'utcyearquarter', 'utcyearquartermonth', 'utcyearmonth', 'utcyearmonthdate', 'utcyearmonthdatehours', 'utcyearmonthdatehoursminutes', 'utcyearmonthdatehoursminutesseconds', 'utcyearweek', 'utcyearweekday', 'utcyearweekdayhours', 'utcyearweekdayhoursminutes', 'utcyearweekdayhoursminutesseconds', 'utcyeardayofyear', 'utcquartermonth', 'utcmonthdate', 'utcmonthdatehours', 'utcmonthdatehoursminutes', 'utcmonthdatehoursminutesseconds', 'utcweekday', 'utcweekdayhours', 'utcweekdayhoursminutes', 'utcweekdayhoursminutesseconds', 'utcdayhours', 'utcdayhoursminutes', 'utcdayhoursminutesseconds', 'utchoursminutes', 'utchoursminutesseconds', 'utcminutesseconds', 'utcsecondsmilliseconds', 'yearquarter', 'yearquartermonth', 'yearmonth', 'yearmonthdate', 'yearmonthdatehours', 'yearmonthdatehoursminutes', 'yearmonthdatehoursminutesseconds', 'yearweek', 'yearweekday', 'yearweekdayhours', 'yearweekdayhoursminutes', 'yearweekdayhoursminutesseconds', 'yeardayofyear', 'quartermonth', 'monthdate', 'monthdatehours', 'monthdatehoursminutes', 'monthdatehoursminutesseconds', 'weekday', 'weekdayhours', 'weekdayhoursminutes', 'weekdayhoursminutesseconds', 'dayhours', 'dayhoursminutes', 'dayhoursminutesseconds', 'hoursminutes', 'hoursminutesseconds', 'minutesseconds', 'secondsmilliseconds']
         Time unit for the field to be tested.
     """
+    _schema = {'$ref': '#/definitions/FieldValidPredicate'}
 
-    _schema = {"$ref": "#/definitions/FieldValidPredicate"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        valid: Optional[bool] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, valid: Optional[bool]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, valid=valid, timeUnit=timeUnit, **kwds)
-
 
 class ParameterPredicate(Predicate):
     """
@@ -16637,17 +11838,10 @@ class ParameterPredicate(Predicate):
         For selection parameters, the predicate of empty selections returns true by default.
         Override this behavior, by setting this property ``empty: false``.
     """
+    _schema = {'$ref': '#/definitions/ParameterPredicate'}
 
-    _schema = {"$ref": "#/definitions/ParameterPredicate"}
-
-    def __init__(
-        self,
-        param: Optional[str | SchemaBase] = Undefined,
-        empty: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, param: Optional[str | SchemaBase]=Undefined, empty: Optional[bool]=Undefined, **kwds):
         super().__init__(param=param, empty=empty, **kwds)
-
 
 class Projection(VegaLiteSchema):
     """
@@ -16756,75 +11950,10 @@ class Projection(VegaLiteSchema):
 
         **Default value:** ``equalEarth``
     """
+    _schema = {'$ref': '#/definitions/Projection'}
 
-    _schema = {"$ref": "#/definitions/Projection"}
-
-    def __init__(
-        self,
-        center: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        clipAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        clipExtent: Optional[
-            Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map
-        ] = Undefined,
-        coefficient: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        distance: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        extent: Optional[
-            Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map
-        ] = Undefined,
-        fit: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[SchemaBase | Map]
-            | Sequence[SchemaBase | Sequence[SchemaBase | Map] | Map]
-            | Map
-        ] = Undefined,
-        fraction: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lobes: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        parallel: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        parallels: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        pointRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        precision: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ratio: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        reflectX: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        reflectY: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        rotate: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        scale: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        spacing: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tilt: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        type: Optional[Parameter | SchemaBase | Map | ProjectionType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            center=center,
-            clipAngle=clipAngle,
-            clipExtent=clipExtent,
-            coefficient=coefficient,
-            distance=distance,
-            extent=extent,
-            fit=fit,
-            fraction=fraction,
-            lobes=lobes,
-            parallel=parallel,
-            parallels=parallels,
-            pointRadius=pointRadius,
-            precision=precision,
-            radius=radius,
-            ratio=ratio,
-            reflectX=reflectX,
-            reflectY=reflectY,
-            rotate=rotate,
-            scale=scale,
-            size=size,
-            spacing=spacing,
-            tilt=tilt,
-            translate=translate,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, center: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, clipAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, clipExtent: Optional[Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map]=Undefined, coefficient: Optional[float | Parameter | SchemaBase | Map]=Undefined, distance: Optional[float | Parameter | SchemaBase | Map]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map]=Undefined, fit: Optional[Parameter | SchemaBase | Sequence[SchemaBase | Map] | Sequence[SchemaBase | Sequence[SchemaBase | Map] | Map] | Map]=Undefined, fraction: Optional[float | Parameter | SchemaBase | Map]=Undefined, lobes: Optional[float | Parameter | SchemaBase | Map]=Undefined, parallel: Optional[float | Parameter | SchemaBase | Map]=Undefined, parallels: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, pointRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, precision: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, ratio: Optional[float | Parameter | SchemaBase | Map]=Undefined, reflectX: Optional[bool | Parameter | SchemaBase | Map]=Undefined, reflectY: Optional[bool | Parameter | SchemaBase | Map]=Undefined, rotate: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, scale: Optional[float | Parameter | SchemaBase | Map]=Undefined, size: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, spacing: Optional[float | Parameter | SchemaBase | Map]=Undefined, tilt: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, type: Optional[Parameter | SchemaBase | Map | ProjectionType_T]=Undefined, **kwds):
+        super().__init__(center=center, clipAngle=clipAngle, clipExtent=clipExtent, coefficient=coefficient, distance=distance, extent=extent, fit=fit, fraction=fraction, lobes=lobes, parallel=parallel, parallels=parallels, pointRadius=pointRadius, precision=precision, radius=radius, ratio=ratio, reflectX=reflectX, reflectY=reflectY, rotate=rotate, scale=scale, size=size, spacing=spacing, tilt=tilt, translate=translate, type=type, **kwds)
 
 class ProjectionConfig(VegaLiteSchema):
     """
@@ -16933,84 +12062,17 @@ class ProjectionConfig(VegaLiteSchema):
 
         **Default value:** ``equalEarth``
     """
+    _schema = {'$ref': '#/definitions/ProjectionConfig'}
 
-    _schema = {"$ref": "#/definitions/ProjectionConfig"}
-
-    def __init__(
-        self,
-        center: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        clipAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        clipExtent: Optional[
-            Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map
-        ] = Undefined,
-        coefficient: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        distance: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        extent: Optional[
-            Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map
-        ] = Undefined,
-        fit: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[SchemaBase | Map]
-            | Sequence[SchemaBase | Sequence[SchemaBase | Map] | Map]
-            | Map
-        ] = Undefined,
-        fraction: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lobes: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        parallel: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        parallels: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        pointRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        precision: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ratio: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        reflectX: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        reflectY: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        rotate: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        scale: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        spacing: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tilt: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        type: Optional[Parameter | SchemaBase | Map | ProjectionType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            center=center,
-            clipAngle=clipAngle,
-            clipExtent=clipExtent,
-            coefficient=coefficient,
-            distance=distance,
-            extent=extent,
-            fit=fit,
-            fraction=fraction,
-            lobes=lobes,
-            parallel=parallel,
-            parallels=parallels,
-            pointRadius=pointRadius,
-            precision=precision,
-            radius=radius,
-            ratio=ratio,
-            reflectX=reflectX,
-            reflectY=reflectY,
-            rotate=rotate,
-            scale=scale,
-            size=size,
-            spacing=spacing,
-            tilt=tilt,
-            translate=translate,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, center: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, clipAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, clipExtent: Optional[Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map]=Undefined, coefficient: Optional[float | Parameter | SchemaBase | Map]=Undefined, distance: Optional[float | Parameter | SchemaBase | Map]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[SchemaBase | Sequence[float]] | Map]=Undefined, fit: Optional[Parameter | SchemaBase | Sequence[SchemaBase | Map] | Sequence[SchemaBase | Sequence[SchemaBase | Map] | Map] | Map]=Undefined, fraction: Optional[float | Parameter | SchemaBase | Map]=Undefined, lobes: Optional[float | Parameter | SchemaBase | Map]=Undefined, parallel: Optional[float | Parameter | SchemaBase | Map]=Undefined, parallels: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, pointRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, precision: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, ratio: Optional[float | Parameter | SchemaBase | Map]=Undefined, reflectX: Optional[bool | Parameter | SchemaBase | Map]=Undefined, reflectY: Optional[bool | Parameter | SchemaBase | Map]=Undefined, rotate: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, scale: Optional[float | Parameter | SchemaBase | Map]=Undefined, size: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, spacing: Optional[float | Parameter | SchemaBase | Map]=Undefined, tilt: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, type: Optional[Parameter | SchemaBase | Map | ProjectionType_T]=Undefined, **kwds):
+        super().__init__(center=center, clipAngle=clipAngle, clipExtent=clipExtent, coefficient=coefficient, distance=distance, extent=extent, fit=fit, fraction=fraction, lobes=lobes, parallel=parallel, parallels=parallels, pointRadius=pointRadius, precision=precision, radius=radius, ratio=ratio, reflectX=reflectX, reflectY=reflectY, rotate=rotate, scale=scale, size=size, spacing=spacing, tilt=tilt, translate=translate, type=type, **kwds)
 
 class ProjectionType(VegaLiteSchema):
     """ProjectionType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ProjectionType"}
+    _schema = {'$ref': '#/definitions/ProjectionType'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class RadialGradient(Gradient):
     """
@@ -17055,35 +12117,10 @@ class RadialGradient(Gradient):
 
         **Default value:** ``0.5``
     """
+    _schema = {'$ref': '#/definitions/RadialGradient'}
 
-    _schema = {"$ref": "#/definitions/RadialGradient"}
-
-    def __init__(
-        self,
-        gradient: Optional[Literal["radial"]] = Undefined,
-        stops: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        id: Optional[str] = Undefined,
-        r1: Optional[float] = Undefined,
-        r2: Optional[float] = Undefined,
-        x1: Optional[float] = Undefined,
-        x2: Optional[float] = Undefined,
-        y1: Optional[float] = Undefined,
-        y2: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            gradient=gradient,
-            stops=stops,
-            id=id,
-            r1=r1,
-            r2=r2,
-            x1=x1,
-            x2=x2,
-            y1=y1,
-            y2=y2,
-            **kwds,
-        )
-
+    def __init__(self, gradient: Optional[Literal['radial']]=Undefined, stops: Optional[Sequence[SchemaBase | Map]]=Undefined, id: Optional[str]=Undefined, r1: Optional[float]=Undefined, r2: Optional[float]=Undefined, x1: Optional[float]=Undefined, x2: Optional[float]=Undefined, y1: Optional[float]=Undefined, y2: Optional[float]=Undefined, **kwds):
+        super().__init__(gradient=gradient, stops=stops, id=id, r1=r1, r2=r2, x1=x1, x2=x2, y1=y1, y2=y2, **kwds)
 
 class RangeConfig(VegaLiteSchema):
     """
@@ -17110,95 +12147,38 @@ class RangeConfig(VegaLiteSchema):
         Array of `symbol <https://vega.github.io/vega/docs/marks/symbol/>`__ names or paths
         for the default shape palette.
     """
+    _schema = {'$ref': '#/definitions/RangeConfig'}
 
-    _schema = {"$ref": "#/definitions/RangeConfig"}
-
-    def __init__(
-        self,
-        category: Optional[
-            SchemaBase
-            | Sequence[str | SchemaBase | ColorName_T]
-            | Sequence[str | bool | float | SchemaBase | Sequence[float] | None]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        diverging: Optional[
-            SchemaBase
-            | Sequence[str | SchemaBase | ColorName_T]
-            | Sequence[str | bool | float | SchemaBase | Sequence[float] | None]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        heatmap: Optional[
-            SchemaBase
-            | Sequence[str | SchemaBase | ColorName_T]
-            | Sequence[str | bool | float | SchemaBase | Sequence[float] | None]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        ordinal: Optional[
-            SchemaBase
-            | Sequence[str | SchemaBase | ColorName_T]
-            | Sequence[str | bool | float | SchemaBase | Sequence[float] | None]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        ramp: Optional[
-            SchemaBase
-            | Sequence[str | SchemaBase | ColorName_T]
-            | Sequence[str | bool | float | SchemaBase | Sequence[float] | None]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        symbol: Optional[Sequence[str | SchemaBase]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            category=category,
-            diverging=diverging,
-            heatmap=heatmap,
-            ordinal=ordinal,
-            ramp=ramp,
-            symbol=symbol,
-            **kwds,
-        )
-
+    def __init__(self, category: Optional[SchemaBase | Sequence[str | SchemaBase | ColorName_T] | Sequence[str | bool | float | SchemaBase | Sequence[float] | None] | Map | RangeEnum_T]=Undefined, diverging: Optional[SchemaBase | Sequence[str | SchemaBase | ColorName_T] | Sequence[str | bool | float | SchemaBase | Sequence[float] | None] | Map | RangeEnum_T]=Undefined, heatmap: Optional[SchemaBase | Sequence[str | SchemaBase | ColorName_T] | Sequence[str | bool | float | SchemaBase | Sequence[float] | None] | Map | RangeEnum_T]=Undefined, ordinal: Optional[SchemaBase | Sequence[str | SchemaBase | ColorName_T] | Sequence[str | bool | float | SchemaBase | Sequence[float] | None] | Map | RangeEnum_T]=Undefined, ramp: Optional[SchemaBase | Sequence[str | SchemaBase | ColorName_T] | Sequence[str | bool | float | SchemaBase | Sequence[float] | None] | Map | RangeEnum_T]=Undefined, symbol: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
+        super().__init__(category=category, diverging=diverging, heatmap=heatmap, ordinal=ordinal, ramp=ramp, symbol=symbol, **kwds)
 
 class RangeRawArray(VegaLiteSchema):
     """RangeRawArray schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/RangeRawArray"}
+    _schema = {'$ref': '#/definitions/RangeRawArray'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class RangeScheme(VegaLiteSchema):
     """RangeScheme schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/RangeScheme"}
+    _schema = {'$ref': '#/definitions/RangeScheme'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class RangeEnum(RangeScheme):
     """RangeEnum schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/RangeEnum"}
+    _schema = {'$ref': '#/definitions/RangeEnum'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class RangeRaw(RangeScheme):
     """RangeRaw schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/RangeRaw"}
+    _schema = {'$ref': '#/definitions/RangeRaw'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class RectConfig(AnyMarkConfig):
     """
@@ -17591,187 +12571,10 @@ class RectConfig(AnyMarkConfig):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
+    _schema = {'$ref': '#/definitions/RectConfig'}
 
-    _schema = {"$ref": "#/definitions/RectConfig"}
-
-    def __init__(
-        self,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        binSpacing: Optional[float] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        continuousBandSize: Optional[float] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        discreteBandSize: Optional[float | SchemaBase | Map] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        endAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minBandSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        startAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            baseline=baseline,
-            binSpacing=binSpacing,
-            blend=blend,
-            color=color,
-            continuousBandSize=continuousBandSize,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            discreteBandSize=discreteBandSize,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            endAngle=endAngle,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            minBandSize=minBandSize,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            startAngle=startAngle,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            y=y,
-            y2=y2,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, binSpacing: Optional[float]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, continuousBandSize: Optional[float]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, discreteBandSize: Optional[float | SchemaBase | Map]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, endAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, minBandSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, startAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, **kwds):
+        super().__init__(align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, baseline=baseline, binSpacing=binSpacing, blend=blend, color=color, continuousBandSize=continuousBandSize, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, discreteBandSize=discreteBandSize, dx=dx, dy=dy, ellipsis=ellipsis, endAngle=endAngle, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, lineBreak=lineBreak, lineHeight=lineHeight, minBandSize=minBandSize, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, radius=radius, radius2=radius2, shape=shape, size=size, smooth=smooth, startAngle=startAngle, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, tension=tension, text=text, theta=theta, theta2=theta2, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, y=y, y2=y2, **kwds)
 
 class RelativeBandSize(VegaLiteSchema):
     """
@@ -17783,12 +12586,10 @@ class RelativeBandSize(VegaLiteSchema):
         The relative band size.  For example ``0.5`` means half of the band scale's band
         width.
     """
+    _schema = {'$ref': '#/definitions/RelativeBandSize'}
 
-    _schema = {"$ref": "#/definitions/RelativeBandSize"}
-
-    def __init__(self, band: Optional[float] = Undefined, **kwds):
+    def __init__(self, band: Optional[float]=Undefined, **kwds):
         super().__init__(band=band, **kwds)
-
 
 class RepeatMapping(VegaLiteSchema):
     """
@@ -17801,17 +12602,10 @@ class RepeatMapping(VegaLiteSchema):
     row : Sequence[str]
         An array of fields to be repeated vertically.
     """
+    _schema = {'$ref': '#/definitions/RepeatMapping'}
 
-    _schema = {"$ref": "#/definitions/RepeatMapping"}
-
-    def __init__(
-        self,
-        column: Optional[Sequence[str]] = Undefined,
-        row: Optional[Sequence[str]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, column: Optional[Sequence[str]]=Undefined, row: Optional[Sequence[str]]=Undefined, **kwds):
         super().__init__(column=column, row=row, **kwds)
-
 
 class RepeatRef(Field):
     """
@@ -17824,16 +12618,10 @@ class RepeatRef(Field):
     repeat : Literal['row', 'column', 'repeat', 'layer']
 
     """
+    _schema = {'$ref': '#/definitions/RepeatRef'}
 
-    _schema = {"$ref": "#/definitions/RepeatRef"}
-
-    def __init__(
-        self,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined, **kwds):
         super().__init__(repeat=repeat, **kwds)
-
 
 class Resolve(VegaLiteSchema):
     """
@@ -17852,27 +12640,17 @@ class Resolve(VegaLiteSchema):
     scale : dict, :class:`ScaleResolveMap`
 
     """
+    _schema = {'$ref': '#/definitions/Resolve'}
 
-    _schema = {"$ref": "#/definitions/Resolve"}
-
-    def __init__(
-        self,
-        axis: Optional[SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, axis: Optional[SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map]=Undefined, **kwds):
         super().__init__(axis=axis, legend=legend, scale=scale, **kwds)
-
 
 class ResolveMode(VegaLiteSchema):
     """ResolveMode schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ResolveMode"}
+    _schema = {'$ref': '#/definitions/ResolveMode'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class RowColLayoutAlign(VegaLiteSchema):
     """
@@ -17885,17 +12663,10 @@ class RowColLayoutAlign(VegaLiteSchema):
     row : :class:`LayoutAlign`, Literal['all', 'each', 'none']
 
     """
+    _schema = {'$ref': '#/definitions/RowCol<LayoutAlign>'}
 
-    _schema = {"$ref": "#/definitions/RowCol<LayoutAlign>"}
-
-    def __init__(
-        self,
-        column: Optional[SchemaBase | LayoutAlign_T] = Undefined,
-        row: Optional[SchemaBase | LayoutAlign_T] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, column: Optional[SchemaBase | LayoutAlign_T]=Undefined, row: Optional[SchemaBase | LayoutAlign_T]=Undefined, **kwds):
         super().__init__(column=column, row=row, **kwds)
-
 
 class RowColboolean(VegaLiteSchema):
     """
@@ -17908,17 +12679,10 @@ class RowColboolean(VegaLiteSchema):
     row : bool
 
     """
+    _schema = {'$ref': '#/definitions/RowCol<boolean>'}
 
-    _schema = {"$ref": "#/definitions/RowCol<boolean>"}
-
-    def __init__(
-        self,
-        column: Optional[bool] = Undefined,
-        row: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, column: Optional[bool]=Undefined, row: Optional[bool]=Undefined, **kwds):
         super().__init__(column=column, row=row, **kwds)
-
 
 class RowColnumber(VegaLiteSchema):
     """
@@ -17931,20 +12695,13 @@ class RowColnumber(VegaLiteSchema):
     row : float
 
     """
+    _schema = {'$ref': '#/definitions/RowCol<number>'}
 
-    _schema = {"$ref": "#/definitions/RowCol<number>"}
-
-    def __init__(
-        self,
-        column: Optional[float] = Undefined,
-        row: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, column: Optional[float]=Undefined, row: Optional[float]=Undefined, **kwds):
         super().__init__(column=column, row=row, **kwds)
 
-
 class RowColumnEncodingFieldDef(VegaLiteSchema):
-    r"""
+    """
     RowColumnEncodingFieldDef schema wrapper.
 
     Parameters
@@ -18012,8 +12769,8 @@ class RowColumnEncodingFieldDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -18147,54 +12904,10 @@ class RowColumnEncodingFieldDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/RowColumnEncodingFieldDef'}
 
-    _schema = {"$ref": "#/definitions/RowColumnEncodingFieldDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        align: Optional[SchemaBase | LayoutAlign_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        center: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        header: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | SortOrder_T
-            | None
-        ] = Undefined,
-        spacing: Optional[float] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            align=align,
-            bandPosition=bandPosition,
-            bin=bin,
-            center=center,
-            field=field,
-            header=header,
-            sort=sort,
-            spacing=spacing,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, align: Optional[SchemaBase | LayoutAlign_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, center: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, header: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | SortOrder_T | None]=Undefined, spacing: Optional[float]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, align=align, bandPosition=bandPosition, bin=bin, center=center, field=field, header=header, sort=sort, spacing=spacing, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class Scale(VegaLiteSchema):
     """
@@ -18455,95 +13168,17 @@ class Scale(VegaLiteSchema):
 
         **Note:** Log, time, and utc scales do not support ``zero``.
     """
+    _schema = {'$ref': '#/definitions/Scale'}
 
-    _schema = {"$ref": "#/definitions/Scale"}
-
-    def __init__(
-        self,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            base=base,
-            bins=bins,
-            clamp=clamp,
-            constant=constant,
-            domain=domain,
-            domainMax=domainMax,
-            domainMid=domainMid,
-            domainMin=domainMin,
-            domainRaw=domainRaw,
-            exponent=exponent,
-            interpolate=interpolate,
-            nice=nice,
-            padding=padding,
-            paddingInner=paddingInner,
-            paddingOuter=paddingOuter,
-            range=range,
-            rangeMax=rangeMax,
-            rangeMin=rangeMin,
-            reverse=reverse,
-            round=round,
-            scheme=scheme,
-            type=type,
-            zero=zero,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(align=align, base=base, bins=bins, clamp=clamp, constant=constant, domain=domain, domainMax=domainMax, domainMid=domainMid, domainMin=domainMin, domainRaw=domainRaw, exponent=exponent, interpolate=interpolate, nice=nice, padding=padding, paddingInner=paddingInner, paddingOuter=paddingOuter, range=range, rangeMax=rangeMax, rangeMin=rangeMin, reverse=reverse, round=round, scheme=scheme, type=type, zero=zero, **kwds)
 
 class ScaleBins(VegaLiteSchema):
     """ScaleBins schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ScaleBins"}
+    _schema = {'$ref': '#/definitions/ScaleBins'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleBinParams(ScaleBins):
     """
@@ -18562,18 +13197,10 @@ class ScaleBinParams(ScaleBins):
 
         **Default value:** The highest value of the scale domain will be used.
     """
+    _schema = {'$ref': '#/definitions/ScaleBinParams'}
 
-    _schema = {"$ref": "#/definitions/ScaleBinParams"}
-
-    def __init__(
-        self,
-        step: Optional[float] = Undefined,
-        start: Optional[float] = Undefined,
-        stop: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, step: Optional[float]=Undefined, start: Optional[float]=Undefined, stop: Optional[float]=Undefined, **kwds):
         super().__init__(step=step, start=start, stop=stop, **kwds)
-
 
 class ScaleConfig(VegaLiteSchema):
     """
@@ -18736,91 +13363,10 @@ class ScaleConfig(VegaLiteSchema):
 
         **Default value:** ``true``
     """
+    _schema = {'$ref': '#/definitions/ScaleConfig'}
 
-    _schema = {"$ref": "#/definitions/ScaleConfig"}
-
-    def __init__(
-        self,
-        animationDuration: Optional[float] = Undefined,
-        bandPaddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bandPaddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bandWithNestedOffsetPaddingInner: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        bandWithNestedOffsetPaddingOuter: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        barBandPaddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        continuousPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        framesPerSecond: Optional[float] = Undefined,
-        invalid: Optional[SchemaBase | Map] = Undefined,
-        maxBandSize: Optional[float] = Undefined,
-        maxFontSize: Optional[float] = Undefined,
-        maxOpacity: Optional[float] = Undefined,
-        maxSize: Optional[float] = Undefined,
-        maxStrokeWidth: Optional[float] = Undefined,
-        minBandSize: Optional[float] = Undefined,
-        minFontSize: Optional[float] = Undefined,
-        minOpacity: Optional[float] = Undefined,
-        minSize: Optional[float] = Undefined,
-        minStrokeWidth: Optional[float] = Undefined,
-        offsetBandPaddingInner: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        offsetBandPaddingOuter: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        pointPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        quantileCount: Optional[float] = Undefined,
-        quantizeCount: Optional[float] = Undefined,
-        rectBandPaddingInner: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        tickBandPaddingInner: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        useUnaggregatedDomain: Optional[bool] = Undefined,
-        xReverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        zero: Optional[bool] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            animationDuration=animationDuration,
-            bandPaddingInner=bandPaddingInner,
-            bandPaddingOuter=bandPaddingOuter,
-            bandWithNestedOffsetPaddingInner=bandWithNestedOffsetPaddingInner,
-            bandWithNestedOffsetPaddingOuter=bandWithNestedOffsetPaddingOuter,
-            barBandPaddingInner=barBandPaddingInner,
-            clamp=clamp,
-            continuousPadding=continuousPadding,
-            framesPerSecond=framesPerSecond,
-            invalid=invalid,
-            maxBandSize=maxBandSize,
-            maxFontSize=maxFontSize,
-            maxOpacity=maxOpacity,
-            maxSize=maxSize,
-            maxStrokeWidth=maxStrokeWidth,
-            minBandSize=minBandSize,
-            minFontSize=minFontSize,
-            minOpacity=minOpacity,
-            minSize=minSize,
-            minStrokeWidth=minStrokeWidth,
-            offsetBandPaddingInner=offsetBandPaddingInner,
-            offsetBandPaddingOuter=offsetBandPaddingOuter,
-            pointPadding=pointPadding,
-            quantileCount=quantileCount,
-            quantizeCount=quantizeCount,
-            rectBandPaddingInner=rectBandPaddingInner,
-            round=round,
-            tickBandPaddingInner=tickBandPaddingInner,
-            useUnaggregatedDomain=useUnaggregatedDomain,
-            xReverse=xReverse,
-            zero=zero,
-            **kwds,
-        )
-
+    def __init__(self, animationDuration: Optional[float]=Undefined, bandPaddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, bandPaddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, bandWithNestedOffsetPaddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, bandWithNestedOffsetPaddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, barBandPaddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, continuousPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, framesPerSecond: Optional[float]=Undefined, invalid: Optional[SchemaBase | Map]=Undefined, maxBandSize: Optional[float]=Undefined, maxFontSize: Optional[float]=Undefined, maxOpacity: Optional[float]=Undefined, maxSize: Optional[float]=Undefined, maxStrokeWidth: Optional[float]=Undefined, minBandSize: Optional[float]=Undefined, minFontSize: Optional[float]=Undefined, minOpacity: Optional[float]=Undefined, minSize: Optional[float]=Undefined, minStrokeWidth: Optional[float]=Undefined, offsetBandPaddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, offsetBandPaddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, pointPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, quantileCount: Optional[float]=Undefined, quantizeCount: Optional[float]=Undefined, rectBandPaddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, tickBandPaddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, useUnaggregatedDomain: Optional[bool]=Undefined, xReverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, zero: Optional[bool]=Undefined, **kwds):
+        super().__init__(animationDuration=animationDuration, bandPaddingInner=bandPaddingInner, bandPaddingOuter=bandPaddingOuter, bandWithNestedOffsetPaddingInner=bandWithNestedOffsetPaddingInner, bandWithNestedOffsetPaddingOuter=bandWithNestedOffsetPaddingOuter, barBandPaddingInner=barBandPaddingInner, clamp=clamp, continuousPadding=continuousPadding, framesPerSecond=framesPerSecond, invalid=invalid, maxBandSize=maxBandSize, maxFontSize=maxFontSize, maxOpacity=maxOpacity, maxSize=maxSize, maxStrokeWidth=maxStrokeWidth, minBandSize=minBandSize, minFontSize=minFontSize, minOpacity=minOpacity, minSize=minSize, minStrokeWidth=minStrokeWidth, offsetBandPaddingInner=offsetBandPaddingInner, offsetBandPaddingOuter=offsetBandPaddingOuter, pointPadding=pointPadding, quantileCount=quantileCount, quantizeCount=quantizeCount, rectBandPaddingInner=rectBandPaddingInner, round=round, tickBandPaddingInner=tickBandPaddingInner, useUnaggregatedDomain=useUnaggregatedDomain, xReverse=xReverse, zero=zero, **kwds)
 
 class ScaleDatumDef(OffsetDef):
     """
@@ -18934,32 +13480,13 @@ class ScaleDatumDef(OffsetDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/ScaleDatumDef'}
 
-    _schema = {"$ref": "#/definitions/ScaleDatumDef"}
-
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition,
-            datum=datum,
-            scale=scale,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, datum=datum, scale=scale, title=title, type=type, **kwds)
 
 class ScaleFieldDef(OffsetDef):
-    r"""
+    """
     ScaleFieldDef schema wrapper.
 
     Parameters
@@ -19009,8 +13536,8 @@ class ScaleFieldDef(OffsetDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -19161,57 +13688,17 @@ class ScaleFieldDef(OffsetDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/ScaleFieldDef'}
 
-    _schema = {"$ref": "#/definitions/ScaleFieldDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class ScaleInterpolateEnum(VegaLiteSchema):
     """ScaleInterpolateEnum schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ScaleInterpolateEnum"}
+    _schema = {'$ref': '#/definitions/ScaleInterpolateEnum'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ScaleInterpolateParams(VegaLiteSchema):
     """
@@ -19224,17 +13711,10 @@ class ScaleInterpolateParams(VegaLiteSchema):
     gamma : float
 
     """
+    _schema = {'$ref': '#/definitions/ScaleInterpolateParams'}
 
-    _schema = {"$ref": "#/definitions/ScaleInterpolateParams"}
-
-    def __init__(
-        self,
-        type: Optional[Literal["rgb", "cubehelix", "cubehelix-long"]] = Undefined,
-        gamma: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, type: Optional[Literal['rgb', 'cubehelix', 'cubehelix-long']]=Undefined, gamma: Optional[float]=Undefined, **kwds):
         super().__init__(type=type, gamma=gamma, **kwds)
-
 
 class ScaleInvalidDataConfig(VegaLiteSchema):
     """
@@ -19279,62 +13759,17 @@ class ScaleInvalidDataConfig(VegaLiteSchema):
     yOffset : dict, Literal['zero-or-min'], :class:`ScaleInvalidDataShowAsyOffset`, :class:`ScaleInvalidDataShowAsValueyOffset`
 
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataConfig'}
 
-    _schema = {"$ref": "#/definitions/ScaleInvalidDataConfig"}
-
-    def __init__(
-        self,
-        angle: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        color: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        fill: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        fillOpacity: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        opacity: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        radius: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        shape: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        size: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        stroke: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        strokeDash: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        strokeOpacity: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        strokeWidth: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        theta: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        time: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        x: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        xOffset: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        y: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        yOffset: Optional[SchemaBase | Literal["zero-or-min"] | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            angle=angle,
-            color=color,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            opacity=opacity,
-            radius=radius,
-            shape=shape,
-            size=size,
-            stroke=stroke,
-            strokeDash=strokeDash,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            theta=theta,
-            time=time,
-            x=x,
-            xOffset=xOffset,
-            y=y,
-            yOffset=yOffset,
-            **kwds,
-        )
-
+    def __init__(self, angle: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, color: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, fill: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, fillOpacity: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, opacity: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, radius: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, shape: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, size: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, stroke: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, strokeDash: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, strokeOpacity: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, strokeWidth: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, theta: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, time: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, x: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, xOffset: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, y: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, yOffset: Optional[SchemaBase | Literal['zero-or-min'] | Map]=Undefined, **kwds):
+        super().__init__(angle=angle, color=color, fill=fill, fillOpacity=fillOpacity, opacity=opacity, radius=radius, shape=shape, size=size, stroke=stroke, strokeDash=strokeDash, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, theta=theta, time=time, x=x, xOffset=xOffset, y=y, yOffset=yOffset, **kwds)
 
 class ScaleInvalidDataShowAsangle(VegaLiteSchema):
     """ScaleInvalidDataShowAsangle schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"angle">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"angle">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValueangle(ScaleInvalidDataShowAsangle):
     """
@@ -19345,21 +13780,17 @@ class ScaleInvalidDataShowAsValueangle(ScaleInvalidDataShowAsangle):
     value : float
         The rotation angle of the text, in degrees.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"angle">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"angle">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAscolor(VegaLiteSchema):
     """ScaleInvalidDataShowAscolor schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"color">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"color">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuecolor(ScaleInvalidDataShowAscolor):
     """
@@ -19379,23 +13810,17 @@ class ScaleInvalidDataShowAsValuecolor(ScaleInvalidDataShowAscolor):
         * The ``fill`` and ``stroke`` properties have higher precedence than ``color`` and
           will override ``color``.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"color">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"color">'}
-
-    def __init__(
-        self, value: Optional[str | SchemaBase | Map | ColorName_T] = Undefined, **kwds
-    ):
+    def __init__(self, value: Optional[str | SchemaBase | Map | ColorName_T]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsfill(VegaLiteSchema):
     """ScaleInvalidDataShowAsfill schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"fill">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"fill">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuefill(ScaleInvalidDataShowAsfill):
     """
@@ -19409,25 +13834,17 @@ class ScaleInvalidDataShowAsValuefill(ScaleInvalidDataShowAsfill):
 
         **Default value:** (None)
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"fill">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"fill">'}
-
-    def __init__(
-        self,
-        value: Optional[str | SchemaBase | Map | ColorName_T | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, value: Optional[str | SchemaBase | Map | ColorName_T | None]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsfillOpacity(VegaLiteSchema):
     """ScaleInvalidDataShowAsfillOpacity schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"fillOpacity">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"fillOpacity">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuefillOpacity(ScaleInvalidDataShowAsfillOpacity):
     """
@@ -19440,21 +13857,17 @@ class ScaleInvalidDataShowAsValuefillOpacity(ScaleInvalidDataShowAsfillOpacity):
 
         **Default value:** ``1``
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"fillOpacity">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"fillOpacity">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsopacity(VegaLiteSchema):
     """ScaleInvalidDataShowAsopacity schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"opacity">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"opacity">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValueopacity(ScaleInvalidDataShowAsopacity):
     """
@@ -19468,21 +13881,17 @@ class ScaleInvalidDataShowAsValueopacity(ScaleInvalidDataShowAsopacity):
         **Default value:** ``0.7`` for non-aggregate plots with ``point``, ``tick``,
         ``circle``, or ``square`` marks or layered ``bar`` charts and ``1`` otherwise.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"opacity">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"opacity">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsradius(VegaLiteSchema):
     """ScaleInvalidDataShowAsradius schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"radius">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"radius">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValueradius(ScaleInvalidDataShowAsradius):
     """
@@ -19498,21 +13907,17 @@ class ScaleInvalidDataShowAsValueradius(ScaleInvalidDataShowAsradius):
 
         **Default value:** ``min(plot_width, plot_height)/2``
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"radius">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"radius">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsshape(VegaLiteSchema):
     """ScaleInvalidDataShowAsshape schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"shape">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"shape">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValueshape(ScaleInvalidDataShowAsshape):
     """
@@ -19535,21 +13940,17 @@ class ScaleInvalidDataShowAsValueshape(ScaleInvalidDataShowAsshape):
 
         **Default value:** ``"circle"``
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"shape">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"shape">'}
-
-    def __init__(self, value: Optional[str | SchemaBase] = Undefined, **kwds):
+    def __init__(self, value: Optional[str | SchemaBase]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAssize(VegaLiteSchema):
     """ScaleInvalidDataShowAssize schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"size">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"size">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuesize(ScaleInvalidDataShowAssize):
     """
@@ -19573,21 +13974,17 @@ class ScaleInvalidDataShowAsValuesize(ScaleInvalidDataShowAssize):
         * ``5`` for bar marks with continuous dimensions;
         * ``11`` for text marks.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"size">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"size">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsstroke(VegaLiteSchema):
     """ScaleInvalidDataShowAsstroke schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"stroke">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"stroke">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuestroke(ScaleInvalidDataShowAsstroke):
     """
@@ -19601,25 +13998,17 @@ class ScaleInvalidDataShowAsValuestroke(ScaleInvalidDataShowAsstroke):
 
         **Default value:** (None)
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"stroke">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"stroke">'}
-
-    def __init__(
-        self,
-        value: Optional[str | SchemaBase | Map | ColorName_T | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, value: Optional[str | SchemaBase | Map | ColorName_T | None]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsstrokeDash(VegaLiteSchema):
     """ScaleInvalidDataShowAsstrokeDash schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"strokeDash">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"strokeDash">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuestrokeDash(ScaleInvalidDataShowAsstrokeDash):
     """
@@ -19630,21 +14019,17 @@ class ScaleInvalidDataShowAsValuestrokeDash(ScaleInvalidDataShowAsstrokeDash):
     value : Sequence[float]
         An array of alternating stroke, space lengths for creating dashed or dotted lines.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"strokeDash">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"strokeDash">'}
-
-    def __init__(self, value: Optional[Sequence[float]] = Undefined, **kwds):
+    def __init__(self, value: Optional[Sequence[float]]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsstrokeOpacity(VegaLiteSchema):
     """ScaleInvalidDataShowAsstrokeOpacity schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"strokeOpacity">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"strokeOpacity">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuestrokeOpacity(ScaleInvalidDataShowAsstrokeOpacity):
     """
@@ -19657,21 +14042,17 @@ class ScaleInvalidDataShowAsValuestrokeOpacity(ScaleInvalidDataShowAsstrokeOpaci
 
         **Default value:** ``1``
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"strokeOpacity">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"strokeOpacity">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsstrokeWidth(VegaLiteSchema):
     """ScaleInvalidDataShowAsstrokeWidth schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"strokeWidth">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"strokeWidth">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuestrokeWidth(ScaleInvalidDataShowAsstrokeWidth):
     """
@@ -19682,21 +14063,17 @@ class ScaleInvalidDataShowAsValuestrokeWidth(ScaleInvalidDataShowAsstrokeWidth):
     value : float
         The stroke width, in pixels.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"strokeWidth">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"strokeWidth">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAstheta(VegaLiteSchema):
     """ScaleInvalidDataShowAstheta schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"theta">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"theta">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuetheta(ScaleInvalidDataShowAstheta):
     """
@@ -19711,21 +14088,17 @@ class ScaleInvalidDataShowAsValuetheta(ScaleInvalidDataShowAstheta):
 
         * For text marks, polar coordinate angle in radians.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"theta">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"theta">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAstime(VegaLiteSchema):
     """ScaleInvalidDataShowAstime schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"time">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"time">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuetime(ScaleInvalidDataShowAstime):
     """
@@ -19736,21 +14109,17 @@ class ScaleInvalidDataShowAsValuetime(ScaleInvalidDataShowAstime):
     value : float
 
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"time">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"time">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsx(VegaLiteSchema):
     """ScaleInvalidDataShowAsx schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"x">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"x">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuex(ScaleInvalidDataShowAsx):
     """
@@ -19765,21 +14134,17 @@ class ScaleInvalidDataShowAsValuex(ScaleInvalidDataShowAsx):
         The ``value`` of this channel can be a number or a string ``"width"`` for the width
         of the plot.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"x">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"x">'}
-
-    def __init__(self, value: Optional[float | Literal["width"]] = Undefined, **kwds):
+    def __init__(self, value: Optional[float | Literal['width']]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsxOffset(VegaLiteSchema):
     """ScaleInvalidDataShowAsxOffset schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"xOffset">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"xOffset">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuexOffset(ScaleInvalidDataShowAsxOffset):
     """
@@ -19790,21 +14155,17 @@ class ScaleInvalidDataShowAsValuexOffset(ScaleInvalidDataShowAsxOffset):
     value : float
         Offset for x-position.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"xOffset">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"xOffset">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsy(VegaLiteSchema):
     """ScaleInvalidDataShowAsy schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"y">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"y">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValuey(ScaleInvalidDataShowAsy):
     """
@@ -19819,21 +14180,17 @@ class ScaleInvalidDataShowAsValuey(ScaleInvalidDataShowAsy):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"y">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"y">'}
-
-    def __init__(self, value: Optional[float | Literal["height"]] = Undefined, **kwds):
+    def __init__(self, value: Optional[float | Literal['height']]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleInvalidDataShowAsyOffset(VegaLiteSchema):
     """ScaleInvalidDataShowAsyOffset schema wrapper."""
-
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAs<"yOffset">'}
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAs<"yOffset">'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ScaleInvalidDataShowAsValueyOffset(ScaleInvalidDataShowAsyOffset):
     """
@@ -19844,12 +14201,10 @@ class ScaleInvalidDataShowAsValueyOffset(ScaleInvalidDataShowAsyOffset):
     value : float
         Offset for y-position.
     """
+    _schema = {'$ref': '#/definitions/ScaleInvalidDataShowAsValue<"yOffset">'}
 
-    _schema = {"$ref": '#/definitions/ScaleInvalidDataShowAsValue<"yOffset">'}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ScaleResolveMap(VegaLiteSchema):
     """
@@ -19894,62 +14249,17 @@ class ScaleResolveMap(VegaLiteSchema):
     yOffset : :class:`ResolveMode`, Literal['independent', 'shared']
 
     """
+    _schema = {'$ref': '#/definitions/ScaleResolveMap'}
 
-    _schema = {"$ref": "#/definitions/ScaleResolveMap"}
-
-    def __init__(
-        self,
-        angle: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        color: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        fill: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        fillOpacity: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        opacity: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        radius: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        shape: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        size: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        stroke: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        strokeDash: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        strokeOpacity: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        strokeWidth: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        theta: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        time: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        x: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        xOffset: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        y: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        yOffset: Optional[SchemaBase | ResolveMode_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            angle=angle,
-            color=color,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            opacity=opacity,
-            radius=radius,
-            shape=shape,
-            size=size,
-            stroke=stroke,
-            strokeDash=strokeDash,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            theta=theta,
-            time=time,
-            x=x,
-            xOffset=xOffset,
-            y=y,
-            yOffset=yOffset,
-            **kwds,
-        )
-
+    def __init__(self, angle: Optional[SchemaBase | ResolveMode_T]=Undefined, color: Optional[SchemaBase | ResolveMode_T]=Undefined, fill: Optional[SchemaBase | ResolveMode_T]=Undefined, fillOpacity: Optional[SchemaBase | ResolveMode_T]=Undefined, opacity: Optional[SchemaBase | ResolveMode_T]=Undefined, radius: Optional[SchemaBase | ResolveMode_T]=Undefined, shape: Optional[SchemaBase | ResolveMode_T]=Undefined, size: Optional[SchemaBase | ResolveMode_T]=Undefined, stroke: Optional[SchemaBase | ResolveMode_T]=Undefined, strokeDash: Optional[SchemaBase | ResolveMode_T]=Undefined, strokeOpacity: Optional[SchemaBase | ResolveMode_T]=Undefined, strokeWidth: Optional[SchemaBase | ResolveMode_T]=Undefined, theta: Optional[SchemaBase | ResolveMode_T]=Undefined, time: Optional[SchemaBase | ResolveMode_T]=Undefined, x: Optional[SchemaBase | ResolveMode_T]=Undefined, xOffset: Optional[SchemaBase | ResolveMode_T]=Undefined, y: Optional[SchemaBase | ResolveMode_T]=Undefined, yOffset: Optional[SchemaBase | ResolveMode_T]=Undefined, **kwds):
+        super().__init__(angle=angle, color=color, fill=fill, fillOpacity=fillOpacity, opacity=opacity, radius=radius, shape=shape, size=size, stroke=stroke, strokeDash=strokeDash, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, theta=theta, time=time, x=x, xOffset=xOffset, y=y, yOffset=yOffset, **kwds)
 
 class ScaleType(VegaLiteSchema):
     """ScaleType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ScaleType"}
+    _schema = {'$ref': '#/definitions/ScaleType'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class SchemeParams(VegaLiteSchema):
     """
@@ -19971,21 +14281,13 @@ class SchemeParams(VegaLiteSchema):
         color scheme such that color values in the range *[0, 0.2)* are excluded from the
         scheme.
     """
+    _schema = {'$ref': '#/definitions/SchemeParams'}
 
-    _schema = {"$ref": "#/definitions/SchemeParams"}
-
-    def __init__(
-        self,
-        name: Optional[SchemaBase | ColorScheme_T] = Undefined,
-        count: Optional[float] = Undefined,
-        extent: Optional[Sequence[float]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, name: Optional[SchemaBase | ColorScheme_T]=Undefined, count: Optional[float]=Undefined, extent: Optional[Sequence[float]]=Undefined, **kwds):
         super().__init__(name=name, count=count, extent=extent, **kwds)
 
-
 class SecondaryFieldDef(Position2Def):
-    r"""
+    """
     SecondaryFieldDef schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -20038,8 +14340,8 @@ class SecondaryFieldDef(Position2Def):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -20073,33 +14375,10 @@ class SecondaryFieldDef(Position2Def):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
+    _schema = {'$ref': '#/definitions/SecondaryFieldDef'}
 
-    _schema = {"$ref": "#/definitions/SecondaryFieldDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 class SelectionConfig(VegaLiteSchema):
     """
@@ -20124,26 +14403,17 @@ class SelectionConfig(VegaLiteSchema):
         For instance, setting ``point`` to ``{"on": "dblclick"}`` populates point selections
         on double-click by default.
     """
+    _schema = {'$ref': '#/definitions/SelectionConfig'}
 
-    _schema = {"$ref": "#/definitions/SelectionConfig"}
-
-    def __init__(
-        self,
-        interval: Optional[SchemaBase | Map] = Undefined,
-        point: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, interval: Optional[SchemaBase | Map]=Undefined, point: Optional[SchemaBase | Map]=Undefined, **kwds):
         super().__init__(interval=interval, point=point, **kwds)
-
 
 class SelectionInit(VegaLiteSchema):
     """SelectionInit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SelectionInit"}
+    _schema = {'$ref': '#/definitions/SelectionInit'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class DateTime(SelectionInit):
     """
@@ -20184,73 +14454,38 @@ class DateTime(SelectionInit):
     year : float
         Integer value representing the year.
     """
+    _schema = {'$ref': '#/definitions/DateTime'}
 
-    _schema = {"$ref": "#/definitions/DateTime"}
-
-    def __init__(
-        self,
-        date: Optional[float] = Undefined,
-        day: Optional[str | float | SchemaBase] = Undefined,
-        hours: Optional[float] = Undefined,
-        milliseconds: Optional[float] = Undefined,
-        minutes: Optional[float] = Undefined,
-        month: Optional[str | float | SchemaBase] = Undefined,
-        quarter: Optional[float] = Undefined,
-        seconds: Optional[float] = Undefined,
-        utc: Optional[bool] = Undefined,
-        year: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            date=date,
-            day=day,
-            hours=hours,
-            milliseconds=milliseconds,
-            minutes=minutes,
-            month=month,
-            quarter=quarter,
-            seconds=seconds,
-            utc=utc,
-            year=year,
-            **kwds,
-        )
-
+    def __init__(self, date: Optional[float]=Undefined, day: Optional[str | float | SchemaBase]=Undefined, hours: Optional[float]=Undefined, milliseconds: Optional[float]=Undefined, minutes: Optional[float]=Undefined, month: Optional[str | float | SchemaBase]=Undefined, quarter: Optional[float]=Undefined, seconds: Optional[float]=Undefined, utc: Optional[bool]=Undefined, year: Optional[float]=Undefined, **kwds):
+        super().__init__(date=date, day=day, hours=hours, milliseconds=milliseconds, minutes=minutes, month=month, quarter=quarter, seconds=seconds, utc=utc, year=year, **kwds)
 
 class PrimitiveValue(SelectionInit):
     """PrimitiveValue schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/PrimitiveValue"}
+    _schema = {'$ref': '#/definitions/PrimitiveValue'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class SelectionInitInterval(VegaLiteSchema):
     """SelectionInitInterval schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SelectionInitInterval"}
+    _schema = {'$ref': '#/definitions/SelectionInitInterval'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class SelectionInitIntervalMapping(VegaLiteSchema):
     """SelectionInitIntervalMapping schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SelectionInitIntervalMapping"}
+    _schema = {'$ref': '#/definitions/SelectionInitIntervalMapping'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class SelectionInitMapping(VegaLiteSchema):
     """SelectionInitMapping schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SelectionInitMapping"}
+    _schema = {'$ref': '#/definitions/SelectionInitMapping'}
 
     def __init__(self, **kwds):
         super().__init__(**kwds)
-
 
 class SelectionParameter(VegaLiteSchema):
     """
@@ -20294,39 +14529,24 @@ class SelectionParameter(VegaLiteSchema):
         **See also:** `init <https://vega.github.io/vega-lite/docs/value.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/SelectionParameter'}
 
-    _schema = {"$ref": "#/definitions/SelectionParameter"}
-
-    def __init__(
-        self,
-        name: Optional[str | SchemaBase] = Undefined,
-        select: Optional[SchemaBase | Map | SelectionType_T] = Undefined,
-        bind: Optional[SchemaBase | Literal["legend", "scales"] | Map] = Undefined,
-        value: Optional[
-            Temporal | SchemaBase | Sequence[SchemaBase | Map] | Map | PrimitiveValue_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, name: Optional[str | SchemaBase]=Undefined, select: Optional[SchemaBase | Map | SelectionType_T]=Undefined, bind: Optional[SchemaBase | Literal['legend', 'scales'] | Map]=Undefined, value: Optional[Temporal | SchemaBase | Sequence[SchemaBase | Map] | Map | PrimitiveValue_T]=Undefined, **kwds):
         super().__init__(name=name, select=select, bind=bind, value=value, **kwds)
-
 
 class SelectionResolution(VegaLiteSchema):
     """SelectionResolution schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SelectionResolution"}
+    _schema = {'$ref': '#/definitions/SelectionResolution'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class SelectionType(VegaLiteSchema):
     """SelectionType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SelectionType"}
+    _schema = {'$ref': '#/definitions/SelectionType'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class SequenceGenerator(Generator):
     """
@@ -20339,17 +14559,10 @@ class SequenceGenerator(Generator):
     name : str
         Provide a placeholder name and bind data at runtime.
     """
+    _schema = {'$ref': '#/definitions/SequenceGenerator'}
 
-    _schema = {"$ref": "#/definitions/SequenceGenerator"}
-
-    def __init__(
-        self,
-        sequence: Optional[SchemaBase | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, sequence: Optional[SchemaBase | Map]=Undefined, name: Optional[str]=Undefined, **kwds):
         super().__init__(sequence=sequence, name=name, **kwds)
-
 
 class SequenceParams(VegaLiteSchema):
     """
@@ -20370,49 +14583,33 @@ class SequenceParams(VegaLiteSchema):
 
         **Default value:** ``"data"``
     """
+    _schema = {'$ref': '#/definitions/SequenceParams'}
 
-    _schema = {"$ref": "#/definitions/SequenceParams"}
-
-    def __init__(
-        self,
-        start: Optional[float] = Undefined,
-        stop: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, start: Optional[float]=Undefined, stop: Optional[float]=Undefined, step: Optional[float]=Undefined, **kwds):
         super().__init__(start=start, stop=stop, step=step, **kwds)
-
 
 class SequentialMultiHue(ColorScheme):
     """SequentialMultiHue schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SequentialMultiHue"}
+    _schema = {'$ref': '#/definitions/SequentialMultiHue'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class SequentialSingleHue(ColorScheme):
     """SequentialSingleHue schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SequentialSingleHue"}
+    _schema = {'$ref': '#/definitions/SequentialSingleHue'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class ShapeDef(VegaLiteSchema):
     """ShapeDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/ShapeDef"}
+    _schema = {'$ref': '#/definitions/ShapeDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
-class FieldOrDatumDefWithConditionDatumDefstringnull(
-    MarkPropDefstringnullTypeForShape, ShapeDef
-):
+class FieldOrDatumDefWithConditionDatumDefstringnull(MarkPropDefstringnullTypeForShape, ShapeDef):
     """
     FieldOrDatumDefWithConditionDatumDefstringnull schema wrapper.
 
@@ -20518,36 +14715,13 @@ class FieldOrDatumDefWithConditionDatumDefstringnull(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<DatumDef,(string|null)>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<DatumDef,(string|null)>"
-    }
+    def __init__(self, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, condition=condition, datum=datum, title=title, type=type, **kwds)
 
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition,
-            condition=condition,
-            datum=datum,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
-
-class FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull(
-    MarkPropDefstringnullTypeForShape, ShapeDef
-):
-    r"""
+class FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull(MarkPropDefstringnullTypeForShape, ShapeDef):
+    """
     FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull schema wrapper.
 
     Parameters
@@ -20604,8 +14778,8 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -20765,54 +14939,10 @@ class FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef<TypeForShape>,(string|null)>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<MarkPropFieldDef<TypeForShape>,(string|null)>"
-    }
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | TypeForShape_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | TypeForShape_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class SharedEncoding(VegaLiteSchema):
     """
@@ -20915,122 +15045,31 @@ class SharedEncoding(VegaLiteSchema):
     yOffset : dict
 
     """
+    _schema = {'$ref': '#/definitions/SharedEncoding'}
 
-    _schema = {"$ref": "#/definitions/SharedEncoding"}
-
-    def __init__(
-        self,
-        angle: Optional[Map] = Undefined,
-        color: Optional[Map] = Undefined,
-        description: Optional[Map] = Undefined,
-        detail: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        fill: Optional[Map] = Undefined,
-        fillOpacity: Optional[Map] = Undefined,
-        href: Optional[Map] = Undefined,
-        key: Optional[Map] = Undefined,
-        latitude: Optional[Map] = Undefined,
-        latitude2: Optional[Map] = Undefined,
-        longitude: Optional[Map] = Undefined,
-        longitude2: Optional[Map] = Undefined,
-        opacity: Optional[Map] = Undefined,
-        order: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        radius: Optional[Map] = Undefined,
-        radius2: Optional[Map] = Undefined,
-        shape: Optional[Map] = Undefined,
-        size: Optional[Map] = Undefined,
-        stroke: Optional[Map] = Undefined,
-        strokeDash: Optional[Map] = Undefined,
-        strokeOpacity: Optional[Map] = Undefined,
-        strokeWidth: Optional[Map] = Undefined,
-        text: Optional[Map] = Undefined,
-        theta: Optional[Map] = Undefined,
-        theta2: Optional[Map] = Undefined,
-        time: Optional[Map] = Undefined,
-        tooltip: Optional[
-            SchemaBase | Sequence[SchemaBase | Map] | Map | None
-        ] = Undefined,
-        url: Optional[Map] = Undefined,
-        x: Optional[Map] = Undefined,
-        x2: Optional[Map] = Undefined,
-        xError: Optional[Map] = Undefined,
-        xError2: Optional[Map] = Undefined,
-        xOffset: Optional[Map] = Undefined,
-        y: Optional[Map] = Undefined,
-        y2: Optional[Map] = Undefined,
-        yError: Optional[Map] = Undefined,
-        yError2: Optional[Map] = Undefined,
-        yOffset: Optional[Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            angle=angle,
-            color=color,
-            description=description,
-            detail=detail,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            href=href,
-            key=key,
-            latitude=latitude,
-            latitude2=latitude2,
-            longitude=longitude,
-            longitude2=longitude2,
-            opacity=opacity,
-            order=order,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            stroke=stroke,
-            strokeDash=strokeDash,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            time=time,
-            tooltip=tooltip,
-            url=url,
-            x=x,
-            x2=x2,
-            xError=xError,
-            xError2=xError2,
-            xOffset=xOffset,
-            y=y,
-            y2=y2,
-            yError=yError,
-            yError2=yError2,
-            yOffset=yOffset,
-            **kwds,
-        )
-
+    def __init__(self, angle: Optional[Map]=Undefined, color: Optional[Map]=Undefined, description: Optional[Map]=Undefined, detail: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, fill: Optional[Map]=Undefined, fillOpacity: Optional[Map]=Undefined, href: Optional[Map]=Undefined, key: Optional[Map]=Undefined, latitude: Optional[Map]=Undefined, latitude2: Optional[Map]=Undefined, longitude: Optional[Map]=Undefined, longitude2: Optional[Map]=Undefined, opacity: Optional[Map]=Undefined, order: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, radius: Optional[Map]=Undefined, radius2: Optional[Map]=Undefined, shape: Optional[Map]=Undefined, size: Optional[Map]=Undefined, stroke: Optional[Map]=Undefined, strokeDash: Optional[Map]=Undefined, strokeOpacity: Optional[Map]=Undefined, strokeWidth: Optional[Map]=Undefined, text: Optional[Map]=Undefined, theta: Optional[Map]=Undefined, theta2: Optional[Map]=Undefined, time: Optional[Map]=Undefined, tooltip: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map | None]=Undefined, url: Optional[Map]=Undefined, x: Optional[Map]=Undefined, x2: Optional[Map]=Undefined, xError: Optional[Map]=Undefined, xError2: Optional[Map]=Undefined, xOffset: Optional[Map]=Undefined, y: Optional[Map]=Undefined, y2: Optional[Map]=Undefined, yError: Optional[Map]=Undefined, yError2: Optional[Map]=Undefined, yOffset: Optional[Map]=Undefined, **kwds):
+        super().__init__(angle=angle, color=color, description=description, detail=detail, fill=fill, fillOpacity=fillOpacity, href=href, key=key, latitude=latitude, latitude2=latitude2, longitude=longitude, longitude2=longitude2, opacity=opacity, order=order, radius=radius, radius2=radius2, shape=shape, size=size, stroke=stroke, strokeDash=strokeDash, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, text=text, theta=theta, theta2=theta2, time=time, tooltip=tooltip, url=url, x=x, x2=x2, xError=xError, xError2=xError2, xOffset=xOffset, y=y, y2=y2, yError=yError, yError2=yError2, yOffset=yOffset, **kwds)
 
 class SingleDefUnitChannel(VegaLiteSchema):
     """SingleDefUnitChannel schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SingleDefUnitChannel"}
+    _schema = {'$ref': '#/definitions/SingleDefUnitChannel'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class Sort(VegaLiteSchema):
     """Sort schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Sort"}
+    _schema = {'$ref': '#/definitions/Sort'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class AllSortString(Sort):
     """AllSortString schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/AllSortString"}
+    _schema = {'$ref': '#/definitions/AllSortString'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class EncodingSortField(Sort):
     """
@@ -21061,45 +15100,31 @@ class EncodingSortField(Sort):
         The sort order. One of ``"ascending"`` (default), ``"descending"``, or ``null`` (do
         not sort).
     """
+    _schema = {'$ref': '#/definitions/EncodingSortField'}
 
-    _schema = {"$ref": "#/definitions/EncodingSortField"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined, **kwds):
         super().__init__(field=field, op=op, order=order, **kwds)
-
 
 class SortArray(Sort):
     """SortArray schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SortArray"}
+    _schema = {'$ref': '#/definitions/SortArray'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class SortByChannel(AllSortString):
     """SortByChannel schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SortByChannel"}
+    _schema = {'$ref': '#/definitions/SortByChannel'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class SortByChannelDesc(AllSortString):
     """SortByChannelDesc schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SortByChannelDesc"}
+    _schema = {'$ref': '#/definitions/SortByChannelDesc'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class SortByEncoding(Sort):
     """
@@ -21115,17 +15140,10 @@ class SortByEncoding(Sort):
         The sort order. One of ``"ascending"`` (default), ``"descending"``, or ``null`` (do
         not sort).
     """
+    _schema = {'$ref': '#/definitions/SortByEncoding'}
 
-    _schema = {"$ref": "#/definitions/SortByEncoding"}
-
-    def __init__(
-        self,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined, **kwds):
         super().__init__(encoding=encoding, order=order, **kwds)
-
 
 class SortField(VegaLiteSchema):
     """
@@ -21141,26 +15159,17 @@ class SortField(VegaLiteSchema):
         Whether to sort the field in ascending or descending order. One of ``"ascending"``
         (default), ``"descending"``, or ``null`` (do not sort).
     """
+    _schema = {'$ref': '#/definitions/SortField'}
 
-    _schema = {"$ref": "#/definitions/SortField"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined, **kwds):
         super().__init__(field=field, order=order, **kwds)
-
 
 class SortOrder(AllSortString):
     """SortOrder schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SortOrder"}
+    _schema = {'$ref': '#/definitions/SortOrder'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Spec(VegaLiteSchema):
     """
@@ -21168,12 +15177,10 @@ class Spec(VegaLiteSchema):
 
     Any specification in Vega-Lite.
     """
-
-    _schema = {"$ref": "#/definitions/Spec"}
+    _schema = {'$ref': '#/definitions/Spec'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class ConcatSpecGenericSpec(Spec, NonNormalizedSpec):
     """
@@ -21259,41 +15266,10 @@ class ConcatSpecGenericSpec(Spec, NonNormalizedSpec):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/ConcatSpec<GenericSpec>'}
 
-    _schema = {"$ref": "#/definitions/ConcatSpec<GenericSpec>"}
-
-    def __init__(
-        self,
-        concat: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            concat=concat,
-            align=align,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            data=data,
-            description=description,
-            name=name,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
+    def __init__(self, concat: Optional[Sequence[SchemaBase | Map]]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(concat=concat, align=align, bounds=bounds, center=center, columns=columns, data=data, description=description, name=name, resolve=resolve, spacing=spacing, title=title, transform=transform, **kwds)
 
 class FacetSpec(Spec, NonNormalizedSpec):
     """
@@ -21385,43 +15361,10 @@ class FacetSpec(Spec, NonNormalizedSpec):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/FacetSpec'}
 
-    _schema = {"$ref": "#/definitions/FacetSpec"}
-
-    def __init__(
-        self,
-        facet: Optional[SchemaBase | Map] = Undefined,
-        spec: Optional[SchemaBase | Map] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            facet=facet,
-            spec=spec,
-            align=align,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            data=data,
-            description=description,
-            name=name,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
+    def __init__(self, facet: Optional[SchemaBase | Map]=Undefined, spec: Optional[SchemaBase | Map]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(facet=facet, spec=spec, align=align, bounds=bounds, center=center, columns=columns, data=data, description=description, name=name, resolve=resolve, spacing=spacing, title=title, transform=transform, **kwds)
 
 class FacetedUnitSpec(Spec, NonNormalizedSpec):
     """
@@ -21545,51 +15488,10 @@ class FacetedUnitSpec(Spec, NonNormalizedSpec):
         **See also:** `width <https://vega.github.io/vega-lite/docs/size.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FacetedUnitSpec'}
 
-    _schema = {"$ref": "#/definitions/FacetedUnitSpec"}
-
-    def __init__(
-        self,
-        mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        encoding: Optional[SchemaBase | Map] = Undefined,
-        height: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        view: Optional[SchemaBase | Map] = Undefined,
-        width: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            mark=mark,
-            align=align,
-            bounds=bounds,
-            center=center,
-            data=data,
-            description=description,
-            encoding=encoding,
-            height=height,
-            name=name,
-            params=params,
-            projection=projection,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            view=view,
-            width=width,
-            **kwds,
-        )
-
+    def __init__(self, mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, encoding: Optional[SchemaBase | Map]=Undefined, height: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, name: Optional[str]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, view: Optional[SchemaBase | Map]=Undefined, width: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, **kwds):
+        super().__init__(mark=mark, align=align, bounds=bounds, center=center, data=data, description=description, encoding=encoding, height=height, name=name, params=params, projection=projection, resolve=resolve, spacing=spacing, title=title, transform=transform, view=view, width=width, **kwds)
 
 class HConcatSpecGenericSpec(Spec, NonNormalizedSpec):
     """
@@ -21635,37 +15537,10 @@ class HConcatSpecGenericSpec(Spec, NonNormalizedSpec):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/HConcatSpec<GenericSpec>'}
 
-    _schema = {"$ref": "#/definitions/HConcatSpec<GenericSpec>"}
-
-    def __init__(
-        self,
-        hconcat: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            hconcat=hconcat,
-            bounds=bounds,
-            center=center,
-            data=data,
-            description=description,
-            name=name,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
+    def __init__(self, hconcat: Optional[Sequence[SchemaBase | Map]]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(hconcat=hconcat, bounds=bounds, center=center, data=data, description=description, name=name, resolve=resolve, spacing=spacing, title=title, transform=transform, **kwds)
 
 class LayerSpec(Spec, NonNormalizedSpec):
     """
@@ -21745,50 +15620,17 @@ class LayerSpec(Spec, NonNormalizedSpec):
         **See also:** `width <https://vega.github.io/vega-lite/docs/size.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/LayerSpec'}
 
-    _schema = {"$ref": "#/definitions/LayerSpec"}
-
-    def __init__(
-        self,
-        layer: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        encoding: Optional[SchemaBase | Map] = Undefined,
-        height: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        view: Optional[SchemaBase | Map] = Undefined,
-        width: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            layer=layer,
-            data=data,
-            description=description,
-            encoding=encoding,
-            height=height,
-            name=name,
-            projection=projection,
-            resolve=resolve,
-            title=title,
-            transform=transform,
-            view=view,
-            width=width,
-            **kwds,
-        )
-
+    def __init__(self, layer: Optional[Sequence[SchemaBase | Map]]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, encoding: Optional[SchemaBase | Map]=Undefined, height: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, name: Optional[str]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, view: Optional[SchemaBase | Map]=Undefined, width: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, **kwds):
+        super().__init__(layer=layer, data=data, description=description, encoding=encoding, height=height, name=name, projection=projection, resolve=resolve, title=title, transform=transform, view=view, width=width, **kwds)
 
 class RepeatSpec(Spec, NonNormalizedSpec):
     """RepeatSpec schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/RepeatSpec"}
+    _schema = {'$ref': '#/definitions/RepeatSpec'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class LayerRepeatSpec(RepeatSpec):
     """
@@ -21880,43 +15722,10 @@ class LayerRepeatSpec(RepeatSpec):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/LayerRepeatSpec'}
 
-    _schema = {"$ref": "#/definitions/LayerRepeatSpec"}
-
-    def __init__(
-        self,
-        repeat: Optional[SchemaBase | Map] = Undefined,
-        spec: Optional[SchemaBase | Map] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            repeat=repeat,
-            spec=spec,
-            align=align,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            data=data,
-            description=description,
-            name=name,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
+    def __init__(self, repeat: Optional[SchemaBase | Map]=Undefined, spec: Optional[SchemaBase | Map]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(repeat=repeat, spec=spec, align=align, bounds=bounds, center=center, columns=columns, data=data, description=description, name=name, resolve=resolve, spacing=spacing, title=title, transform=transform, **kwds)
 
 class NonLayerRepeatSpec(RepeatSpec):
     """
@@ -22010,43 +15819,10 @@ class NonLayerRepeatSpec(RepeatSpec):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/NonLayerRepeatSpec'}
 
-    _schema = {"$ref": "#/definitions/NonLayerRepeatSpec"}
-
-    def __init__(
-        self,
-        repeat: Optional[SchemaBase | Sequence[str] | Map] = Undefined,
-        spec: Optional[SchemaBase | Map] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            repeat=repeat,
-            spec=spec,
-            align=align,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            data=data,
-            description=description,
-            name=name,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
+    def __init__(self, repeat: Optional[SchemaBase | Sequence[str] | Map]=Undefined, spec: Optional[SchemaBase | Map]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(repeat=repeat, spec=spec, align=align, bounds=bounds, center=center, columns=columns, data=data, description=description, name=name, resolve=resolve, spacing=spacing, title=title, transform=transform, **kwds)
 
 class SphereGenerator(Generator):
     """
@@ -22059,35 +15835,24 @@ class SphereGenerator(Generator):
     name : str
         Provide a placeholder name and bind data at runtime.
     """
+    _schema = {'$ref': '#/definitions/SphereGenerator'}
 
-    _schema = {"$ref": "#/definitions/SphereGenerator"}
-
-    def __init__(
-        self,
-        sphere: Optional[Literal[True] | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, sphere: Optional[Literal[True] | Map]=Undefined, name: Optional[str]=Undefined, **kwds):
         super().__init__(sphere=sphere, name=name, **kwds)
-
 
 class StackOffset(VegaLiteSchema):
     """StackOffset schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/StackOffset"}
+    _schema = {'$ref': '#/definitions/StackOffset'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class StandardType(VegaLiteSchema):
     """StandardType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/StandardType"}
+    _schema = {'$ref': '#/definitions/StandardType'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Step(VegaLiteSchema):
     """
@@ -22101,30 +15866,24 @@ class Step(VegaLiteSchema):
         Whether to apply the step to position scale or offset scale when there are both
         ``x`` and ``xOffset`` or both ``y`` and ``yOffset`` encodings.
     """
+    _schema = {'$ref': '#/definitions/Step'}
 
-    _schema = {"$ref": "#/definitions/Step"}
-
-    def __init__(self, step: Optional[float] = Undefined, **kwds):
+    def __init__(self, step: Optional[float]=Undefined, **kwds):
         super().__init__(step=step, **kwds)
-
 
 class StepFor(VegaLiteSchema):
     """StepFor schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/StepFor"}
+    _schema = {'$ref': '#/definitions/StepFor'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class Stream(VegaLiteSchema):
     """Stream schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Stream"}
+    _schema = {'$ref': '#/definitions/Stream'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class DerivedStream(Stream):
     """
@@ -22149,42 +15908,17 @@ class DerivedStream(Stream):
     throttle : float
 
     """
+    _schema = {'$ref': '#/definitions/DerivedStream'}
 
-    _schema = {"$ref": "#/definitions/DerivedStream"}
-
-    def __init__(
-        self,
-        stream: Optional[SchemaBase | Map] = Undefined,
-        between: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        consume: Optional[bool] = Undefined,
-        debounce: Optional[float] = Undefined,
-        filter: Optional[str | SchemaBase | Sequence[str | SchemaBase]] = Undefined,
-        markname: Optional[str] = Undefined,
-        marktype: Optional[SchemaBase | MarkType_T] = Undefined,
-        throttle: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            stream=stream,
-            between=between,
-            consume=consume,
-            debounce=debounce,
-            filter=filter,
-            markname=markname,
-            marktype=marktype,
-            throttle=throttle,
-            **kwds,
-        )
-
+    def __init__(self, stream: Optional[SchemaBase | Map]=Undefined, between: Optional[Sequence[SchemaBase | Map]]=Undefined, consume: Optional[bool]=Undefined, debounce: Optional[float]=Undefined, filter: Optional[str | SchemaBase | Sequence[str | SchemaBase]]=Undefined, markname: Optional[str]=Undefined, marktype: Optional[SchemaBase | MarkType_T]=Undefined, throttle: Optional[float]=Undefined, **kwds):
+        super().__init__(stream=stream, between=between, consume=consume, debounce=debounce, filter=filter, markname=markname, marktype=marktype, throttle=throttle, **kwds)
 
 class EventStream(Stream):
     """EventStream schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/EventStream"}
+    _schema = {'$ref': '#/definitions/EventStream'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class MergedStream(Stream):
     """
@@ -22209,36 +15943,13 @@ class MergedStream(Stream):
     throttle : float
 
     """
+    _schema = {'$ref': '#/definitions/MergedStream'}
 
-    _schema = {"$ref": "#/definitions/MergedStream"}
-
-    def __init__(
-        self,
-        merge: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        between: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        consume: Optional[bool] = Undefined,
-        debounce: Optional[float] = Undefined,
-        filter: Optional[str | SchemaBase | Sequence[str | SchemaBase]] = Undefined,
-        markname: Optional[str] = Undefined,
-        marktype: Optional[SchemaBase | MarkType_T] = Undefined,
-        throttle: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            merge=merge,
-            between=between,
-            consume=consume,
-            debounce=debounce,
-            filter=filter,
-            markname=markname,
-            marktype=marktype,
-            throttle=throttle,
-            **kwds,
-        )
-
+    def __init__(self, merge: Optional[Sequence[SchemaBase | Map]]=Undefined, between: Optional[Sequence[SchemaBase | Map]]=Undefined, consume: Optional[bool]=Undefined, debounce: Optional[float]=Undefined, filter: Optional[str | SchemaBase | Sequence[str | SchemaBase]]=Undefined, markname: Optional[str]=Undefined, marktype: Optional[SchemaBase | MarkType_T]=Undefined, throttle: Optional[float]=Undefined, **kwds):
+        super().__init__(merge=merge, between=between, consume=consume, debounce=debounce, filter=filter, markname=markname, marktype=marktype, throttle=throttle, **kwds)
 
 class StringFieldDef(VegaLiteSchema):
-    r"""
+    """
     StringFieldDef schema wrapper.
 
     Parameters
@@ -22286,8 +15997,8 @@ class StringFieldDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -22424,40 +16135,13 @@ class StringFieldDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/StringFieldDef'}
 
-    _schema = {"$ref": "#/definitions/StringFieldDef"}
-
-    def __init__(
-        self,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class StringFieldDefWithCondition(VegaLiteSchema):
-    r"""
+    """
     StringFieldDefWithCondition schema wrapper.
 
     Parameters
@@ -22514,8 +16198,8 @@ class StringFieldDefWithCondition(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -22652,41 +16336,10 @@ class StringFieldDefWithCondition(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/StringFieldDefWithCondition'}
 
-    _schema = {"$ref": "#/definitions/StringFieldDefWithCondition"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class StringValueDefWithCondition(VegaLiteSchema):
     """
@@ -22701,35 +16354,24 @@ class StringValueDefWithCondition(VegaLiteSchema):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/StringValueDefWithCondition'}
 
-    _schema = {"$ref": "#/definitions/StringValueDefWithCondition"}
-
-    def __init__(
-        self,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, **kwds):
         super().__init__(condition=condition, value=value, **kwds)
-
 
 class StrokeCap(VegaLiteSchema):
     """StrokeCap schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/StrokeCap"}
+    _schema = {'$ref': '#/definitions/StrokeCap'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class StrokeJoin(VegaLiteSchema):
     """StrokeJoin schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/StrokeJoin"}
+    _schema = {'$ref': '#/definitions/StrokeJoin'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class StyleConfigIndex(VegaLiteSchema):
     """
@@ -22776,92 +16418,45 @@ class StyleConfigIndex(VegaLiteSchema):
     guide-title : dict, :class:`MarkConfig`
         Default style for axis, legend, and header titles.
     """
+    _schema = {'$ref': '#/definitions/StyleConfigIndex'}
 
-    _schema = {"$ref": "#/definitions/StyleConfigIndex"}
-
-    def __init__(
-        self,
-        arc: Optional[SchemaBase | Map] = Undefined,
-        area: Optional[SchemaBase | Map] = Undefined,
-        bar: Optional[SchemaBase | Map] = Undefined,
-        circle: Optional[SchemaBase | Map] = Undefined,
-        geoshape: Optional[SchemaBase | Map] = Undefined,
-        image: Optional[SchemaBase | Map] = Undefined,
-        line: Optional[SchemaBase | Map] = Undefined,
-        mark: Optional[SchemaBase | Map] = Undefined,
-        point: Optional[SchemaBase | Map] = Undefined,
-        rect: Optional[SchemaBase | Map] = Undefined,
-        rule: Optional[SchemaBase | Map] = Undefined,
-        square: Optional[SchemaBase | Map] = Undefined,
-        text: Optional[SchemaBase | Map] = Undefined,
-        tick: Optional[SchemaBase | Map] = Undefined,
-        trail: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            arc=arc,
-            area=area,
-            bar=bar,
-            circle=circle,
-            geoshape=geoshape,
-            image=image,
-            line=line,
-            mark=mark,
-            point=point,
-            rect=rect,
-            rule=rule,
-            square=square,
-            text=text,
-            tick=tick,
-            trail=trail,
-            **kwds,
-        )
-
+    def __init__(self, arc: Optional[SchemaBase | Map]=Undefined, area: Optional[SchemaBase | Map]=Undefined, bar: Optional[SchemaBase | Map]=Undefined, circle: Optional[SchemaBase | Map]=Undefined, geoshape: Optional[SchemaBase | Map]=Undefined, image: Optional[SchemaBase | Map]=Undefined, line: Optional[SchemaBase | Map]=Undefined, mark: Optional[SchemaBase | Map]=Undefined, point: Optional[SchemaBase | Map]=Undefined, rect: Optional[SchemaBase | Map]=Undefined, rule: Optional[SchemaBase | Map]=Undefined, square: Optional[SchemaBase | Map]=Undefined, text: Optional[SchemaBase | Map]=Undefined, tick: Optional[SchemaBase | Map]=Undefined, trail: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(arc=arc, area=area, bar=bar, circle=circle, geoshape=geoshape, image=image, line=line, mark=mark, point=point, rect=rect, rule=rule, square=square, text=text, tick=tick, trail=trail, **kwds)
 
 class SymbolShape(VegaLiteSchema):
     """SymbolShape schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SymbolShape"}
+    _schema = {'$ref': '#/definitions/SymbolShape'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Text(VegaLiteSchema):
     """Text schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Text"}
+    _schema = {'$ref': '#/definitions/Text'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class TextBaseline(VegaLiteSchema):
     """TextBaseline schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TextBaseline"}
+    _schema = {'$ref': '#/definitions/TextBaseline'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class Baseline(TextBaseline):
     """Baseline schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Baseline"}
+    _schema = {'$ref': '#/definitions/Baseline'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class TextDef(VegaLiteSchema):
     """TextDef schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TextDef"}
+    _schema = {'$ref': '#/definitions/TextDef'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class FieldOrDatumDefWithConditionStringDatumDefText(TextDef):
     """
@@ -23006,38 +16601,13 @@ class FieldOrDatumDefWithConditionStringDatumDefText(TextDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<StringDatumDef,Text>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<StringDatumDef,Text>"
-    }
-
-    def __init__(
-        self,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            bandPosition=bandPosition,
-            condition=condition,
-            datum=datum,
-            format=format,
-            formatType=formatType,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(bandPosition=bandPosition, condition=condition, datum=datum, format=format, formatType=formatType, title=title, type=type, **kwds)
 
 class FieldOrDatumDefWithConditionStringFieldDefText(TextDef):
-    r"""
+    """
     FieldOrDatumDefWithConditionStringFieldDefText schema wrapper.
 
     Parameters
@@ -23094,8 +16664,8 @@ class FieldOrDatumDefWithConditionStringFieldDefText(TextDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -23232,52 +16802,17 @@ class FieldOrDatumDefWithConditionStringFieldDefText(TextDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/FieldOrDatumDefWithCondition<StringFieldDef,Text>'}
 
-    _schema = {
-        "$ref": "#/definitions/FieldOrDatumDefWithCondition<StringFieldDef,Text>"
-    }
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class TextDirection(VegaLiteSchema):
     """TextDirection schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TextDirection"}
+    _schema = {'$ref': '#/definitions/TextDirection'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class TickConfig(AnyMarkConfig):
     """
@@ -23679,203 +17214,20 @@ class TickConfig(AnyMarkConfig):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
+    _schema = {'$ref': '#/definitions/TickConfig'}
 
-    _schema = {"$ref": "#/definitions/TickConfig"}
-
-    def __init__(
-        self,
-        align: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        ariaRole: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        aspect: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandSize: Optional[float] = Undefined,
-        baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T] = Undefined,
-        binSpacing: Optional[float] = Undefined,
-        blend: Optional[Parameter | SchemaBase | Map | Blend_T] = Undefined,
-        color: Optional[str | Parameter | SchemaBase | Map | ColorName_T] = Undefined,
-        continuousBandSize: Optional[float] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusBottomLeft: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusBottomRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadiusTopRight: Optional[
-            float | Parameter | SchemaBase | Map
-        ] = Undefined,
-        cursor: Optional[Parameter | SchemaBase | Map | Cursor_T] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        dir: Optional[Parameter | SchemaBase | Map | TextDirection_T] = Undefined,
-        discreteBandSize: Optional[float | SchemaBase | Map] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ellipsis: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        endAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        filled: Optional[bool] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        height: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        href: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        innerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T] = Undefined,
-        invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineBreak: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minBandSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        order: Optional[bool | None] = Undefined,
-        orient: Optional[SchemaBase | Orientation_T] = Undefined,
-        outerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        padAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        radius2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        shape: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        size: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        smooth: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        startAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tension: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        theta: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        theta2: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        thickness: Optional[float] = Undefined,
-        time: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        timeUnitBandPosition: Optional[float] = Undefined,
-        timeUnitBandSize: Optional[float] = Undefined,
-        tooltip: Optional[
-            str | bool | float | Parameter | SchemaBase | Map | None
-        ] = Undefined,
-        url: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        width: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        x: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        x2: Optional[
-            float | Parameter | SchemaBase | Literal["width"] | Map
-        ] = Undefined,
-        y: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        y2: Optional[
-            float | Parameter | SchemaBase | Literal["height"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            angle=angle,
-            aria=aria,
-            ariaRole=ariaRole,
-            ariaRoleDescription=ariaRoleDescription,
-            aspect=aspect,
-            bandSize=bandSize,
-            baseline=baseline,
-            binSpacing=binSpacing,
-            blend=blend,
-            color=color,
-            continuousBandSize=continuousBandSize,
-            cornerRadius=cornerRadius,
-            cornerRadiusBottomLeft=cornerRadiusBottomLeft,
-            cornerRadiusBottomRight=cornerRadiusBottomRight,
-            cornerRadiusTopLeft=cornerRadiusTopLeft,
-            cornerRadiusTopRight=cornerRadiusTopRight,
-            cursor=cursor,
-            description=description,
-            dir=dir,
-            discreteBandSize=discreteBandSize,
-            dx=dx,
-            dy=dy,
-            ellipsis=ellipsis,
-            endAngle=endAngle,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            filled=filled,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            height=height,
-            href=href,
-            innerRadius=innerRadius,
-            interpolate=interpolate,
-            invalid=invalid,
-            limit=limit,
-            lineBreak=lineBreak,
-            lineHeight=lineHeight,
-            minBandSize=minBandSize,
-            opacity=opacity,
-            order=order,
-            orient=orient,
-            outerRadius=outerRadius,
-            padAngle=padAngle,
-            radius=radius,
-            radius2=radius2,
-            shape=shape,
-            size=size,
-            smooth=smooth,
-            startAngle=startAngle,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOffset=strokeOffset,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            tension=tension,
-            text=text,
-            theta=theta,
-            theta2=theta2,
-            thickness=thickness,
-            time=time,
-            timeUnitBandPosition=timeUnitBandPosition,
-            timeUnitBandSize=timeUnitBandSize,
-            tooltip=tooltip,
-            url=url,
-            width=width,
-            x=x,
-            x2=x2,
-            y=y,
-            y2=y2,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, ariaRole: Optional[str | Parameter | SchemaBase | Map]=Undefined, ariaRoleDescription: Optional[str | Parameter | SchemaBase | Map]=Undefined, aspect: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandSize: Optional[float]=Undefined, baseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, binSpacing: Optional[float]=Undefined, blend: Optional[Parameter | SchemaBase | Map | Blend_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, continuousBandSize: Optional[float]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusBottomRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopLeft: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadiusTopRight: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[Parameter | SchemaBase | Map | Cursor_T]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, dir: Optional[Parameter | SchemaBase | Map | TextDirection_T]=Undefined, discreteBandSize: Optional[float | SchemaBase | Map]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, ellipsis: Optional[str | Parameter | SchemaBase | Map]=Undefined, endAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, filled: Optional[bool]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, height: Optional[float | Parameter | SchemaBase | Map]=Undefined, href: Optional[str | Parameter | SchemaBase | Map]=Undefined, innerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | Interpolate_T]=Undefined, invalid: Optional[SchemaBase | MarkInvalidDataMode_T | None]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineBreak: Optional[str | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, minBandSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, order: Optional[bool | None]=Undefined, orient: Optional[SchemaBase | Orientation_T]=Undefined, outerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, padAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius: Optional[float | Parameter | SchemaBase | Map]=Undefined, radius2: Optional[float | Parameter | SchemaBase | Map]=Undefined, shape: Optional[str | Parameter | SchemaBase | Map]=Undefined, size: Optional[float | Parameter | SchemaBase | Map]=Undefined, smooth: Optional[bool | Parameter | SchemaBase | Map]=Undefined, startAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, tension: Optional[float | Parameter | SchemaBase | Map]=Undefined, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, theta: Optional[float | Parameter | SchemaBase | Map]=Undefined, theta2: Optional[float | Parameter | SchemaBase | Map]=Undefined, thickness: Optional[float]=Undefined, time: Optional[float | Parameter | SchemaBase | Map]=Undefined, timeUnitBandPosition: Optional[float]=Undefined, timeUnitBandSize: Optional[float]=Undefined, tooltip: Optional[str | bool | float | Parameter | SchemaBase | Map | None]=Undefined, url: Optional[str | Parameter | SchemaBase | Map]=Undefined, width: Optional[float | Parameter | SchemaBase | Map]=Undefined, x: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, x2: Optional[float | Parameter | SchemaBase | Literal['width'] | Map]=Undefined, y: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, y2: Optional[float | Parameter | SchemaBase | Literal['height'] | Map]=Undefined, **kwds):
+        super().__init__(align=align, angle=angle, aria=aria, ariaRole=ariaRole, ariaRoleDescription=ariaRoleDescription, aspect=aspect, bandSize=bandSize, baseline=baseline, binSpacing=binSpacing, blend=blend, color=color, continuousBandSize=continuousBandSize, cornerRadius=cornerRadius, cornerRadiusBottomLeft=cornerRadiusBottomLeft, cornerRadiusBottomRight=cornerRadiusBottomRight, cornerRadiusTopLeft=cornerRadiusTopLeft, cornerRadiusTopRight=cornerRadiusTopRight, cursor=cursor, description=description, dir=dir, discreteBandSize=discreteBandSize, dx=dx, dy=dy, ellipsis=ellipsis, endAngle=endAngle, fill=fill, fillOpacity=fillOpacity, filled=filled, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, height=height, href=href, innerRadius=innerRadius, interpolate=interpolate, invalid=invalid, limit=limit, lineBreak=lineBreak, lineHeight=lineHeight, minBandSize=minBandSize, opacity=opacity, order=order, orient=orient, outerRadius=outerRadius, padAngle=padAngle, radius=radius, radius2=radius2, shape=shape, size=size, smooth=smooth, startAngle=startAngle, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOffset=strokeOffset, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, tension=tension, text=text, theta=theta, theta2=theta2, thickness=thickness, time=time, timeUnitBandPosition=timeUnitBandPosition, timeUnitBandSize=timeUnitBandSize, tooltip=tooltip, url=url, width=width, x=x, x2=x2, y=y, y2=y2, **kwds)
 
 class TickCount(VegaLiteSchema):
     """TickCount schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TickCount"}
+    _schema = {'$ref': '#/definitions/TickCount'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class TimeDef(VegaLiteSchema):
-    r"""
+    """
     TimeDef schema wrapper.
 
     Parameters
@@ -23925,8 +17277,8 @@ class TimeDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -24079,53 +17431,13 @@ class TimeDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/TimeDef'}
 
-    _schema = {"$ref": "#/definitions/TimeDef"}
-
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        rescale: Optional[bool] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            rescale=rescale,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, rescale: Optional[bool]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, rescale=rescale, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class TimeFieldDef(VegaLiteSchema):
-    r"""
+    """
     TimeFieldDef schema wrapper.
 
     Parameters
@@ -24173,8 +17485,8 @@ class TimeFieldDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -24327,48 +17639,10 @@ class TimeFieldDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/TimeFieldDef'}
 
-    _schema = {"$ref": "#/definitions/TimeFieldDef"}
-
-    def __init__(
-        self,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        rescale: Optional[bool] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            rescale=rescale,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, rescale: Optional[bool]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, rescale=rescale, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class TimeFormatSpecifier(Format):
     """
@@ -24397,46 +17671,17 @@ class TimeFormatSpecifier(Format):
     year : str
 
     """
+    _schema = {'$ref': '#/definitions/TimeFormatSpecifier'}
 
-    _schema = {"$ref": "#/definitions/TimeFormatSpecifier"}
-
-    def __init__(
-        self,
-        date: Optional[str] = Undefined,
-        day: Optional[str] = Undefined,
-        hours: Optional[str] = Undefined,
-        milliseconds: Optional[str] = Undefined,
-        minutes: Optional[str] = Undefined,
-        month: Optional[str] = Undefined,
-        quarter: Optional[str] = Undefined,
-        seconds: Optional[str] = Undefined,
-        week: Optional[str] = Undefined,
-        year: Optional[str] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            date=date,
-            day=day,
-            hours=hours,
-            milliseconds=milliseconds,
-            minutes=minutes,
-            month=month,
-            quarter=quarter,
-            seconds=seconds,
-            week=week,
-            year=year,
-            **kwds,
-        )
-
+    def __init__(self, date: Optional[str]=Undefined, day: Optional[str]=Undefined, hours: Optional[str]=Undefined, milliseconds: Optional[str]=Undefined, minutes: Optional[str]=Undefined, month: Optional[str]=Undefined, quarter: Optional[str]=Undefined, seconds: Optional[str]=Undefined, week: Optional[str]=Undefined, year: Optional[str]=Undefined, **kwds):
+        super().__init__(date=date, day=day, hours=hours, milliseconds=milliseconds, minutes=minutes, month=month, quarter=quarter, seconds=seconds, week=week, year=year, **kwds)
 
 class TimeInterval(TickCount):
     """TimeInterval schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TimeInterval"}
+    _schema = {'$ref': '#/definitions/TimeInterval'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class TimeIntervalStep(TickCount):
     """
@@ -24449,17 +17694,10 @@ class TimeIntervalStep(TickCount):
     step : float
 
     """
+    _schema = {'$ref': '#/definitions/TimeIntervalStep'}
 
-    _schema = {"$ref": "#/definitions/TimeIntervalStep"}
-
-    def __init__(
-        self,
-        interval: Optional[SchemaBase | TimeInterval_T] = Undefined,
-        step: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, interval: Optional[SchemaBase | TimeInterval_T]=Undefined, step: Optional[float]=Undefined, **kwds):
         super().__init__(interval=interval, step=step, **kwds)
-
 
 class TimeLocale(VegaLiteSchema):
     """
@@ -24486,78 +17724,45 @@ class TimeLocale(VegaLiteSchema):
     time : str
         The time (%X) format specifier (e.g., "%H:%M:%S").
     """
+    _schema = {'$ref': '#/definitions/TimeLocale'}
 
-    _schema = {"$ref": "#/definitions/TimeLocale"}
-
-    def __init__(
-        self,
-        date: Optional[str] = Undefined,
-        dateTime: Optional[str] = Undefined,
-        days: Optional[SchemaBase | Sequence[str]] = Undefined,
-        months: Optional[SchemaBase | Sequence[str]] = Undefined,
-        periods: Optional[SchemaBase | Sequence[str]] = Undefined,
-        shortDays: Optional[SchemaBase | Sequence[str]] = Undefined,
-        shortMonths: Optional[SchemaBase | Sequence[str]] = Undefined,
-        time: Optional[str] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            date=date,
-            dateTime=dateTime,
-            days=days,
-            months=months,
-            periods=periods,
-            shortDays=shortDays,
-            shortMonths=shortMonths,
-            time=time,
-            **kwds,
-        )
-
+    def __init__(self, date: Optional[str]=Undefined, dateTime: Optional[str]=Undefined, days: Optional[SchemaBase | Sequence[str]]=Undefined, months: Optional[SchemaBase | Sequence[str]]=Undefined, periods: Optional[SchemaBase | Sequence[str]]=Undefined, shortDays: Optional[SchemaBase | Sequence[str]]=Undefined, shortMonths: Optional[SchemaBase | Sequence[str]]=Undefined, time: Optional[str]=Undefined, **kwds):
+        super().__init__(date=date, dateTime=dateTime, days=days, months=months, periods=periods, shortDays=shortDays, shortMonths=shortMonths, time=time, **kwds)
 
 class TimeUnit(VegaLiteSchema):
     """TimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TimeUnit"}
+    _schema = {'$ref': '#/definitions/TimeUnit'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class MultiTimeUnit(TimeUnit):
     """MultiTimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/MultiTimeUnit"}
+    _schema = {'$ref': '#/definitions/MultiTimeUnit'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class LocalMultiTimeUnit(MultiTimeUnit):
     """LocalMultiTimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/LocalMultiTimeUnit"}
+    _schema = {'$ref': '#/definitions/LocalMultiTimeUnit'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class SingleTimeUnit(TimeUnit):
     """SingleTimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/SingleTimeUnit"}
+    _schema = {'$ref': '#/definitions/SingleTimeUnit'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class LocalSingleTimeUnit(SingleTimeUnit):
     """LocalSingleTimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/LocalSingleTimeUnit"}
+    _schema = {'$ref': '#/definitions/LocalSingleTimeUnit'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class TimeUnitParams(VegaLiteSchema):
     """
@@ -24581,22 +17786,10 @@ class TimeUnitParams(VegaLiteSchema):
     utc : bool
         True to use UTC timezone. Equivalent to using a ``utc`` prefixed ``TimeUnit``.
     """
+    _schema = {'$ref': '#/definitions/TimeUnitParams'}
 
-    _schema = {"$ref": "#/definitions/TimeUnitParams"}
-
-    def __init__(
-        self,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            binned=binned, maxbins=maxbins, step=step, unit=unit, utc=utc, **kwds
-        )
-
+    def __init__(self, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined, **kwds):
+        super().__init__(binned=binned, maxbins=maxbins, step=step, unit=unit, utc=utc, **kwds)
 
 class TimeUnitTransformParams(VegaLiteSchema):
     """
@@ -24613,28 +17806,17 @@ class TimeUnitTransformParams(VegaLiteSchema):
     utc : bool
         True to use UTC timezone. Equivalent to using a ``utc`` prefixed ``TimeUnit``.
     """
+    _schema = {'$ref': '#/definitions/TimeUnitTransformParams'}
 
-    _schema = {"$ref": "#/definitions/TimeUnitTransformParams"}
-
-    def __init__(
-        self,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined, **kwds):
         super().__init__(maxbins=maxbins, step=step, unit=unit, utc=utc, **kwds)
-
 
 class TitleAnchor(VegaLiteSchema):
     """TitleAnchor schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TitleAnchor"}
+    _schema = {'$ref': '#/definitions/TitleAnchor'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class TitleConfig(VegaLiteSchema):
     """
@@ -24716,91 +17898,24 @@ class TitleConfig(VegaLiteSchema):
 
         **Default value:** ``0``.
     """
+    _schema = {'$ref': '#/definitions/TitleConfig'}
 
-    _schema = {"$ref": "#/definitions/TitleConfig"}
-
-    def __init__(
-        self,
-        align: Optional[SchemaBase | Align_T] = Undefined,
-        anchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[SchemaBase | TextBaseline_T] = Undefined,
-        color: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        frame: Optional[str | Parameter | SchemaBase | Map | TitleFrame_T] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | TitleOrient_T] = Undefined,
-        subtitleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        subtitleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        subtitleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        subtitlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        zindex: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            align=align,
-            anchor=anchor,
-            angle=angle,
-            aria=aria,
-            baseline=baseline,
-            color=color,
-            dx=dx,
-            dy=dy,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            frame=frame,
-            limit=limit,
-            lineHeight=lineHeight,
-            offset=offset,
-            orient=orient,
-            subtitleColor=subtitleColor,
-            subtitleFont=subtitleFont,
-            subtitleFontSize=subtitleFontSize,
-            subtitleFontStyle=subtitleFontStyle,
-            subtitleFontWeight=subtitleFontWeight,
-            subtitleLineHeight=subtitleLineHeight,
-            subtitlePadding=subtitlePadding,
-            zindex=zindex,
-            **kwds,
-        )
-
+    def __init__(self, align: Optional[SchemaBase | Align_T]=Undefined, anchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[SchemaBase | TextBaseline_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, frame: Optional[str | Parameter | SchemaBase | Map | TitleFrame_T]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | TitleOrient_T]=Undefined, subtitleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, subtitleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, subtitleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, subtitleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, subtitleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, subtitleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, subtitlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, zindex: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(align=align, anchor=anchor, angle=angle, aria=aria, baseline=baseline, color=color, dx=dx, dy=dy, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, frame=frame, limit=limit, lineHeight=lineHeight, offset=offset, orient=orient, subtitleColor=subtitleColor, subtitleFont=subtitleFont, subtitleFontSize=subtitleFontSize, subtitleFontStyle=subtitleFontStyle, subtitleFontWeight=subtitleFontWeight, subtitleLineHeight=subtitleLineHeight, subtitlePadding=subtitlePadding, zindex=zindex, **kwds)
 
 class TitleFrame(VegaLiteSchema):
     """TitleFrame schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TitleFrame"}
+    _schema = {'$ref': '#/definitions/TitleFrame'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class TitleOrient(VegaLiteSchema):
     """TitleOrient schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TitleOrient"}
+    _schema = {'$ref': '#/definitions/TitleOrient'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class TitleParams(VegaLiteSchema):
     """
@@ -24902,79 +18017,10 @@ class TitleParams(VegaLiteSchema):
 
         **Default value:** ``0``.
     """
+    _schema = {'$ref': '#/definitions/TitleParams'}
 
-    _schema = {"$ref": "#/definitions/TitleParams"}
-
-    def __init__(
-        self,
-        text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        align: Optional[SchemaBase | Align_T] = Undefined,
-        anchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        angle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        baseline: Optional[SchemaBase | TextBaseline_T] = Undefined,
-        color: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        dx: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        dy: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        font: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        fontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T] = Undefined,
-        frame: Optional[str | Parameter | SchemaBase | Map | TitleFrame_T] = Undefined,
-        limit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        lineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | TitleOrient_T] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        subtitle: Optional[str | SchemaBase | Sequence[str]] = Undefined,
-        subtitleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        subtitleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        subtitleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        subtitleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        subtitlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        zindex: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            text=text,
-            align=align,
-            anchor=anchor,
-            angle=angle,
-            aria=aria,
-            baseline=baseline,
-            color=color,
-            dx=dx,
-            dy=dy,
-            font=font,
-            fontSize=fontSize,
-            fontStyle=fontStyle,
-            fontWeight=fontWeight,
-            frame=frame,
-            limit=limit,
-            lineHeight=lineHeight,
-            offset=offset,
-            orient=orient,
-            style=style,
-            subtitle=subtitle,
-            subtitleColor=subtitleColor,
-            subtitleFont=subtitleFont,
-            subtitleFontSize=subtitleFontSize,
-            subtitleFontStyle=subtitleFontStyle,
-            subtitleFontWeight=subtitleFontWeight,
-            subtitleLineHeight=subtitleLineHeight,
-            subtitlePadding=subtitlePadding,
-            zindex=zindex,
-            **kwds,
-        )
-
+    def __init__(self, text: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, align: Optional[SchemaBase | Align_T]=Undefined, anchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, angle: Optional[float | Parameter | SchemaBase | Map]=Undefined, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, baseline: Optional[SchemaBase | TextBaseline_T]=Undefined, color: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, dx: Optional[float | Parameter | SchemaBase | Map]=Undefined, dy: Optional[float | Parameter | SchemaBase | Map]=Undefined, font: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, fontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, fontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, frame: Optional[str | Parameter | SchemaBase | Map | TitleFrame_T]=Undefined, limit: Optional[float | Parameter | SchemaBase | Map]=Undefined, lineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | TitleOrient_T]=Undefined, style: Optional[str | Sequence[str]]=Undefined, subtitle: Optional[str | SchemaBase | Sequence[str]]=Undefined, subtitleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, subtitleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, subtitleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, subtitleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, subtitleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, subtitleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, subtitlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, zindex: Optional[float]=Undefined, **kwds):
+        super().__init__(text=text, align=align, anchor=anchor, angle=angle, aria=aria, baseline=baseline, color=color, dx=dx, dy=dy, font=font, fontSize=fontSize, fontStyle=fontStyle, fontWeight=fontWeight, frame=frame, limit=limit, lineHeight=lineHeight, offset=offset, orient=orient, style=style, subtitle=subtitle, subtitleColor=subtitleColor, subtitleFont=subtitleFont, subtitleFontSize=subtitleFontSize, subtitleFontStyle=subtitleFontStyle, subtitleFontWeight=subtitleFontWeight, subtitleLineHeight=subtitleLineHeight, subtitlePadding=subtitlePadding, zindex=zindex, **kwds)
 
 class TooltipContent(VegaLiteSchema):
     """
@@ -24985,23 +18031,17 @@ class TooltipContent(VegaLiteSchema):
     content : Literal['encoding', 'data']
 
     """
+    _schema = {'$ref': '#/definitions/TooltipContent'}
 
-    _schema = {"$ref": "#/definitions/TooltipContent"}
-
-    def __init__(
-        self, content: Optional[Literal["encoding", "data"]] = Undefined, **kwds
-    ):
+    def __init__(self, content: Optional[Literal['encoding', 'data']]=Undefined, **kwds):
         super().__init__(content=content, **kwds)
-
 
 class TopLevelParameter(VegaLiteSchema):
     """TopLevelParameter schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TopLevelParameter"}
+    _schema = {'$ref': '#/definitions/TopLevelParameter'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class TopLevelSelectionParameter(TopLevelParameter):
     """
@@ -25049,24 +18089,10 @@ class TopLevelSelectionParameter(TopLevelParameter):
         this property is specified, selections will only be applied to views with the given
         names.
     """
+    _schema = {'$ref': '#/definitions/TopLevelSelectionParameter'}
 
-    _schema = {"$ref": "#/definitions/TopLevelSelectionParameter"}
-
-    def __init__(
-        self,
-        name: Optional[str | SchemaBase] = Undefined,
-        select: Optional[SchemaBase | Map | SelectionType_T] = Undefined,
-        bind: Optional[SchemaBase | Literal["legend", "scales"] | Map] = Undefined,
-        value: Optional[
-            Temporal | SchemaBase | Sequence[SchemaBase | Map] | Map | PrimitiveValue_T
-        ] = Undefined,
-        views: Optional[Sequence[str]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            name=name, select=select, bind=bind, value=value, views=views, **kwds
-        )
-
+    def __init__(self, name: Optional[str | SchemaBase]=Undefined, select: Optional[SchemaBase | Map | SelectionType_T]=Undefined, bind: Optional[SchemaBase | Literal['legend', 'scales'] | Map]=Undefined, value: Optional[Temporal | SchemaBase | Sequence[SchemaBase | Map] | Map | PrimitiveValue_T]=Undefined, views: Optional[Sequence[str]]=Undefined, **kwds):
+        super().__init__(name=name, select=select, bind=bind, value=value, views=views, **kwds)
 
 class TopLevelSpec(VegaLiteSchema):
     """
@@ -25075,12 +18101,10 @@ class TopLevelSpec(VegaLiteSchema):
     A Vega-Lite top-level specification. This is the root class for all Vega-Lite
     specifications. (The json schema is generated from this type.)
     """
-
-    _schema = {"$ref": "#/definitions/TopLevelSpec"}
+    _schema = {'$ref': '#/definitions/TopLevelSpec'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class TopLevelConcatSpec(TopLevelSpec):
     """
@@ -25199,57 +18223,10 @@ class TopLevelConcatSpec(TopLevelSpec):
         property allows automatic validation and autocomplete in editors that support JSON
         schema.
     """
+    _schema = {'$ref': '#/definitions/TopLevelConcatSpec'}
 
-    _schema = {"$ref": "#/definitions/TopLevelConcatSpec"}
-
-    def __init__(
-        self,
-        concat: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        autosize: Optional[SchemaBase | Map | AutosizeType_T] = Undefined,
-        background: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        config: Optional[SchemaBase | Map] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        datasets: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        usermeta: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            concat=concat,
-            align=align,
-            autosize=autosize,
-            background=background,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            config=config,
-            data=data,
-            datasets=datasets,
-            description=description,
-            name=name,
-            padding=padding,
-            params=params,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            usermeta=usermeta,
-            **kwds,
-        )
-
+    def __init__(self, concat: Optional[Sequence[SchemaBase | Map]]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, autosize: Optional[SchemaBase | Map | AutosizeType_T]=Undefined, background: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, config: Optional[SchemaBase | Map]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, datasets: Optional[SchemaBase | Map]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, usermeta: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(concat=concat, align=align, autosize=autosize, background=background, bounds=bounds, center=center, columns=columns, config=config, data=data, datasets=datasets, description=description, name=name, padding=padding, params=params, resolve=resolve, spacing=spacing, title=title, transform=transform, usermeta=usermeta, **kwds)
 
 class TopLevelFacetSpec(TopLevelSpec):
     """
@@ -25374,59 +18351,10 @@ class TopLevelFacetSpec(TopLevelSpec):
         property allows automatic validation and autocomplete in editors that support JSON
         schema.
     """
+    _schema = {'$ref': '#/definitions/TopLevelFacetSpec'}
 
-    _schema = {"$ref": "#/definitions/TopLevelFacetSpec"}
-
-    def __init__(
-        self,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        facet: Optional[SchemaBase | Map] = Undefined,
-        spec: Optional[SchemaBase | Map] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        autosize: Optional[SchemaBase | Map | AutosizeType_T] = Undefined,
-        background: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        config: Optional[SchemaBase | Map] = Undefined,
-        datasets: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        usermeta: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            data=data,
-            facet=facet,
-            spec=spec,
-            align=align,
-            autosize=autosize,
-            background=background,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            config=config,
-            datasets=datasets,
-            description=description,
-            name=name,
-            padding=padding,
-            params=params,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            usermeta=usermeta,
-            **kwds,
-        )
-
+    def __init__(self, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, facet: Optional[SchemaBase | Map]=Undefined, spec: Optional[SchemaBase | Map]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, autosize: Optional[SchemaBase | Map | AutosizeType_T]=Undefined, background: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, config: Optional[SchemaBase | Map]=Undefined, datasets: Optional[SchemaBase | Map]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, usermeta: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(data=data, facet=facet, spec=spec, align=align, autosize=autosize, background=background, bounds=bounds, center=center, columns=columns, config=config, datasets=datasets, description=description, name=name, padding=padding, params=params, resolve=resolve, spacing=spacing, title=title, transform=transform, usermeta=usermeta, **kwds)
 
 class TopLevelHConcatSpec(TopLevelSpec):
     """
@@ -25505,53 +18433,10 @@ class TopLevelHConcatSpec(TopLevelSpec):
         property allows automatic validation and autocomplete in editors that support JSON
         schema.
     """
+    _schema = {'$ref': '#/definitions/TopLevelHConcatSpec'}
 
-    _schema = {"$ref": "#/definitions/TopLevelHConcatSpec"}
-
-    def __init__(
-        self,
-        hconcat: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        autosize: Optional[SchemaBase | Map | AutosizeType_T] = Undefined,
-        background: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool] = Undefined,
-        config: Optional[SchemaBase | Map] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        datasets: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        usermeta: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            hconcat=hconcat,
-            autosize=autosize,
-            background=background,
-            bounds=bounds,
-            center=center,
-            config=config,
-            data=data,
-            datasets=datasets,
-            description=description,
-            name=name,
-            padding=padding,
-            params=params,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            usermeta=usermeta,
-            **kwds,
-        )
-
+    def __init__(self, hconcat: Optional[Sequence[SchemaBase | Map]]=Undefined, autosize: Optional[SchemaBase | Map | AutosizeType_T]=Undefined, background: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool]=Undefined, config: Optional[SchemaBase | Map]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, datasets: Optional[SchemaBase | Map]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, usermeta: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(hconcat=hconcat, autosize=autosize, background=background, bounds=bounds, center=center, config=config, data=data, datasets=datasets, description=description, name=name, padding=padding, params=params, resolve=resolve, spacing=spacing, title=title, transform=transform, usermeta=usermeta, **kwds)
 
 class TopLevelLayerSpec(TopLevelSpec):
     """
@@ -25663,66 +18548,17 @@ class TopLevelLayerSpec(TopLevelSpec):
         property allows automatic validation and autocomplete in editors that support JSON
         schema.
     """
+    _schema = {'$ref': '#/definitions/TopLevelLayerSpec'}
 
-    _schema = {"$ref": "#/definitions/TopLevelLayerSpec"}
-
-    def __init__(
-        self,
-        layer: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        autosize: Optional[SchemaBase | Map | AutosizeType_T] = Undefined,
-        background: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        config: Optional[SchemaBase | Map] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        datasets: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[str] = Undefined,
-        encoding: Optional[SchemaBase | Map] = Undefined,
-        height: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        usermeta: Optional[SchemaBase | Map] = Undefined,
-        view: Optional[SchemaBase | Map] = Undefined,
-        width: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            layer=layer,
-            autosize=autosize,
-            background=background,
-            config=config,
-            data=data,
-            datasets=datasets,
-            description=description,
-            encoding=encoding,
-            height=height,
-            name=name,
-            padding=padding,
-            params=params,
-            projection=projection,
-            resolve=resolve,
-            title=title,
-            transform=transform,
-            usermeta=usermeta,
-            view=view,
-            width=width,
-            **kwds,
-        )
-
+    def __init__(self, layer: Optional[Sequence[SchemaBase | Map]]=Undefined, autosize: Optional[SchemaBase | Map | AutosizeType_T]=Undefined, background: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, config: Optional[SchemaBase | Map]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, datasets: Optional[SchemaBase | Map]=Undefined, description: Optional[str]=Undefined, encoding: Optional[SchemaBase | Map]=Undefined, height: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, name: Optional[str]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, usermeta: Optional[SchemaBase | Map]=Undefined, view: Optional[SchemaBase | Map]=Undefined, width: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, **kwds):
+        super().__init__(layer=layer, autosize=autosize, background=background, config=config, data=data, datasets=datasets, description=description, encoding=encoding, height=height, name=name, padding=padding, params=params, projection=projection, resolve=resolve, title=title, transform=transform, usermeta=usermeta, view=view, width=width, **kwds)
 
 class TopLevelRepeatSpec(TopLevelSpec):
     """TopLevelRepeatSpec schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TopLevelRepeatSpec"}
+    _schema = {'$ref': '#/definitions/TopLevelRepeatSpec'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class TopLevelUnitSpec(TopLevelSpec):
     """
@@ -25876,65 +18712,10 @@ class TopLevelUnitSpec(TopLevelSpec):
         property allows automatic validation and autocomplete in editors that support JSON
         schema.
     """
+    _schema = {'$ref': '#/definitions/TopLevelUnitSpec'}
 
-    _schema = {"$ref": "#/definitions/TopLevelUnitSpec"}
-
-    def __init__(
-        self,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        autosize: Optional[SchemaBase | Map | AutosizeType_T] = Undefined,
-        background: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        config: Optional[SchemaBase | Map] = Undefined,
-        datasets: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[str] = Undefined,
-        encoding: Optional[SchemaBase | Map] = Undefined,
-        height: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        usermeta: Optional[SchemaBase | Map] = Undefined,
-        view: Optional[SchemaBase | Map] = Undefined,
-        width: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            data=data,
-            mark=mark,
-            align=align,
-            autosize=autosize,
-            background=background,
-            bounds=bounds,
-            center=center,
-            config=config,
-            datasets=datasets,
-            description=description,
-            encoding=encoding,
-            height=height,
-            name=name,
-            padding=padding,
-            params=params,
-            projection=projection,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            usermeta=usermeta,
-            view=view,
-            width=width,
-            **kwds,
-        )
-
+    def __init__(self, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, autosize: Optional[SchemaBase | Map | AutosizeType_T]=Undefined, background: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, config: Optional[SchemaBase | Map]=Undefined, datasets: Optional[SchemaBase | Map]=Undefined, description: Optional[str]=Undefined, encoding: Optional[SchemaBase | Map]=Undefined, height: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, name: Optional[str]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, usermeta: Optional[SchemaBase | Map]=Undefined, view: Optional[SchemaBase | Map]=Undefined, width: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, **kwds):
+        super().__init__(data=data, mark=mark, align=align, autosize=autosize, background=background, bounds=bounds, center=center, config=config, datasets=datasets, description=description, encoding=encoding, height=height, name=name, padding=padding, params=params, projection=projection, resolve=resolve, spacing=spacing, title=title, transform=transform, usermeta=usermeta, view=view, width=width, **kwds)
 
 class TopLevelVConcatSpec(TopLevelSpec):
     """
@@ -26013,53 +18794,10 @@ class TopLevelVConcatSpec(TopLevelSpec):
         property allows automatic validation and autocomplete in editors that support JSON
         schema.
     """
+    _schema = {'$ref': '#/definitions/TopLevelVConcatSpec'}
 
-    _schema = {"$ref": "#/definitions/TopLevelVConcatSpec"}
-
-    def __init__(
-        self,
-        vconcat: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        autosize: Optional[SchemaBase | Map | AutosizeType_T] = Undefined,
-        background: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool] = Undefined,
-        config: Optional[SchemaBase | Map] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        datasets: Optional[SchemaBase | Map] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        usermeta: Optional[SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            vconcat=vconcat,
-            autosize=autosize,
-            background=background,
-            bounds=bounds,
-            center=center,
-            config=config,
-            data=data,
-            datasets=datasets,
-            description=description,
-            name=name,
-            padding=padding,
-            params=params,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            usermeta=usermeta,
-            **kwds,
-        )
-
+    def __init__(self, vconcat: Optional[Sequence[SchemaBase | Map]]=Undefined, autosize: Optional[SchemaBase | Map | AutosizeType_T]=Undefined, background: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool]=Undefined, config: Optional[SchemaBase | Map]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, datasets: Optional[SchemaBase | Map]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, usermeta: Optional[SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(vconcat=vconcat, autosize=autosize, background=background, bounds=bounds, center=center, config=config, data=data, datasets=datasets, description=description, name=name, padding=padding, params=params, resolve=resolve, spacing=spacing, title=title, transform=transform, usermeta=usermeta, **kwds)
 
 class TopoDataFormat(DataFormat):
     """
@@ -26101,28 +18839,17 @@ class TopoDataFormat(DataFormat):
         **Default value:**  The default format type is determined by the extension of the
         file URL. If no extension is detected, ``"json"`` will be used by default.
     """
+    _schema = {'$ref': '#/definitions/TopoDataFormat'}
 
-    _schema = {"$ref": "#/definitions/TopoDataFormat"}
-
-    def __init__(
-        self,
-        feature: Optional[str] = Undefined,
-        mesh: Optional[str] = Undefined,
-        parse: Optional[SchemaBase | Map | None] = Undefined,
-        type: Optional[Literal["topojson"]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, feature: Optional[str]=Undefined, mesh: Optional[str]=Undefined, parse: Optional[SchemaBase | Map | None]=Undefined, type: Optional[Literal['topojson']]=Undefined, **kwds):
         super().__init__(feature=feature, mesh=mesh, parse=parse, type=type, **kwds)
-
 
 class Transform(VegaLiteSchema):
     """Transform schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Transform"}
+    _schema = {'$ref': '#/definitions/Transform'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-
 
 class AggregateTransform(Transform):
     """
@@ -26136,17 +18863,10 @@ class AggregateTransform(Transform):
         The data fields to group by. If not specified, a single group containing all data
         objects will be used.
     """
+    _schema = {'$ref': '#/definitions/AggregateTransform'}
 
-    _schema = {"$ref": "#/definitions/AggregateTransform"}
-
-    def __init__(
-        self,
-        aggregate: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, aggregate: Optional[Sequence[SchemaBase | Map]]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
         super().__init__(aggregate=aggregate, groupby=groupby, **kwds)
-
 
 class BinTransform(Transform):
     """
@@ -26165,17 +18885,10 @@ class BinTransform(Transform):
         for bin start and bin end respectively. If a single string (e.g., ``"val"``) is
         provided, the end field will be ``"val_end"``.
     """
+    _schema = {'$ref': '#/definitions/BinTransform'}
 
-    _schema = {"$ref": "#/definitions/BinTransform"}
-
-    def __init__(
-        self,
-        bin: Optional[SchemaBase | Literal[True] | Map] = Undefined,
-        field: Optional[str | SchemaBase] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, bin: Optional[SchemaBase | Literal[True] | Map]=Undefined, field: Optional[str | SchemaBase]=Undefined, **kwds):
         super().__init__(bin=bin, field=field, **kwds)
-
 
 class CalculateTransform(Transform):
     """
@@ -26189,12 +18902,10 @@ class CalculateTransform(Transform):
     as : str, :class:`FieldName`
         The field for storing the computed formula value.
     """
+    _schema = {'$ref': '#/definitions/CalculateTransform'}
 
-    _schema = {"$ref": "#/definitions/CalculateTransform"}
-
-    def __init__(self, calculate: Optional[str] = Undefined, **kwds):
+    def __init__(self, calculate: Optional[str]=Undefined, **kwds):
         super().__init__(calculate=calculate, **kwds)
-
 
 class DensityTransform(Transform):
     """
@@ -26252,37 +18963,10 @@ class DensityTransform(Transform):
 
         **Default value:** ``["value", "density"]``
     """
+    _schema = {'$ref': '#/definitions/DensityTransform'}
 
-    _schema = {"$ref": "#/definitions/DensityTransform"}
-
-    def __init__(
-        self,
-        density: Optional[str | SchemaBase] = Undefined,
-        bandwidth: Optional[float] = Undefined,
-        counts: Optional[bool] = Undefined,
-        cumulative: Optional[bool] = Undefined,
-        extent: Optional[Sequence[float]] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        maxsteps: Optional[float] = Undefined,
-        minsteps: Optional[float] = Undefined,
-        resolve: Optional[ResolveMode_T] = Undefined,
-        steps: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            density=density,
-            bandwidth=bandwidth,
-            counts=counts,
-            cumulative=cumulative,
-            extent=extent,
-            groupby=groupby,
-            maxsteps=maxsteps,
-            minsteps=minsteps,
-            resolve=resolve,
-            steps=steps,
-            **kwds,
-        )
-
+    def __init__(self, density: Optional[str | SchemaBase]=Undefined, bandwidth: Optional[float]=Undefined, counts: Optional[bool]=Undefined, cumulative: Optional[bool]=Undefined, extent: Optional[Sequence[float]]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, maxsteps: Optional[float]=Undefined, minsteps: Optional[float]=Undefined, resolve: Optional[ResolveMode_T]=Undefined, steps: Optional[float]=Undefined, **kwds):
+        super().__init__(density=density, bandwidth=bandwidth, counts=counts, cumulative=cumulative, extent=extent, groupby=groupby, maxsteps=maxsteps, minsteps=minsteps, resolve=resolve, steps=steps, **kwds)
 
 class ExtentTransform(Transform):
     """
@@ -26295,17 +18979,10 @@ class ExtentTransform(Transform):
     param : str, :class:`ParameterName`
         The output parameter produced by the extent transform.
     """
+    _schema = {'$ref': '#/definitions/ExtentTransform'}
 
-    _schema = {"$ref": "#/definitions/ExtentTransform"}
-
-    def __init__(
-        self,
-        extent: Optional[str | SchemaBase] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, extent: Optional[str | SchemaBase]=Undefined, param: Optional[str | SchemaBase]=Undefined, **kwds):
         super().__init__(extent=extent, param=param, **kwds)
-
 
 class FilterTransform(Transform):
     """
@@ -26342,12 +19019,10 @@ class FilterTransform(Transform):
         <https://vega.github.io/vega-lite/docs/predicate.html#composition>`__ of (1), (2),
         or (3).
     """
+    _schema = {'$ref': '#/definitions/FilterTransform'}
 
-    _schema = {"$ref": "#/definitions/FilterTransform"}
-
-    def __init__(self, filter: Optional[str | SchemaBase | Map] = Undefined, **kwds):
+    def __init__(self, filter: Optional[str | SchemaBase | Map]=Undefined, **kwds):
         super().__init__(filter=filter, **kwds)
-
 
 class FlattenTransform(Transform):
     """
@@ -26365,14 +19040,10 @@ class FlattenTransform(Transform):
 
         **Default value:** The field name of the corresponding array field
     """
+    _schema = {'$ref': '#/definitions/FlattenTransform'}
 
-    _schema = {"$ref": "#/definitions/FlattenTransform"}
-
-    def __init__(
-        self, flatten: Optional[Sequence[str | SchemaBase]] = Undefined, **kwds
-    ):
+    def __init__(self, flatten: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
         super().__init__(flatten=flatten, **kwds)
-
 
 class FoldTransform(Transform):
     """
@@ -26386,12 +19057,10 @@ class FoldTransform(Transform):
         The output field names for the key and value properties produced by the fold
         transform. **Default value:** ``["key", "value"]``
     """
+    _schema = {'$ref': '#/definitions/FoldTransform'}
 
-    _schema = {"$ref": "#/definitions/FoldTransform"}
-
-    def __init__(self, fold: Optional[Sequence[str | SchemaBase]] = Undefined, **kwds):
+    def __init__(self, fold: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
         super().__init__(fold=fold, **kwds)
-
 
 class ImputeTransform(Transform):
     """
@@ -26436,31 +19105,10 @@ class ImputeTransform(Transform):
     value : Any
         The field value to use when the imputation ``method`` is ``"value"``.
     """
+    _schema = {'$ref': '#/definitions/ImputeTransform'}
 
-    _schema = {"$ref": "#/definitions/ImputeTransform"}
-
-    def __init__(
-        self,
-        impute: Optional[str | SchemaBase] = Undefined,
-        key: Optional[str | SchemaBase] = Undefined,
-        frame: Optional[Sequence[float | None]] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        keyvals: Optional[SchemaBase | Sequence[Any] | Map] = Undefined,
-        method: Optional[SchemaBase | ImputeMethod_T] = Undefined,
-        value: Optional[Any] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            impute=impute,
-            key=key,
-            frame=frame,
-            groupby=groupby,
-            keyvals=keyvals,
-            method=method,
-            value=value,
-            **kwds,
-        )
-
+    def __init__(self, impute: Optional[str | SchemaBase]=Undefined, key: Optional[str | SchemaBase]=Undefined, frame: Optional[Sequence[float | None]]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, keyvals: Optional[SchemaBase | Sequence[Any] | Map]=Undefined, method: Optional[SchemaBase | ImputeMethod_T]=Undefined, value: Optional[Any]=Undefined, **kwds):
+        super().__init__(impute=impute, key=key, frame=frame, groupby=groupby, keyvals=keyvals, method=method, value=value, **kwds)
 
 class JoinAggregateTransform(Transform):
     """
@@ -26474,17 +19122,10 @@ class JoinAggregateTransform(Transform):
         The data fields for partitioning the data objects into separate groups. If
         unspecified, all data points will be in a single group.
     """
+    _schema = {'$ref': '#/definitions/JoinAggregateTransform'}
 
-    _schema = {"$ref": "#/definitions/JoinAggregateTransform"}
-
-    def __init__(
-        self,
-        joinaggregate: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, joinaggregate: Optional[Sequence[SchemaBase | Map]]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
         super().__init__(joinaggregate=joinaggregate, groupby=groupby, **kwds)
-
 
 class LoessTransform(Transform):
     """
@@ -26509,21 +19150,10 @@ class LoessTransform(Transform):
 
         **Default value:** The field names of the input x and y values.
     """
+    _schema = {'$ref': '#/definitions/LoessTransform'}
 
-    _schema = {"$ref": "#/definitions/LoessTransform"}
-
-    def __init__(
-        self,
-        loess: Optional[str | SchemaBase] = Undefined,
-        on: Optional[str | SchemaBase] = Undefined,
-        bandwidth: Optional[float] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            loess=loess, on=on, bandwidth=bandwidth, groupby=groupby, **kwds
-        )
-
+    def __init__(self, loess: Optional[str | SchemaBase]=Undefined, on: Optional[str | SchemaBase]=Undefined, bandwidth: Optional[float]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, **kwds):
+        super().__init__(loess=loess, on=on, bandwidth=bandwidth, groupby=groupby, **kwds)
 
 class LookupTransform(Transform):
     """
@@ -26550,17 +19180,10 @@ class LookupTransform(Transform):
     from : dict, :class:`LookupData`, :class:`LookupSelection`
         Data source or selection for secondary data reference.
     """
+    _schema = {'$ref': '#/definitions/LookupTransform'}
 
-    _schema = {"$ref": "#/definitions/LookupTransform"}
-
-    def __init__(
-        self,
-        lookup: Optional[str] = Undefined,
-        default: Optional[Any] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, lookup: Optional[str]=Undefined, default: Optional[Any]=Undefined, **kwds):
         super().__init__(lookup=lookup, default=default, **kwds)
-
 
 class PivotTransform(Transform):
     """
@@ -26585,22 +19208,10 @@ class PivotTransform(Transform):
         The aggregation operation to apply to grouped ``value`` field values. **Default
         value:** ``sum``
     """
+    _schema = {'$ref': '#/definitions/PivotTransform'}
 
-    _schema = {"$ref": "#/definitions/PivotTransform"}
-
-    def __init__(
-        self,
-        pivot: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | SchemaBase] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        limit: Optional[float] = Undefined,
-        op: Optional[SchemaBase | AggregateOp_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            pivot=pivot, value=value, groupby=groupby, limit=limit, op=op, **kwds
-        )
-
+    def __init__(self, pivot: Optional[str | SchemaBase]=Undefined, value: Optional[str | SchemaBase]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, limit: Optional[float]=Undefined, op: Optional[SchemaBase | AggregateOp_T]=Undefined, **kwds):
+        super().__init__(pivot=pivot, value=value, groupby=groupby, limit=limit, op=op, **kwds)
 
 class QuantileTransform(Transform):
     """
@@ -26625,21 +19236,10 @@ class QuantileTransform(Transform):
 
         **Default value:** ``["prob", "value"]``
     """
+    _schema = {'$ref': '#/definitions/QuantileTransform'}
 
-    _schema = {"$ref": "#/definitions/QuantileTransform"}
-
-    def __init__(
-        self,
-        quantile: Optional[str | SchemaBase] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        probs: Optional[Sequence[float]] = Undefined,
-        step: Optional[float] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            quantile=quantile, groupby=groupby, probs=probs, step=step, **kwds
-        )
-
+    def __init__(self, quantile: Optional[str | SchemaBase]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, probs: Optional[Sequence[float]]=Undefined, step: Optional[float]=Undefined, **kwds):
+        super().__init__(quantile=quantile, groupby=groupby, probs=probs, step=step, **kwds)
 
 class RegressionTransform(Transform):
     """
@@ -26680,33 +19280,10 @@ class RegressionTransform(Transform):
 
         **Default value:** The field names of the input x and y values.
     """
+    _schema = {'$ref': '#/definitions/RegressionTransform'}
 
-    _schema = {"$ref": "#/definitions/RegressionTransform"}
-
-    def __init__(
-        self,
-        on: Optional[str | SchemaBase] = Undefined,
-        regression: Optional[str | SchemaBase] = Undefined,
-        extent: Optional[Sequence[float]] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        method: Optional[
-            Literal["linear", "log", "exp", "pow", "quad", "poly"]
-        ] = Undefined,
-        order: Optional[float] = Undefined,
-        params: Optional[bool] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            on=on,
-            regression=regression,
-            extent=extent,
-            groupby=groupby,
-            method=method,
-            order=order,
-            params=params,
-            **kwds,
-        )
-
+    def __init__(self, on: Optional[str | SchemaBase]=Undefined, regression: Optional[str | SchemaBase]=Undefined, extent: Optional[Sequence[float]]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, method: Optional[Literal['linear', 'log', 'exp', 'pow', 'quad', 'poly']]=Undefined, order: Optional[float]=Undefined, params: Optional[bool]=Undefined, **kwds):
+        super().__init__(on=on, regression=regression, extent=extent, groupby=groupby, method=method, order=order, params=params, **kwds)
 
 class SampleTransform(Transform):
     """
@@ -26719,12 +19296,10 @@ class SampleTransform(Transform):
 
         **Default value:** ``1000``
     """
+    _schema = {'$ref': '#/definitions/SampleTransform'}
 
-    _schema = {"$ref": "#/definitions/SampleTransform"}
-
-    def __init__(self, sample: Optional[float] = Undefined, **kwds):
+    def __init__(self, sample: Optional[float]=Undefined, **kwds):
         super().__init__(sample=sample, **kwds)
-
 
 class StackTransform(Transform):
     """
@@ -26751,19 +19326,10 @@ class StackTransform(Transform):
         respectively. If a single string(e.g., ``"val"``) is provided, the end field will be
         ``"val_end"``.
     """
+    _schema = {'$ref': '#/definitions/StackTransform'}
 
-    _schema = {"$ref": "#/definitions/StackTransform"}
-
-    def __init__(
-        self,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        stack: Optional[str | SchemaBase] = Undefined,
-        offset: Optional[StackOffset_T] = Undefined,
-        sort: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, stack: Optional[str | SchemaBase]=Undefined, offset: Optional[StackOffset_T]=Undefined, sort: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
         super().__init__(groupby=groupby, stack=stack, offset=offset, sort=sort, **kwds)
-
 
 class TimeUnitTransform(Transform):
     """
@@ -26778,19 +19344,10 @@ class TimeUnitTransform(Transform):
     as : str, :class:`FieldName`
         The output field to write the timeUnit value.
     """
+    _schema = {'$ref': '#/definitions/TimeUnitTransform'}
 
-    _schema = {"$ref": "#/definitions/TimeUnitTransform"}
-
-    def __init__(
-        self,
-        field: Optional[str | SchemaBase] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, field: Optional[str | SchemaBase]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, **kwds):
         super().__init__(field=field, timeUnit=timeUnit, **kwds)
-
 
 class Type(VegaLiteSchema):
     """
@@ -26798,24 +19355,20 @@ class Type(VegaLiteSchema):
 
     Data type based on level of measurement
     """
-
-    _schema = {"$ref": "#/definitions/Type"}
+    _schema = {'$ref': '#/definitions/Type'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class TypeForShape(VegaLiteSchema):
     """TypeForShape schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/TypeForShape"}
+    _schema = {'$ref': '#/definitions/TypeForShape'}
 
     def __init__(self, *args):
         super().__init__(*args)
 
-
 class TypedFieldDef(VegaLiteSchema):
-    r"""
+    """
     TypedFieldDef schema wrapper.
 
     Definition object for a data field, its type and transformation of an encoding channel.
@@ -26865,8 +19418,8 @@ class TypedFieldDef(VegaLiteSchema):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -26966,42 +19519,17 @@ class TypedFieldDef(VegaLiteSchema):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/TypedFieldDef'}
 
-    _schema = {"$ref": "#/definitions/TypedFieldDef"}
-
-    def __init__(
-        self,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
-
+    def __init__(self, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 class URI(VegaLiteSchema):
     """URI schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/URI"}
+    _schema = {'$ref': '#/definitions/URI'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class UnitSpec(VegaLiteSchema):
     """
@@ -27037,35 +19565,10 @@ class UnitSpec(VegaLiteSchema):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/UnitSpec'}
 
-    _schema = {"$ref": "#/definitions/UnitSpec"}
-
-    def __init__(
-        self,
-        mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        encoding: Optional[SchemaBase | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            mark=mark,
-            data=data,
-            description=description,
-            encoding=encoding,
-            name=name,
-            params=params,
-            projection=projection,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
+    def __init__(self, mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, encoding: Optional[SchemaBase | Map]=Undefined, name: Optional[str]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(mark=mark, data=data, description=description, encoding=encoding, name=name, params=params, projection=projection, title=title, transform=transform, **kwds)
 
 class UnitSpecWithFrame(VegaLiteSchema):
     """
@@ -27141,41 +19644,10 @@ class UnitSpecWithFrame(VegaLiteSchema):
         **See also:** `width <https://vega.github.io/vega-lite/docs/size.html>`__
         documentation.
     """
+    _schema = {'$ref': '#/definitions/UnitSpecWithFrame'}
 
-    _schema = {"$ref": "#/definitions/UnitSpecWithFrame"}
-
-    def __init__(
-        self,
-        mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        encoding: Optional[SchemaBase | Map] = Undefined,
-        height: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        params: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        projection: Optional[SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        view: Optional[SchemaBase | Map] = Undefined,
-        width: Optional[float | SchemaBase | Literal["container"] | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            mark=mark,
-            data=data,
-            description=description,
-            encoding=encoding,
-            height=height,
-            name=name,
-            params=params,
-            projection=projection,
-            title=title,
-            transform=transform,
-            view=view,
-            width=width,
-            **kwds,
-        )
-
+    def __init__(self, mark: Optional[SchemaBase | Map | Mark_T | CompositeMark_T]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, encoding: Optional[SchemaBase | Map]=Undefined, height: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, name: Optional[str]=Undefined, params: Optional[Sequence[SchemaBase | Map]]=Undefined, projection: Optional[SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, view: Optional[SchemaBase | Map]=Undefined, width: Optional[float | SchemaBase | Literal['container'] | Map]=Undefined, **kwds):
+        super().__init__(mark=mark, data=data, description=description, encoding=encoding, height=height, name=name, params=params, projection=projection, title=title, transform=transform, view=view, width=width, **kwds)
 
 class UrlData(DataSource):
     """
@@ -27191,36 +19663,24 @@ class UrlData(DataSource):
     name : str
         Provide a placeholder name and bind data at runtime.
     """
+    _schema = {'$ref': '#/definitions/UrlData'}
 
-    _schema = {"$ref": "#/definitions/UrlData"}
-
-    def __init__(
-        self,
-        url: Optional[str] = Undefined,
-        format: Optional[SchemaBase | Map] = Undefined,
-        name: Optional[str] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, url: Optional[str]=Undefined, format: Optional[SchemaBase | Map]=Undefined, name: Optional[str]=Undefined, **kwds):
         super().__init__(url=url, format=format, name=name, **kwds)
-
 
 class UtcMultiTimeUnit(MultiTimeUnit):
     """UtcMultiTimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/UtcMultiTimeUnit"}
+    _schema = {'$ref': '#/definitions/UtcMultiTimeUnit'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class UtcSingleTimeUnit(SingleTimeUnit):
     """UtcSingleTimeUnit schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/UtcSingleTimeUnit"}
+    _schema = {'$ref': '#/definitions/UtcSingleTimeUnit'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class VConcatSpecGenericSpec(Spec, NonNormalizedSpec):
     """
@@ -27266,41 +19726,12 @@ class VConcatSpecGenericSpec(Spec, NonNormalizedSpec):
     transform : Sequence[dict, :class:`Transform`, :class:`BinTransform`, :class:`FoldTransform`, :class:`LoessTransform`, :class:`PivotTransform`, :class:`StackTransform`, :class:`ExtentTransform`, :class:`FilterTransform`, :class:`ImputeTransform`, :class:`LookupTransform`, :class:`SampleTransform`, :class:`WindowTransform`, :class:`DensityTransform`, :class:`FlattenTransform`, :class:`QuantileTransform`, :class:`TimeUnitTransform`, :class:`AggregateTransform`, :class:`CalculateTransform`, :class:`RegressionTransform`, :class:`JoinAggregateTransform`]
         An array of data transformations such as filter and new field calculation.
     """
+    _schema = {'$ref': '#/definitions/VConcatSpec<GenericSpec>'}
 
-    _schema = {"$ref": "#/definitions/VConcatSpec<GenericSpec>"}
+    def __init__(self, vconcat: Optional[Sequence[SchemaBase | Map]]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool]=Undefined, data: Optional[SchemaBase | ChartDataType | Map | None]=Undefined, description: Optional[str]=Undefined, name: Optional[str]=Undefined, resolve: Optional[SchemaBase | Map]=Undefined, spacing: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, transform: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(vconcat=vconcat, bounds=bounds, center=center, data=data, description=description, name=name, resolve=resolve, spacing=spacing, title=title, transform=transform, **kwds)
 
-    def __init__(
-        self,
-        vconcat: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool] = Undefined,
-        data: Optional[SchemaBase | ChartDataType | Map | None] = Undefined,
-        description: Optional[str] = Undefined,
-        name: Optional[str] = Undefined,
-        resolve: Optional[SchemaBase | Map] = Undefined,
-        spacing: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        transform: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            vconcat=vconcat,
-            bounds=bounds,
-            center=center,
-            data=data,
-            description=description,
-            name=name,
-            resolve=resolve,
-            spacing=spacing,
-            title=title,
-            transform=transform,
-            **kwds,
-        )
-
-
-class ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull(
-    ColorDef, MarkPropDefGradientstringnull
-):
+class ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull(ColorDef, MarkPropDefGradientstringnull):
     """
     ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull schema wrapper.
 
@@ -27313,23 +19744,12 @@ class ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,(Gradient|string|null)>'}
 
-    _schema = {
-        "$ref": "#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,(Gradient|string|null)>"
-    }
-
-    def __init__(
-        self,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, **kwds):
         super().__init__(condition=condition, value=value, **kwds)
 
-
-class ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull(
-    MarkPropDefstringnullTypeForShape, ShapeDef
-):
+class ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull(MarkPropDefstringnullTypeForShape, ShapeDef):
     """
     ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull schema wrapper.
 
@@ -27342,23 +19762,12 @@ class ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef<TypeForShape>,(string|null)>'}
 
-    _schema = {
-        "$ref": "#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef<TypeForShape>,(string|null)>"
-    }
-
-    def __init__(
-        self,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, **kwds):
         super().__init__(condition=condition, value=value, **kwds)
 
-
-class ValueDefWithConditionMarkPropFieldOrDatumDefnumber(
-    MarkPropDefnumber, NumericMarkPropDef
-):
+class ValueDefWithConditionMarkPropFieldOrDatumDefnumber(MarkPropDefnumber, NumericMarkPropDef):
     """
     ValueDefWithConditionMarkPropFieldOrDatumDefnumber schema wrapper.
 
@@ -27371,23 +19780,12 @@ class ValueDefWithConditionMarkPropFieldOrDatumDefnumber(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,number>'}
 
-    _schema = {
-        "$ref": "#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,number>"
-    }
-
-    def __init__(
-        self,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
         super().__init__(condition=condition, value=value, **kwds)
 
-
-class ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray(
-    MarkPropDefnumberArray, NumericArrayMarkPropDef
-):
+class ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray(MarkPropDefnumberArray, NumericArrayMarkPropDef):
     """
     ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray schema wrapper.
 
@@ -27400,19 +19798,10 @@ class ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,number[]>'}
 
-    _schema = {
-        "$ref": "#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,number[]>"
-    }
-
-    def __init__(
-        self,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, **kwds):
         super().__init__(condition=condition, value=value, **kwds)
-
 
 class ValueDefWithConditionMarkPropFieldOrDatumDefstringnull(VegaLiteSchema):
     """
@@ -27427,19 +19816,10 @@ class ValueDefWithConditionMarkPropFieldOrDatumDefstringnull(VegaLiteSchema):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,(string|null)>'}
 
-    _schema = {
-        "$ref": "#/definitions/ValueDefWithCondition<MarkPropFieldOrDatumDef,(string|null)>"
-    }
-
-    def __init__(
-        self,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined, **kwds):
         super().__init__(condition=condition, value=value, **kwds)
-
 
 class ValueDefWithConditionStringFieldDefText(TextDef):
     """
@@ -27454,17 +19834,10 @@ class ValueDefWithConditionStringFieldDefText(TextDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDefWithCondition<StringFieldDef,Text>'}
 
-    _schema = {"$ref": "#/definitions/ValueDefWithCondition<StringFieldDef,Text>"}
-
-    def __init__(
-        self,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined, **kwds):
         super().__init__(condition=condition, value=value, **kwds)
-
 
 class ValueDefnumber(OffsetDef):
     """
@@ -27480,12 +19853,10 @@ class ValueDefnumber(OffsetDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDef<number>'}
 
-    _schema = {"$ref": "#/definitions/ValueDef<number>"}
-
-    def __init__(self, value: Optional[float] = Undefined, **kwds):
+    def __init__(self, value: Optional[float]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class ValueDefnumberwidthheightExprRef(VegaLiteSchema):
     """
@@ -27501,18 +19872,10 @@ class ValueDefnumberwidthheightExprRef(VegaLiteSchema):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
+    _schema = {'$ref': '#/definitions/ValueDef<(number|"width"|"height"|ExprRef)>'}
 
-    _schema = {"$ref": '#/definitions/ValueDef<(number|"width"|"height"|ExprRef)>'}
-
-    def __init__(
-        self,
-        value: Optional[
-            float | Parameter | SchemaBase | Literal["height", "width"] | Map
-        ] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, value: Optional[float | Parameter | SchemaBase | Literal['height', 'width'] | Map]=Undefined, **kwds):
         super().__init__(value=value, **kwds)
-
 
 class VariableParameter(TopLevelParameter):
     """
@@ -27545,103 +19908,73 @@ class VariableParameter(TopLevelParameter):
 
         **Default value:** ``undefined``
     """
+    _schema = {'$ref': '#/definitions/VariableParameter'}
 
-    _schema = {"$ref": "#/definitions/VariableParameter"}
-
-    def __init__(
-        self,
-        name: Optional[str | SchemaBase] = Undefined,
-        bind: Optional[SchemaBase | Map] = Undefined,
-        expr: Optional[str | SchemaBase] = Undefined,
-        react: Optional[bool] = Undefined,
-        value: Optional[Any] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            name=name, bind=bind, expr=expr, react=react, value=value, **kwds
-        )
-
+    def __init__(self, name: Optional[str | SchemaBase]=Undefined, bind: Optional[SchemaBase | Map]=Undefined, expr: Optional[str | SchemaBase]=Undefined, react: Optional[bool]=Undefined, value: Optional[Any]=Undefined, **kwds):
+        super().__init__(name=name, bind=bind, expr=expr, react=react, value=value, **kwds)
 
 class Vector10string(VegaLiteSchema):
     """Vector10string schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector10<string>"}
+    _schema = {'$ref': '#/definitions/Vector10<string>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector12string(VegaLiteSchema):
     """Vector12string schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector12<string>"}
+    _schema = {'$ref': '#/definitions/Vector12<string>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector2DateTime(SelectionInitInterval):
     """Vector2DateTime schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector2<DateTime>"}
+    _schema = {'$ref': '#/definitions/Vector2<DateTime>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector2Vector2number(VegaLiteSchema):
     """Vector2Vector2number schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector2<Vector2<number>>"}
+    _schema = {'$ref': '#/definitions/Vector2<Vector2<number>>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector2boolean(SelectionInitInterval):
     """Vector2boolean schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector2<boolean>"}
+    _schema = {'$ref': '#/definitions/Vector2<boolean>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector2number(SelectionInitInterval):
     """Vector2number schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector2<number>"}
+    _schema = {'$ref': '#/definitions/Vector2<number>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector2string(SelectionInitInterval):
     """Vector2string schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector2<string>"}
+    _schema = {'$ref': '#/definitions/Vector2<string>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector3number(VegaLiteSchema):
     """Vector3number schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector3<number>"}
+    _schema = {'$ref': '#/definitions/Vector3<number>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class Vector7string(VegaLiteSchema):
     """Vector7string schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/Vector7<string>"}
+    _schema = {'$ref': '#/definitions/Vector7<string>'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class ViewBackground(VegaLiteSchema):
     """
@@ -27704,51 +20037,10 @@ class ViewBackground(VegaLiteSchema):
         **Default value:** ``"cell"`` **Note:** Any specified view background properties
         will augment the default style.
     """
+    _schema = {'$ref': '#/definitions/ViewBackground'}
 
-    _schema = {"$ref": "#/definitions/ViewBackground"}
-
-    def __init__(
-        self,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cursor: Optional[SchemaBase | Cursor_T] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            cornerRadius=cornerRadius,
-            cursor=cursor,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            opacity=opacity,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            style=style,
-            **kwds,
-        )
-
+    def __init__(self, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[SchemaBase | Cursor_T]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, **kwds):
+        super().__init__(cornerRadius=cornerRadius, cursor=cursor, fill=fill, fillOpacity=fillOpacity, opacity=opacity, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, style=style, **kwds)
 
 class ViewConfig(VegaLiteSchema):
     """
@@ -27828,79 +20120,24 @@ class ViewConfig(VegaLiteSchema):
     strokeWidth : dict, float, :class:`ExprRef`
         The stroke width, in pixels.
     """
+    _schema = {'$ref': '#/definitions/ViewConfig'}
 
-    _schema = {"$ref": "#/definitions/ViewConfig"}
-
-    def __init__(
-        self,
-        clip: Optional[bool] = Undefined,
-        continuousHeight: Optional[float] = Undefined,
-        continuousWidth: Optional[float] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cursor: Optional[SchemaBase | Cursor_T] = Undefined,
-        discreteHeight: Optional[float | Map] = Undefined,
-        discreteWidth: Optional[float | Map] = Undefined,
-        fill: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        fillOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        opacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        step: Optional[float] = Undefined,
-        stroke: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        strokeDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        strokeDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T] = Undefined,
-        strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            clip=clip,
-            continuousHeight=continuousHeight,
-            continuousWidth=continuousWidth,
-            cornerRadius=cornerRadius,
-            cursor=cursor,
-            discreteHeight=discreteHeight,
-            discreteWidth=discreteWidth,
-            fill=fill,
-            fillOpacity=fillOpacity,
-            opacity=opacity,
-            step=step,
-            stroke=stroke,
-            strokeCap=strokeCap,
-            strokeDash=strokeDash,
-            strokeDashOffset=strokeDashOffset,
-            strokeJoin=strokeJoin,
-            strokeMiterLimit=strokeMiterLimit,
-            strokeOpacity=strokeOpacity,
-            strokeWidth=strokeWidth,
-            **kwds,
-        )
-
+    def __init__(self, clip: Optional[bool]=Undefined, continuousHeight: Optional[float]=Undefined, continuousWidth: Optional[float]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, cursor: Optional[SchemaBase | Cursor_T]=Undefined, discreteHeight: Optional[float | Map]=Undefined, discreteWidth: Optional[float | Map]=Undefined, fill: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, fillOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, opacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, step: Optional[float]=Undefined, stroke: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, strokeCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, strokeDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, strokeDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeJoin: Optional[Parameter | SchemaBase | Map | StrokeJoin_T]=Undefined, strokeMiterLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, **kwds):
+        super().__init__(clip=clip, continuousHeight=continuousHeight, continuousWidth=continuousWidth, cornerRadius=cornerRadius, cursor=cursor, discreteHeight=discreteHeight, discreteWidth=discreteWidth, fill=fill, fillOpacity=fillOpacity, opacity=opacity, step=step, stroke=stroke, strokeCap=strokeCap, strokeDash=strokeDash, strokeDashOffset=strokeDashOffset, strokeJoin=strokeJoin, strokeMiterLimit=strokeMiterLimit, strokeOpacity=strokeOpacity, strokeWidth=strokeWidth, **kwds)
 
 class WindowEventType(VegaLiteSchema):
     """WindowEventType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/WindowEventType"}
+    _schema = {'$ref': '#/definitions/WindowEventType'}
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
-
 class EventType(WindowEventType):
     """EventType schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/EventType"}
+    _schema = {'$ref': '#/definitions/EventType'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class WindowFieldDef(VegaLiteSchema):
     """
@@ -27925,27 +20162,17 @@ class WindowFieldDef(VegaLiteSchema):
     as : str, :class:`FieldName`
         The output name for the window operation.
     """
+    _schema = {'$ref': '#/definitions/WindowFieldDef'}
 
-    _schema = {"$ref": "#/definitions/WindowFieldDef"}
-
-    def __init__(
-        self,
-        op: Optional[SchemaBase | AggregateOp_T | WindowOnlyOp_T] = Undefined,
-        field: Optional[str | SchemaBase] = Undefined,
-        param: Optional[float] = Undefined,
-        **kwds,
-    ):
+    def __init__(self, op: Optional[SchemaBase | AggregateOp_T | WindowOnlyOp_T]=Undefined, field: Optional[str | SchemaBase]=Undefined, param: Optional[float]=Undefined, **kwds):
         super().__init__(op=op, field=field, param=param, **kwds)
-
 
 class WindowOnlyOp(VegaLiteSchema):
     """WindowOnlyOp schema wrapper."""
-
-    _schema = {"$ref": "#/definitions/WindowOnlyOp"}
+    _schema = {'$ref': '#/definitions/WindowOnlyOp'}
 
     def __init__(self, *args):
         super().__init__(*args)
-
 
 class WindowTransform(Transform):
     """
@@ -27991,23 +20218,7 @@ class WindowTransform(Transform):
         processed in the order they are observed and none are considered peers (the
         ignorePeers parameter is ignored and treated as if set to ``true``).
     """
+    _schema = {'$ref': '#/definitions/WindowTransform'}
 
-    _schema = {"$ref": "#/definitions/WindowTransform"}
-
-    def __init__(
-        self,
-        window: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        frame: Optional[Sequence[float | None]] = Undefined,
-        groupby: Optional[Sequence[str | SchemaBase]] = Undefined,
-        ignorePeers: Optional[bool] = Undefined,
-        sort: Optional[Sequence[SchemaBase | Map]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            window=window,
-            frame=frame,
-            groupby=groupby,
-            ignorePeers=ignorePeers,
-            sort=sort,
-            **kwds,
-        )
+    def __init__(self, window: Optional[Sequence[SchemaBase | Map]]=Undefined, frame: Optional[Sequence[float | None]]=Undefined, groupby: Optional[Sequence[str | SchemaBase]]=Undefined, ignorePeers: Optional[bool]=Undefined, sort: Optional[Sequence[SchemaBase | Map]]=Undefined, **kwds):
+        super().__init__(window=window, frame=frame, groupby=groupby, ignorePeers=ignorePeers, sort=sort, **kwds)

@@ -1,272 +1,46 @@
-# The contents of this file are automatically written by
-# tools/generate_schema_wrapper.py. Do not modify directly.
-
 from __future__ import annotations
-
-# These errors need to be ignored as they come from the overload methods
-# which trigger two kind of errors in mypy:
-# * all of them do not have an implementation in this file
-# * some of them are the only overload methods -> overloads usually only make
-#   sense if there are multiple ones
-# However, we need these overloads due to how the propertysetter works
-# mypy: disable-error-code="no-overload-impl, empty-body, misc"
 from typing import TYPE_CHECKING, Any, Literal, TypedDict, Union, overload
-
 import narwhals.stable.v1 as nw
-
 from altair.utils import infer_encoding_types as _infer_encoding_types
 from altair.utils import parse_shorthand
 from altair.utils.schemapi import Undefined, with_property_setters
-
 from . import core
-from ._typing import *  # noqa: F403
-
+from ._typing import *
 if TYPE_CHECKING:
-    # ruff: noqa: F405
     import sys
     from collections.abc import Sequence
     from typing import TypeAlias
-
     from altair import Parameter, SchemaBase
     from altair.typing import Optional
     from altair.vegalite.v6.api import Bin, Impute, IntoCondition
-    from altair.vegalite.v6.schema.core import (
-        Axis,
-        DateTime,
-        EncodingSortField,
-        Header,
-        Legend,
-        RepeatRef,
-        Scale,
-        TimeUnitParams,
-    )
-
+    from altair.vegalite.v6.schema.core import Axis, DateTime, EncodingSortField, Header, Legend, RepeatRef, Scale, TimeUnitParams
     if sys.version_info >= (3, 11):
         from typing import Self
     else:
         from typing_extensions import Self
-
-
-__all__ = [
-    "X2",
-    "Y2",
-    "Angle",
-    "AngleDatum",
-    "AngleValue",
-    "Color",
-    "ColorDatum",
-    "ColorValue",
-    "Column",
-    "DatumChannelMixin",
-    "Description",
-    "DescriptionValue",
-    "Detail",
-    "Facet",
-    "FieldChannelMixin",
-    "Fill",
-    "FillDatum",
-    "FillOpacity",
-    "FillOpacityDatum",
-    "FillOpacityValue",
-    "FillValue",
-    "Href",
-    "HrefValue",
-    "Key",
-    "Latitude",
-    "Latitude2",
-    "Latitude2Datum",
-    "Latitude2Value",
-    "LatitudeDatum",
-    "Longitude",
-    "Longitude2",
-    "Longitude2Datum",
-    "Longitude2Value",
-    "LongitudeDatum",
-    "Opacity",
-    "OpacityDatum",
-    "OpacityValue",
-    "Order",
-    "OrderValue",
-    "Radius",
-    "Radius2",
-    "Radius2Datum",
-    "Radius2Value",
-    "RadiusDatum",
-    "RadiusValue",
-    "Row",
-    "Shape",
-    "ShapeDatum",
-    "ShapeValue",
-    "Size",
-    "SizeDatum",
-    "SizeValue",
-    "Stroke",
-    "StrokeDash",
-    "StrokeDashDatum",
-    "StrokeDashValue",
-    "StrokeDatum",
-    "StrokeOpacity",
-    "StrokeOpacityDatum",
-    "StrokeOpacityValue",
-    "StrokeValue",
-    "StrokeWidth",
-    "StrokeWidthDatum",
-    "StrokeWidthValue",
-    "Text",
-    "TextDatum",
-    "TextValue",
-    "Theta",
-    "Theta2",
-    "Theta2Datum",
-    "Theta2Value",
-    "ThetaDatum",
-    "ThetaValue",
-    "Time",
-    "Tooltip",
-    "TooltipValue",
-    "Url",
-    "UrlValue",
-    "ValueChannelMixin",
-    "X",
-    "X2Datum",
-    "X2Value",
-    "XDatum",
-    "XError",
-    "XError2",
-    "XError2Value",
-    "XErrorValue",
-    "XOffset",
-    "XOffsetDatum",
-    "XOffsetValue",
-    "XValue",
-    "Y",
-    "Y2Datum",
-    "Y2Value",
-    "YDatum",
-    "YError",
-    "YError2",
-    "YError2Value",
-    "YErrorValue",
-    "YOffset",
-    "YOffsetDatum",
-    "YOffsetValue",
-    "YValue",
-    "with_property_setters",
-]
-
+__all__ = ['X2', 'Y2', 'Angle', 'AngleDatum', 'AngleValue', 'Color', 'ColorDatum', 'ColorValue', 'Column', 'DatumChannelMixin', 'Description', 'DescriptionValue', 'Detail', 'Facet', 'FieldChannelMixin', 'Fill', 'FillDatum', 'FillOpacity', 'FillOpacityDatum', 'FillOpacityValue', 'FillValue', 'Href', 'HrefValue', 'Key', 'Latitude', 'Latitude2', 'Latitude2Datum', 'Latitude2Value', 'LatitudeDatum', 'Longitude', 'Longitude2', 'Longitude2Datum', 'Longitude2Value', 'LongitudeDatum', 'Opacity', 'OpacityDatum', 'OpacityValue', 'Order', 'OrderValue', 'Radius', 'Radius2', 'Radius2Datum', 'Radius2Value', 'RadiusDatum', 'RadiusValue', 'Row', 'Shape', 'ShapeDatum', 'ShapeValue', 'Size', 'SizeDatum', 'SizeValue', 'Stroke', 'StrokeDash', 'StrokeDashDatum', 'StrokeDashValue', 'StrokeDatum', 'StrokeOpacity', 'StrokeOpacityDatum', 'StrokeOpacityValue', 'StrokeValue', 'StrokeWidth', 'StrokeWidthDatum', 'StrokeWidthValue', 'Text', 'TextDatum', 'TextValue', 'Theta', 'Theta2', 'Theta2Datum', 'Theta2Value', 'ThetaDatum', 'ThetaValue', 'Time', 'Tooltip', 'TooltipValue', 'Url', 'UrlValue', 'ValueChannelMixin', 'X', 'X2Datum', 'X2Value', 'XDatum', 'XError', 'XError2', 'XError2Value', 'XErrorValue', 'XOffset', 'XOffsetDatum', 'XOffsetValue', 'XValue', 'Y', 'Y2Datum', 'Y2Value', 'YDatum', 'YError', 'YError2', 'YError2Value', 'YErrorValue', 'YOffset', 'YOffsetDatum', 'YOffsetValue', 'YValue', 'with_property_setters']
 
 class FieldChannelMixin:
     _encoding_name: str
 
-    def to_dict(
-        self,
-        validate: bool = True,
-        ignore: list[str] | None = None,
-        context: dict[str, Any] | None = None,
-    ) -> dict | list[dict]:
-        context = context or {}
-        ignore = ignore or []
-        shorthand = self._get("shorthand")  # type: ignore[attr-defined]
-        field = self._get("field")  # type: ignore[attr-defined]
-
-        if shorthand is not Undefined and field is not Undefined:
-            msg = f"{self.__class__.__name__} specifies both shorthand={shorthand} and field={field}. "
-            raise ValueError(msg)
-
-        if isinstance(shorthand, (tuple, list)):
-            # If given a list of shorthands, then transform it to a list of classes
-            kwds = self._kwds.copy()  # type: ignore[attr-defined]
-            kwds.pop("shorthand")
-            return [
-                self.__class__(sh, **kwds).to_dict(  # type: ignore[call-arg]
-                    validate=validate, ignore=ignore, context=context
-                )
-                for sh in shorthand
-            ]
-
-        if shorthand is Undefined:
-            parsed = {}
-        elif isinstance(shorthand, str):
-            data: nw.DataFrame | Any = context.get("data", None)
-            parsed = parse_shorthand(shorthand, data=data)
-            type_required = "type" in self._kwds  # type: ignore[attr-defined]
-            type_in_shorthand = "type" in parsed
-            type_defined_explicitly = self._get("type") is not Undefined  # type: ignore[attr-defined]
-            if not type_required:
-                # Secondary field names don't require a type argument in VegaLite 3+.
-                # We still parse it out of the shorthand, but drop it here.
-                parsed.pop("type", None)
-            elif not (type_in_shorthand or type_defined_explicitly):
-                if isinstance(data, nw.DataFrame):
-                    msg = (
-                        f'Unable to determine data type for the field "{shorthand}";'
-                        " verify that the field name is not misspelled."
-                        " If you are referencing a field from a transform,"
-                        " also confirm that the data type is specified correctly."
-                    )
-                    raise ValueError(msg)
-                else:
-                    msg = (
-                        f"{shorthand} encoding field is specified without a type; "
-                        "the type cannot be automatically inferred because "
-                        "the data is not specified as a pandas.DataFrame."
-                    )
-                    raise ValueError(msg)
-        else:
-            # Shorthand is not a string; we pass the definition to field,
-            # and do not do any parsing.
-            parsed = {"field": shorthand}
-        context["parsed_shorthand"] = parsed
-
-        return super().to_dict(validate=validate, ignore=ignore, context=context)
-
+    def to_dict(self, validate: bool=True, ignore: list[str] | None=None, context: dict[str, Any] | None=None) -> dict | list[dict]:
+        pass
 
 class ValueChannelMixin:
     _encoding_name: str
 
-    def to_dict(
-        self,
-        validate: bool = True,
-        ignore: list[str] | None = None,
-        context: dict[str, Any] | None = None,
-    ) -> dict:
-        context = context or {}
-        ignore = ignore or []
-        condition = self._get("condition", Undefined)  # type: ignore[attr-defined]
-        copy = self  # don't copy unless we need to
-        if condition is not Undefined:
-            if isinstance(condition, core.SchemaBase):
-                pass
-            elif "field" in condition and "type" not in condition:
-                kwds = parse_shorthand(condition["field"], context.get("data", None))
-                copy = self.copy(deep=["condition"])  # type: ignore[attr-defined]
-                copy["condition"].update(kwds)
-        return super(ValueChannelMixin, copy).to_dict(
-            validate=validate, ignore=ignore, context=context
-        )
-
+    def to_dict(self, validate: bool=True, ignore: list[str] | None=None, context: dict[str, Any] | None=None) -> dict:
+        pass
 
 class DatumChannelMixin:
     _encoding_name: str
 
-    def to_dict(
-        self,
-        validate: bool = True,
-        ignore: list[str] | None = None,
-        context: dict[str, Any] | None = None,
-    ) -> dict:
-        context = context or {}
-        ignore = ignore or []
-        datum = self._get("datum", Undefined)  # type: ignore[attr-defined] # noqa
-        copy = self  # don't copy unless we need to
-        return super(DatumChannelMixin, copy).to_dict(
-            validate=validate, ignore=ignore, context=context
-        )
-
+    def to_dict(self, validate: bool=True, ignore: list[str] | None=None, context: dict[str, Any] | None=None) -> dict:
+        pass
 
 @with_property_setters
 class Angle(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber):
-    r"""
+    """
     Angle schema wrapper.
 
     Parameters
@@ -323,8 +97,8 @@ class Angle(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDef
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -484,311 +258,99 @@ class Angle(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDef
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "angle"
+    _encoding_name = 'angle'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Angle: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Angle: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Angle: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Angle: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Angle: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> Angle: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Angle: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> Angle: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Angle: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Angle: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Angle: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Angle: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Angle: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Angle: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Angle:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Angle:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Angle:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Angle:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> Angle:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Angle:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> Angle:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Angle:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Angle:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Angle:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Angle:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Angle:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Angle:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class AngleDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber):
@@ -897,59 +459,38 @@ class AngleDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnum
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "angle"
+    _encoding_name = 'angle'
 
     @overload
-    def bandPosition(self, _: float, /) -> AngleDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> AngleDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> AngleDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> AngleDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> AngleDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> AngleDatum: ...
+    def bandPosition(self, _: float, /) -> AngleDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> AngleDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> AngleDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> AngleDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> AngleDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> AngleDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class AngleValue(
-    ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber
-):
+class AngleValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber):
     """
     AngleValue schema wrapper.
 
@@ -962,129 +503,43 @@ class AngleValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "angle"
+    _encoding_name = 'angle'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> AngleValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> AngleValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> AngleValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> AngleValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> AngleValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> AngleValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> AngleValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> AngleValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> AngleValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> AngleValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> AngleValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> AngleValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> AngleValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> AngleValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
 
-
 @with_property_setters
-class Color(
-    FieldChannelMixin,
-    core.FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull,
-):
-    r"""
+class Color(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull):
+    """
     Color schema wrapper.
 
     Parameters
@@ -1141,8 +596,8 @@ class Color(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -1302,318 +757,102 @@ class Color(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "color"
+    _encoding_name = 'color'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Color: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Color: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Color: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Color: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Color: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Color: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Color: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Color: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> Color: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Color: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Color: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> Color: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Color: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Color: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Color: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Color: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Color: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Color: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Color: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Color: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Color: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Color: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Color:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Color:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Color:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Color:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Color:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Color:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Color:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Color:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> Color:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Color:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Color:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> Color:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Color:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Color:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Color:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Color:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Color:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Color:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Color:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Color:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Color:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Color:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class ColorDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefGradientstringnull
-):
+class ColorDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefGradientstringnull):
     """
     ColorDatum schema wrapper.
 
@@ -1719,60 +958,38 @@ class ColorDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "color"
+    _encoding_name = 'color'
 
     @overload
-    def bandPosition(self, _: float, /) -> ColorDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ColorDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ColorDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> ColorDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> ColorDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> ColorDatum: ...
+    def bandPosition(self, _: float, /) -> ColorDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ColorDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ColorDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> ColorDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> ColorDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> ColorDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class ColorValue(
-    ValueChannelMixin,
-    core.ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull,
-):
+class ColorValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull):
     """
     ColorValue schema wrapper.
 
@@ -1785,126 +1002,43 @@ class ColorValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "color"
+    _encoding_name = 'color'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> ColorValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> ColorValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> ColorValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> ColorValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ColorValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ColorValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> ColorValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> ColorValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> ColorValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> ColorValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> ColorValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ColorValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ColorValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> ColorValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Column(FieldChannelMixin, core.RowColumnEncodingFieldDef):
-    r"""
+    """
     Column schema wrapper.
 
     Parameters
@@ -1972,8 +1106,8 @@ class Column(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -2107,194 +1241,91 @@ class Column(FieldChannelMixin, core.RowColumnEncodingFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "column"
+    _encoding_name = 'column'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Column: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Column: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Column: ...
-    @overload
-    def align(self, _: LayoutAlign_T, /) -> Column: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Column: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Column: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Column: ...
-    @overload
-    def center(self, _: bool, /) -> Column: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Column: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Column: ...
-    @overload
-    def header(self, _: Header | None, /) -> Column: ...
-    @overload
-    def header(
-        self,
-        *,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        labelAngle: Optional[float] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        orient: Optional[SchemaBase | Orient_T] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Column: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | EncodingSortField
-        | Sequence[DateTime | Temporal]
-        | SortOrder_T
-        | None,
-        /,
-    ) -> Column: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Column: ...
-    @overload
-    def spacing(self, _: float, /) -> Column: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Column: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Column: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Column: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Column: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Column:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        align: Optional[SchemaBase | LayoutAlign_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        center: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        header: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | SortOrder_T
-            | None
-        ] = Undefined,
-        spacing: Optional[float] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            align=align,
-            bandPosition=bandPosition,
-            bin=bin,
-            center=center,
-            field=field,
-            header=header,
-            sort=sort,
-            spacing=spacing,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Column:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Column:
+        pass
+
+    @overload
+    def align(self, _: LayoutAlign_T, /) -> Column:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Column:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Column:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Column:
+        pass
+
+    @overload
+    def center(self, _: bool, /) -> Column:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Column:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Column:
+        pass
+
+    @overload
+    def header(self, _: Header | None, /) -> Column:
+        pass
+
+    @overload
+    def header(self, *, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, labelAngle: Optional[float]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOrient: Optional[SchemaBase | Orient_T]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, orient: Optional[SchemaBase | Orient_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, titleAngle: Optional[float]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[SchemaBase | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Column:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | EncodingSortField | Sequence[DateTime | Temporal] | SortOrder_T | None, /) -> Column:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Column:
+        pass
+
+    @overload
+    def spacing(self, _: float, /) -> Column:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Column:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Column:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Column:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Column:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, align: Optional[SchemaBase | LayoutAlign_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, center: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, header: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | SortOrder_T | None]=Undefined, spacing: Optional[float]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, align=align, bandPosition=bandPosition, bin=bin, center=center, field=field, header=header, sort=sort, spacing=spacing, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class Description(FieldChannelMixin, core.StringFieldDefWithCondition):
-    r"""
+    """
     Description schema wrapper.
 
     Parameters
@@ -2351,8 +1382,8 @@ class Description(FieldChannelMixin, core.StringFieldDefWithCondition):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -2489,140 +1520,87 @@ class Description(FieldChannelMixin, core.StringFieldDefWithCondition):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "description"
+    _encoding_name = 'description'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Description: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Description: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Description: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Description: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Description: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Description: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Description: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Description: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringExprRef], /
-    ) -> Description: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Description: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Description: ...
-    @overload
-    def format(self, _: str, /) -> Description: ...
-    @overload
-    def format(
-        self,
-        *,
-        date: Optional[str] = Undefined,
-        day: Optional[str] = Undefined,
-        hours: Optional[str] = Undefined,
-        milliseconds: Optional[str] = Undefined,
-        minutes: Optional[str] = Undefined,
-        month: Optional[str] = Undefined,
-        quarter: Optional[str] = Undefined,
-        seconds: Optional[str] = Undefined,
-        week: Optional[str] = Undefined,
-        year: Optional[str] = Undefined,
-    ) -> Description: ...
-    @overload
-    def format(self, _: Map, /) -> Description: ...
-    @overload
-    def formatType(self, _: str, /) -> Description: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Description: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Description: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Description: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Description: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Description:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Description:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Description:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Description:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Description:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Description:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Description:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Description:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringExprRef], /) -> Description:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Description:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Description:
+        pass
+
+    @overload
+    def format(self, _: str, /) -> Description:
+        pass
+
+    @overload
+    def format(self, *, date: Optional[str]=Undefined, day: Optional[str]=Undefined, hours: Optional[str]=Undefined, milliseconds: Optional[str]=Undefined, minutes: Optional[str]=Undefined, month: Optional[str]=Undefined, quarter: Optional[str]=Undefined, seconds: Optional[str]=Undefined, week: Optional[str]=Undefined, year: Optional[str]=Undefined) -> Description:
+        pass
+
+    @overload
+    def format(self, _: Map, /) -> Description:
+        pass
+
+    @overload
+    def formatType(self, _: str, /) -> Description:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Description:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Description:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Description:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Description:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class DescriptionValue(ValueChannelMixin, core.StringValueDefWithCondition):
@@ -2638,126 +1616,43 @@ class DescriptionValue(ValueChannelMixin, core.StringValueDefWithCondition):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "description"
+    _encoding_name = 'description'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> DescriptionValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> DescriptionValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> DescriptionValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> DescriptionValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> DescriptionValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> DescriptionValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringnullExprRef], /
-    ) -> DescriptionValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> DescriptionValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> DescriptionValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> DescriptionValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> DescriptionValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> DescriptionValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> DescriptionValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringnullExprRef], /) -> DescriptionValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Detail(FieldChannelMixin, core.FieldDefWithoutScale):
-    r"""
+    """
     Detail schema wrapper.
 
     Definition object for a data field, its type and transformation of an encoding channel.
@@ -2809,8 +1704,8 @@ class Detail(FieldChannelMixin, core.FieldDefWithoutScale):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -2910,98 +1805,63 @@ class Detail(FieldChannelMixin, core.FieldDefWithoutScale):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "detail"
+    _encoding_name = 'detail'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Detail: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Detail: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Detail: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Detail: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Detail: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Detail: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Detail: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Detail: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Detail: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Detail: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Detail: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Detail: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Detail:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Detail:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Detail:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Detail:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Detail:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Detail:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Detail:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Detail:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Detail:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Detail:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Detail:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Detail:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class Facet(FieldChannelMixin, core.FacetEncodingFieldDef):
-    r"""
+    """
     Facet schema wrapper.
 
     Parameters
@@ -3103,8 +1963,8 @@ class Facet(FieldChannelMixin, core.FacetEncodingFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -3240,216 +2100,111 @@ class Facet(FieldChannelMixin, core.FacetEncodingFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "facet"
+    _encoding_name = 'facet'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Facet: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Facet: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Facet: ...
-    @overload
-    def align(self, _: RowColKwds[LayoutAlign_T] | LayoutAlign_T, /) -> Facet: ...
-    @overload
-    def align(
-        self,
-        *,
-        column: Optional[SchemaBase | LayoutAlign_T] = Undefined,
-        row: Optional[SchemaBase | LayoutAlign_T] = Undefined,
-    ) -> Facet: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Facet: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Facet: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Facet: ...
-    @overload
-    def bounds(self, _: Literal["full", "flush"], /) -> Facet: ...
-    @overload
-    def center(self, _: bool | RowColKwds[bool], /) -> Facet: ...
-    @overload
-    def center(
-        self, *, column: Optional[bool] = Undefined, row: Optional[bool] = Undefined
-    ) -> Facet: ...
-    @overload
-    def columns(self, _: float, /) -> Facet: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Facet: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Facet: ...
-    @overload
-    def header(self, _: Header | None, /) -> Facet: ...
-    @overload
-    def header(
-        self,
-        *,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        labelAngle: Optional[float] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        orient: Optional[SchemaBase | Orient_T] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Facet: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | EncodingSortField
-        | Sequence[DateTime | Temporal]
-        | SortOrder_T
-        | None,
-        /,
-    ) -> Facet: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Facet: ...
-    @overload
-    def spacing(self, _: float | RowColKwds[float], /) -> Facet: ...
-    @overload
-    def spacing(
-        self, *, column: Optional[float] = Undefined, row: Optional[float] = Undefined
-    ) -> Facet: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Facet: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Facet: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Facet: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Facet: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Facet:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        bounds: Optional[Literal["full", "flush"]] = Undefined,
-        center: Optional[bool | SchemaBase | Map] = Undefined,
-        columns: Optional[float] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        header: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | SortOrder_T
-            | None
-        ] = Undefined,
-        spacing: Optional[float | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            align=align,
-            bandPosition=bandPosition,
-            bin=bin,
-            bounds=bounds,
-            center=center,
-            columns=columns,
-            field=field,
-            header=header,
-            sort=sort,
-            spacing=spacing,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Facet:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def align(self, _: RowColKwds[LayoutAlign_T] | LayoutAlign_T, /) -> Facet:
+        pass
+
+    @overload
+    def align(self, *, column: Optional[SchemaBase | LayoutAlign_T]=Undefined, row: Optional[SchemaBase | LayoutAlign_T]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Facet:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Facet:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def bounds(self, _: Literal['full', 'flush'], /) -> Facet:
+        pass
+
+    @overload
+    def center(self, _: bool | RowColKwds[bool], /) -> Facet:
+        pass
+
+    @overload
+    def center(self, *, column: Optional[bool]=Undefined, row: Optional[bool]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def columns(self, _: float, /) -> Facet:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Facet:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def header(self, _: Header | None, /) -> Facet:
+        pass
+
+    @overload
+    def header(self, *, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, labelAngle: Optional[float]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOrient: Optional[SchemaBase | Orient_T]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, orient: Optional[SchemaBase | Orient_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, titleAngle: Optional[float]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[SchemaBase | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | EncodingSortField | Sequence[DateTime | Temporal] | SortOrder_T | None, /) -> Facet:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def spacing(self, _: float | RowColKwds[float], /) -> Facet:
+        pass
+
+    @overload
+    def spacing(self, *, column: Optional[float]=Undefined, row: Optional[float]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Facet:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Facet:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Facet:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Facet:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, align: Optional[SchemaBase | Map | LayoutAlign_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, bounds: Optional[Literal['full', 'flush']]=Undefined, center: Optional[bool | SchemaBase | Map]=Undefined, columns: Optional[float]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, header: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | SortOrder_T | None]=Undefined, spacing: Optional[float | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, align=align, bandPosition=bandPosition, bin=bin, bounds=bounds, center=center, columns=columns, field=field, header=header, sort=sort, spacing=spacing, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class Fill(
-    FieldChannelMixin,
-    core.FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull,
-):
-    r"""
+class Fill(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull):
+    """
     Fill schema wrapper.
 
     Parameters
@@ -3506,8 +2261,8 @@ class Fill(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -3667,318 +2422,102 @@ class Fill(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "fill"
+    _encoding_name = 'fill'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Fill: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Fill: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Fill: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Fill: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Fill: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> Fill: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Fill: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> Fill: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Fill: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Fill: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Fill: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Fill: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Fill: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Fill: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Fill:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Fill:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Fill:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Fill:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> Fill:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Fill:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> Fill:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Fill:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Fill:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Fill:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Fill:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Fill:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Fill:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class FillDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefGradientstringnull
-):
+class FillDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefGradientstringnull):
     """
     FillDatum schema wrapper.
 
@@ -4084,60 +2623,38 @@ class FillDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "fill"
+    _encoding_name = 'fill'
 
     @overload
-    def bandPosition(self, _: float, /) -> FillDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> FillDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> FillDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> FillDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> FillDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> FillDatum: ...
+    def bandPosition(self, _: float, /) -> FillDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> FillDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> FillDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> FillDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> FillDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> FillDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class FillValue(
-    ValueChannelMixin,
-    core.ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull,
-):
+class FillValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull):
     """
     FillValue schema wrapper.
 
@@ -4150,128 +2667,43 @@ class FillValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "fill"
+    _encoding_name = 'fill'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> FillValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> FillValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> FillValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> FillValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> FillValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> FillValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> FillValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> FillValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> FillValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> FillValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> FillValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> FillValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> FillValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> FillValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
 
-
 @with_property_setters
-class FillOpacity(
-    FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber
-):
-    r"""
+class FillOpacity(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber):
+    """
     FillOpacity schema wrapper.
 
     Parameters
@@ -4328,8 +2760,8 @@ class FillOpacity(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -4489,322 +2921,102 @@ class FillOpacity(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "fillOpacity"
+    _encoding_name = 'fillOpacity'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> FillOpacity: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> FillOpacity: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> FillOpacity: ...
-    @overload
-    def bandPosition(self, _: float, /) -> FillOpacity: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> FillOpacity: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> FillOpacity: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> FillOpacity: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> FillOpacity: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> FillOpacity: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> FillOpacity: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> FillOpacity: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> FillOpacity: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> FillOpacity: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> FillOpacity: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> FillOpacity:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> FillOpacity:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> FillOpacity:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> FillOpacity:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> FillOpacity:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> FillOpacity:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> FillOpacity:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> FillOpacity:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> FillOpacity:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> FillOpacity:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> FillOpacity:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> FillOpacity:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> FillOpacity:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class FillOpacityDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber
-):
+class FillOpacityDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber):
     """
     FillOpacityDatum schema wrapper.
 
@@ -4910,59 +3122,38 @@ class FillOpacityDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "fillOpacity"
+    _encoding_name = 'fillOpacity'
 
     @overload
-    def bandPosition(self, _: float, /) -> FillOpacityDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> FillOpacityDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> FillOpacityDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> FillOpacityDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> FillOpacityDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> FillOpacityDatum: ...
+    def bandPosition(self, _: float, /) -> FillOpacityDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> FillOpacityDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> FillOpacityDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> FillOpacityDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> FillOpacityDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> FillOpacityDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class FillOpacityValue(
-    ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber
-):
+class FillOpacityValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber):
     """
     FillOpacityValue schema wrapper.
 
@@ -4975,126 +3166,43 @@ class FillOpacityValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "fillOpacity"
+    _encoding_name = 'fillOpacity'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> FillOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> FillOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> FillOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> FillOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> FillOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> FillOpacityValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> FillOpacityValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> FillOpacityValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> FillOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> FillOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> FillOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> FillOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> FillOpacityValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> FillOpacityValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Href(FieldChannelMixin, core.StringFieldDefWithCondition):
-    r"""
+    """
     Href schema wrapper.
 
     Parameters
@@ -5151,8 +3259,8 @@ class Href(FieldChannelMixin, core.StringFieldDefWithCondition):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -5289,134 +3397,87 @@ class Href(FieldChannelMixin, core.StringFieldDefWithCondition):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "href"
+    _encoding_name = 'href'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Href: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Href: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Href: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Href: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Href: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Href: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Href: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Href: ...
-    @overload
-    def condition(self, _: list[core.ConditionalValueDefstringExprRef], /) -> Href: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Href: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Href: ...
-    @overload
-    def format(self, _: str, /) -> Href: ...
-    @overload
-    def format(
-        self,
-        *,
-        date: Optional[str] = Undefined,
-        day: Optional[str] = Undefined,
-        hours: Optional[str] = Undefined,
-        milliseconds: Optional[str] = Undefined,
-        minutes: Optional[str] = Undefined,
-        month: Optional[str] = Undefined,
-        quarter: Optional[str] = Undefined,
-        seconds: Optional[str] = Undefined,
-        week: Optional[str] = Undefined,
-        year: Optional[str] = Undefined,
-    ) -> Href: ...
-    @overload
-    def format(self, _: Map, /) -> Href: ...
-    @overload
-    def formatType(self, _: str, /) -> Href: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Href: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Href: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Href: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Href: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Href:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Href:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Href:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Href:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Href:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Href:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Href:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Href:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringExprRef], /) -> Href:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Href:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Href:
+        pass
+
+    @overload
+    def format(self, _: str, /) -> Href:
+        pass
+
+    @overload
+    def format(self, *, date: Optional[str]=Undefined, day: Optional[str]=Undefined, hours: Optional[str]=Undefined, milliseconds: Optional[str]=Undefined, minutes: Optional[str]=Undefined, month: Optional[str]=Undefined, quarter: Optional[str]=Undefined, seconds: Optional[str]=Undefined, week: Optional[str]=Undefined, year: Optional[str]=Undefined) -> Href:
+        pass
+
+    @overload
+    def format(self, _: Map, /) -> Href:
+        pass
+
+    @overload
+    def formatType(self, _: str, /) -> Href:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Href:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Href:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Href:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Href:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class HrefValue(ValueChannelMixin, core.StringValueDefWithCondition):
@@ -5432,126 +3493,43 @@ class HrefValue(ValueChannelMixin, core.StringValueDefWithCondition):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "href"
+    _encoding_name = 'href'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> HrefValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> HrefValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> HrefValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> HrefValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> HrefValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> HrefValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringnullExprRef], /
-    ) -> HrefValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> HrefValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> HrefValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> HrefValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> HrefValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> HrefValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> HrefValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringnullExprRef], /) -> HrefValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Key(FieldChannelMixin, core.FieldDefWithoutScale):
-    r"""
+    """
     Key schema wrapper.
 
     Definition object for a data field, its type and transformation of an encoding channel.
@@ -5603,8 +3581,8 @@ class Key(FieldChannelMixin, core.FieldDefWithoutScale):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -5704,94 +3682,63 @@ class Key(FieldChannelMixin, core.FieldDefWithoutScale):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "key"
+    _encoding_name = 'key'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Key: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Key: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Key: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Key: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Key: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Key: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Key: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Key: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Key: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Key: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Key: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Key: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Key:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Key:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Key:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Key:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Key:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Key:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Key:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Key:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Key:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Key:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Key:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Key:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class Latitude(FieldChannelMixin, core.LatLongFieldDef):
-    r"""
+    """
     Latitude schema wrapper.
 
     Parameters
@@ -5841,8 +3788,8 @@ class Latitude(FieldChannelMixin, core.LatLongFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -5942,79 +3889,55 @@ class Latitude(FieldChannelMixin, core.LatLongFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "latitude"
+    _encoding_name = 'latitude'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Latitude: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Latitude: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Latitude: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Latitude: ...
-    @overload
-    def bin(self, _: None, /) -> Latitude: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Latitude: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Latitude: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Latitude: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Latitude: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Latitude: ...
-    @overload
-    def type(self, _: Literal["quantitative"], /) -> Latitude: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Latitude:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[Literal["quantitative"]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Latitude:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Latitude:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Latitude:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> Latitude:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Latitude:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Latitude:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Latitude:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Latitude:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Latitude:
+        pass
+
+    @overload
+    def type(self, _: Literal['quantitative'], /) -> Latitude:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[Literal['quantitative']]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class LatitudeDatum(DatumChannelMixin, core.DatumDef):
@@ -6116,33 +4039,27 @@ class LatitudeDatum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "latitude"
+    _encoding_name = 'latitude'
 
     @overload
-    def bandPosition(self, _: float, /) -> LatitudeDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> LatitudeDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> LatitudeDatum: ...
+    def bandPosition(self, _: float, /) -> LatitudeDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> LatitudeDatum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> LatitudeDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class Latitude2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     Latitude2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -6195,8 +4112,8 @@ class Latitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -6230,75 +4147,51 @@ class Latitude2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "latitude2"
+    _encoding_name = 'latitude2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Latitude2: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Latitude2: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Latitude2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Latitude2: ...
-    @overload
-    def bin(self, _: None, /) -> Latitude2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Latitude2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Latitude2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Latitude2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Latitude2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Latitude2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Latitude2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Latitude2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Latitude2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Latitude2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> Latitude2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Latitude2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Latitude2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Latitude2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Latitude2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Latitude2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class Latitude2Datum(DatumChannelMixin, core.DatumDef):
@@ -6400,29 +4293,23 @@ class Latitude2Datum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "latitude2"
+    _encoding_name = 'latitude2'
 
     @overload
-    def bandPosition(self, _: float, /) -> Latitude2Datum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Latitude2Datum: ...
-    @overload
-    def type(self, _: Type_T, /) -> Latitude2Datum: ...
+    def bandPosition(self, _: float, /) -> Latitude2Datum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Latitude2Datum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> Latitude2Datum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class Latitude2Value(ValueChannelMixin, core.PositionValueDef):
@@ -6439,17 +4326,15 @@ class Latitude2Value(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "latitude2"
+    _encoding_name = 'latitude2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class Longitude(FieldChannelMixin, core.LatLongFieldDef):
-    r"""
+    """
     Longitude schema wrapper.
 
     Parameters
@@ -6499,8 +4384,8 @@ class Longitude(FieldChannelMixin, core.LatLongFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -6600,79 +4485,55 @@ class Longitude(FieldChannelMixin, core.LatLongFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "longitude"
+    _encoding_name = 'longitude'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Longitude: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Longitude: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Longitude: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Longitude: ...
-    @overload
-    def bin(self, _: None, /) -> Longitude: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Longitude: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Longitude: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Longitude: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Longitude: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Longitude: ...
-    @overload
-    def type(self, _: Literal["quantitative"], /) -> Longitude: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Longitude:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[Literal["quantitative"]] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Longitude:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Longitude:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Longitude:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> Longitude:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Longitude:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Longitude:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Longitude:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Longitude:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Longitude:
+        pass
+
+    @overload
+    def type(self, _: Literal['quantitative'], /) -> Longitude:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[Literal['quantitative']]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class LongitudeDatum(DatumChannelMixin, core.DatumDef):
@@ -6774,33 +4635,27 @@ class LongitudeDatum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "longitude"
+    _encoding_name = 'longitude'
 
     @overload
-    def bandPosition(self, _: float, /) -> LongitudeDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> LongitudeDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> LongitudeDatum: ...
+    def bandPosition(self, _: float, /) -> LongitudeDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> LongitudeDatum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> LongitudeDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class Longitude2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     Longitude2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -6853,8 +4708,8 @@ class Longitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -6888,75 +4743,51 @@ class Longitude2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "longitude2"
+    _encoding_name = 'longitude2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Longitude2: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Longitude2: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Longitude2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Longitude2: ...
-    @overload
-    def bin(self, _: None, /) -> Longitude2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Longitude2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Longitude2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Longitude2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Longitude2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Longitude2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Longitude2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Longitude2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Longitude2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Longitude2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> Longitude2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Longitude2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Longitude2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Longitude2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Longitude2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Longitude2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class Longitude2Datum(DatumChannelMixin, core.DatumDef):
@@ -7058,29 +4889,23 @@ class Longitude2Datum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "longitude2"
+    _encoding_name = 'longitude2'
 
     @overload
-    def bandPosition(self, _: float, /) -> Longitude2Datum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Longitude2Datum: ...
-    @overload
-    def type(self, _: Type_T, /) -> Longitude2Datum: ...
+    def bandPosition(self, _: float, /) -> Longitude2Datum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Longitude2Datum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> Longitude2Datum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class Longitude2Value(ValueChannelMixin, core.PositionValueDef):
@@ -7097,19 +4922,15 @@ class Longitude2Value(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "longitude2"
+    _encoding_name = 'longitude2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
-class Opacity(
-    FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber
-):
-    r"""
+class Opacity(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber):
+    """
     Opacity schema wrapper.
 
     Parameters
@@ -7166,8 +4987,8 @@ class Opacity(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -7327,317 +5148,99 @@ class Opacity(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "opacity"
+    _encoding_name = 'opacity'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Opacity: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Opacity: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Opacity: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Opacity: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Opacity: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> Opacity: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Opacity: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> Opacity: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Opacity: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Opacity: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Opacity: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Opacity: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Opacity: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Opacity: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Opacity:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Opacity:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Opacity:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Opacity:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> Opacity:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Opacity:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> Opacity:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Opacity:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Opacity:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Opacity:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Opacity:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Opacity:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Opacity:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class OpacityDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber):
@@ -7746,59 +5349,38 @@ class OpacityDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefn
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "opacity"
+    _encoding_name = 'opacity'
 
     @overload
-    def bandPosition(self, _: float, /) -> OpacityDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> OpacityDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> OpacityDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> OpacityDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> OpacityDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> OpacityDatum: ...
+    def bandPosition(self, _: float, /) -> OpacityDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> OpacityDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> OpacityDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> OpacityDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> OpacityDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> OpacityDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class OpacityValue(
-    ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber
-):
+class OpacityValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber):
     """
     OpacityValue schema wrapper.
 
@@ -7811,126 +5393,43 @@ class OpacityValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "opacity"
+    _encoding_name = 'opacity'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> OpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> OpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> OpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> OpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> OpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> OpacityValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> OpacityValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> OpacityValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> OpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> OpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> OpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> OpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> OpacityValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> OpacityValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Order(FieldChannelMixin, core.OrderFieldDef):
-    r"""
+    """
     Order schema wrapper.
 
     Parameters
@@ -7980,8 +5479,8 @@ class Order(FieldChannelMixin, core.OrderFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -8083,94 +5582,63 @@ class Order(FieldChannelMixin, core.OrderFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "order"
+    _encoding_name = 'order'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Order: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Order: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Order: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Order: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Order: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Order: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Order: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Order: ...
-    @overload
-    def sort(self, _: SortOrder_T, /) -> Order: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Order: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Order: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Order: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Order: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Order:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        sort: Optional[SchemaBase | SortOrder_T] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Order:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Order:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Order:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Order:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Order:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Order:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Order:
+        pass
+
+    @overload
+    def sort(self, _: SortOrder_T, /) -> Order:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Order:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Order:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Order:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Order:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, sort: Optional[SchemaBase | SortOrder_T]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class OrderValue(ValueChannelMixin, core.OrderValueDef):
@@ -8191,40 +5659,27 @@ class OrderValue(ValueChannelMixin, core.OrderValueDef):
         value definitions <https://vega.github.io/vega-lite/docs/condition.html#value>`__
         since Vega-Lite only allows at most one encoded field per encoding channel.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "order"
+    _encoding_name = 'order'
 
     @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float] = Undefined,
-    ) -> OrderValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float] = Undefined,
-    ) -> OrderValue: ...
-    @overload
-    def condition(self, _: list[core.ConditionalValueDefnumber], /) -> OrderValue: ...
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float]=Undefined) -> OrderValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float]=Undefined) -> OrderValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumber], /) -> OrderValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Radius(FieldChannelMixin, core.PositionFieldDefBase):
-    r"""
+    """
     Radius schema wrapper.
 
     Parameters
@@ -8274,8 +5729,8 @@ class Radius(FieldChannelMixin, core.PositionFieldDefBase):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -8456,189 +5911,83 @@ class Radius(FieldChannelMixin, core.PositionFieldDefBase):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "radius"
+    _encoding_name = 'radius'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Radius: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Radius: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Radius: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Radius: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Radius: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Radius: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Radius: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Radius: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Radius: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Radius: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Radius: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Radius: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Radius: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> Radius: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Radius: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Radius: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Radius: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Radius: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Radius:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            scale=scale,
-            sort=sort,
-            stack=stack,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Radius:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Radius:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Radius:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Radius:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Radius:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Radius:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Radius:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Radius:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Radius:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Radius:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Radius:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Radius:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> Radius:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Radius:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Radius:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Radius:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Radius:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, scale=scale, sort=sort, stack=stack, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class RadiusDatum(DatumChannelMixin, core.PositionDatumDefBase):
@@ -8783,91 +6132,35 @@ class RadiusDatum(DatumChannelMixin, core.PositionDatumDefBase):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "radius"
+    _encoding_name = 'radius'
 
     @overload
-    def bandPosition(self, _: float, /) -> RadiusDatum: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> RadiusDatum: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> RadiusDatum: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> RadiusDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> RadiusDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> RadiusDatum: ...
+    def bandPosition(self, _: float, /) -> RadiusDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            scale=scale,
-            stack=stack,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def scale(self, _: Scale | None, /) -> RadiusDatum:
+        pass
 
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> RadiusDatum:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> RadiusDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> RadiusDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> RadiusDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, scale=scale, stack=stack, title=title, type=type, **kwds)
 
 @with_property_setters
 class RadiusValue(ValueChannelMixin, core.PositionValueDef):
@@ -8884,17 +6177,15 @@ class RadiusValue(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "radius"
+    _encoding_name = 'radius'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class Radius2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     Radius2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -8947,8 +6238,8 @@ class Radius2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -8982,75 +6273,51 @@ class Radius2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "radius2"
+    _encoding_name = 'radius2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Radius2: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Radius2: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Radius2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Radius2: ...
-    @overload
-    def bin(self, _: None, /) -> Radius2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Radius2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Radius2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Radius2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Radius2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Radius2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Radius2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Radius2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Radius2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Radius2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> Radius2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Radius2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Radius2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Radius2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Radius2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Radius2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class Radius2Datum(DatumChannelMixin, core.DatumDef):
@@ -9152,29 +6419,23 @@ class Radius2Datum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "radius2"
+    _encoding_name = 'radius2'
 
     @overload
-    def bandPosition(self, _: float, /) -> Radius2Datum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Radius2Datum: ...
-    @overload
-    def type(self, _: Type_T, /) -> Radius2Datum: ...
+    def bandPosition(self, _: float, /) -> Radius2Datum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Radius2Datum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> Radius2Datum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class Radius2Value(ValueChannelMixin, core.PositionValueDef):
@@ -9191,17 +6452,15 @@ class Radius2Value(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "radius2"
+    _encoding_name = 'radius2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class Row(FieldChannelMixin, core.RowColumnEncodingFieldDef):
-    r"""
+    """
     Row schema wrapper.
 
     Parameters
@@ -9269,8 +6528,8 @@ class Row(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -9404,193 +6663,91 @@ class Row(FieldChannelMixin, core.RowColumnEncodingFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "row"
+    _encoding_name = 'row'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Row: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Row: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Row: ...
-    @overload
-    def align(self, _: LayoutAlign_T, /) -> Row: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Row: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Row: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Row: ...
-    @overload
-    def center(self, _: bool, /) -> Row: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Row: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Row: ...
-    @overload
-    def header(self, _: Header | None, /) -> Row: ...
-    @overload
-    def header(
-        self,
-        *,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        labelAngle: Optional[float] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        orient: Optional[SchemaBase | Orient_T] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[SchemaBase | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[SchemaBase | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Row: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | EncodingSortField
-        | Sequence[DateTime | Temporal]
-        | SortOrder_T
-        | None,
-        /,
-    ) -> Row: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Row: ...
-    @overload
-    def spacing(self, _: float, /) -> Row: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Row: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Row: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Row: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Row: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Row:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        align: Optional[SchemaBase | LayoutAlign_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        center: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        header: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | SortOrder_T
-            | None
-        ] = Undefined,
-        spacing: Optional[float] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            align=align,
-            bandPosition=bandPosition,
-            bin=bin,
-            center=center,
-            field=field,
-            header=header,
-            sort=sort,
-            spacing=spacing,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Row:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Row:
+        pass
+
+    @overload
+    def align(self, _: LayoutAlign_T, /) -> Row:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Row:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Row:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Row:
+        pass
+
+    @overload
+    def center(self, _: bool, /) -> Row:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Row:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Row:
+        pass
+
+    @overload
+    def header(self, _: Header | None, /) -> Row:
+        pass
+
+    @overload
+    def header(self, *, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, labelAngle: Optional[float]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOrient: Optional[SchemaBase | Orient_T]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, orient: Optional[SchemaBase | Orient_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[SchemaBase | TitleAnchor_T]=Undefined, titleAngle: Optional[float]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[SchemaBase | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Row:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | EncodingSortField | Sequence[DateTime | Temporal] | SortOrder_T | None, /) -> Row:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Row:
+        pass
+
+    @overload
+    def spacing(self, _: float, /) -> Row:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Row:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Row:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Row:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Row:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, align: Optional[SchemaBase | LayoutAlign_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, center: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, header: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | SortOrder_T | None]=Undefined, spacing: Optional[float]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, align=align, bandPosition=bandPosition, bin=bin, center=center, field=field, header=header, sort=sort, spacing=spacing, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class Shape(
-    FieldChannelMixin,
-    core.FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull,
-):
-    r"""
+class Shape(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefTypeForShapestringnull):
+    """
     Shape schema wrapper.
 
     Parameters
@@ -9647,8 +6804,8 @@ class Shape(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -9808,318 +6965,102 @@ class Shape(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "shape"
+    _encoding_name = 'shape'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Shape: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Shape: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Shape: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Shape: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Shape: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringnullExprRef], /
-    ) -> Shape: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Shape: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> Shape: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Shape: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Shape: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Shape: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Shape: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Shape: ...
-    @overload
-    def type(self, _: TypeForShape_T, /) -> Shape: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Shape:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | TypeForShape_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Shape:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Shape:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Shape:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringnullExprRef], /) -> Shape:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Shape:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> Shape:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Shape:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Shape:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Shape:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Shape:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Shape:
+        pass
+
+    @overload
+    def type(self, _: TypeForShape_T, /) -> Shape:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | TypeForShape_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class ShapeDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefstringnull
-):
+class ShapeDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefstringnull):
     """
     ShapeDatum schema wrapper.
 
@@ -10225,60 +7166,38 @@ class ShapeDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "shape"
+    _encoding_name = 'shape'
 
     @overload
-    def bandPosition(self, _: float, /) -> ShapeDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ShapeDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ShapeDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringnullExprRef], /
-    ) -> ShapeDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> ShapeDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> ShapeDatum: ...
+    def bandPosition(self, _: float, /) -> ShapeDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ShapeDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ShapeDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringnullExprRef], /) -> ShapeDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> ShapeDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> ShapeDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class ShapeValue(
-    ValueChannelMixin,
-    core.ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull,
-):
+class ShapeValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefTypeForShapestringnull):
     """
     ShapeValue schema wrapper.
 
@@ -10291,126 +7210,43 @@ class ShapeValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "shape"
+    _encoding_name = 'shape'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | TypeForShape_T] = Undefined,
-    ) -> ShapeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> ShapeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | TypeForShape_T] = Undefined,
-    ) -> ShapeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> ShapeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ShapeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> ShapeValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringnullExprRef], /
-    ) -> ShapeValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | TypeForShape_T]=Undefined) -> ShapeValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> ShapeValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | TypeForShape_T]=Undefined) -> ShapeValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> ShapeValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ShapeValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> ShapeValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringnullExprRef], /) -> ShapeValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Size(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber):
-    r"""
+    """
     Size schema wrapper.
 
     Parameters
@@ -10467,8 +7303,8 @@ class Size(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefn
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -10628,311 +7464,99 @@ class Size(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefn
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "size"
+    _encoding_name = 'size'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Size: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Size: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Size: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Size: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Size: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Size: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Size: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Size: ...
-    @overload
-    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> Size: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Size: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Size: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> Size: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Size: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Size: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Size: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Size: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Size: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Size: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Size: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Size: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Size: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Size: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Size:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Size:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Size:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Size:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Size:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Size:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Size:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> Size:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> Size:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Size:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Size:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> Size:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Size:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Size:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Size:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Size:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Size:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Size:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Size:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Size:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Size:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Size:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class SizeDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber):
@@ -11041,59 +7665,38 @@ class SizeDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumb
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "size"
+    _encoding_name = 'size'
 
     @overload
-    def bandPosition(self, _: float, /) -> SizeDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> SizeDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> SizeDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> SizeDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> SizeDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> SizeDatum: ...
+    def bandPosition(self, _: float, /) -> SizeDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> SizeDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> SizeDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> SizeDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> SizeDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> SizeDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class SizeValue(
-    ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber
-):
+class SizeValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber):
     """
     SizeValue schema wrapper.
 
@@ -11106,129 +7709,43 @@ class SizeValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "size"
+    _encoding_name = 'size'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> SizeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> SizeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> SizeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> SizeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> SizeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> SizeValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> SizeValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> SizeValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> SizeValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> SizeValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> SizeValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> SizeValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> SizeValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> SizeValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
 
-
 @with_property_setters
-class Stroke(
-    FieldChannelMixin,
-    core.FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull,
-):
-    r"""
+class Stroke(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefGradientstringnull):
+    """
     Stroke schema wrapper.
 
     Parameters
@@ -11285,8 +7802,8 @@ class Stroke(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -11446,322 +7963,102 @@ class Stroke(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "stroke"
+    _encoding_name = 'stroke'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Stroke: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Stroke: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Stroke: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Stroke: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Stroke: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> Stroke: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Stroke: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> Stroke: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Stroke: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Stroke: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Stroke: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Stroke: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Stroke: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Stroke: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Stroke:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Stroke:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Stroke:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Stroke:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> Stroke:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Stroke:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> Stroke:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Stroke:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Stroke:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Stroke:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Stroke:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Stroke:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Stroke:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefGradientstringnull
-):
+class StrokeDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefGradientstringnull):
     """
     StrokeDatum schema wrapper.
 
@@ -11867,60 +8164,38 @@ class StrokeDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "stroke"
+    _encoding_name = 'stroke'
 
     @overload
-    def bandPosition(self, _: float, /) -> StrokeDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> StrokeDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> StrokeDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> StrokeDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> StrokeDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> StrokeDatum: ...
+    def bandPosition(self, _: float, /) -> StrokeDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> StrokeDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> StrokeDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> StrokeDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> StrokeDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> StrokeDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeValue(
-    ValueChannelMixin,
-    core.ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull,
-):
+class StrokeValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefGradientstringnull):
     """
     StrokeValue schema wrapper.
 
@@ -11933,128 +8208,43 @@ class StrokeValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "stroke"
+    _encoding_name = 'stroke'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> StrokeValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> StrokeValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /
-    ) -> StrokeValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> StrokeValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> StrokeValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefGradientstringnullExprRef], /) -> StrokeValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
 
-
 @with_property_setters
-class StrokeDash(
-    FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray
-):
-    r"""
+class StrokeDash(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumberArray):
+    """
     StrokeDash schema wrapper.
 
     Parameters
@@ -12111,8 +8301,8 @@ class StrokeDash(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -12272,322 +8462,102 @@ class StrokeDash(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeDash"
+    _encoding_name = 'strokeDash'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> StrokeDash: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> StrokeDash: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> StrokeDash: ...
-    @overload
-    def bandPosition(self, _: float, /) -> StrokeDash: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> StrokeDash: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberArrayExprRef], /
-    ) -> StrokeDash: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> StrokeDash: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> StrokeDash: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> StrokeDash: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> StrokeDash: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> StrokeDash: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> StrokeDash: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> StrokeDash: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> StrokeDash: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> StrokeDash:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> StrokeDash:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> StrokeDash:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> StrokeDash:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberArrayExprRef], /) -> StrokeDash:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> StrokeDash:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> StrokeDash:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> StrokeDash:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> StrokeDash:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> StrokeDash:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> StrokeDash:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> StrokeDash:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> StrokeDash:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeDashDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumberArray
-):
+class StrokeDashDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumberArray):
     """
     StrokeDashDatum schema wrapper.
 
@@ -12693,59 +8663,38 @@ class StrokeDashDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeDash"
+    _encoding_name = 'strokeDash'
 
     @overload
-    def bandPosition(self, _: float, /) -> StrokeDashDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-    ) -> StrokeDashDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-    ) -> StrokeDashDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberArrayExprRef], /
-    ) -> StrokeDashDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> StrokeDashDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> StrokeDashDatum: ...
+    def bandPosition(self, _: float, /) -> StrokeDashDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined) -> StrokeDashDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined) -> StrokeDashDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberArrayExprRef], /) -> StrokeDashDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> StrokeDashDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> StrokeDashDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeDashValue(
-    ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray
-):
+class StrokeDashValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumberArray):
     """
     StrokeDashValue schema wrapper.
 
@@ -12758,128 +8707,43 @@ class StrokeDashValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeDash"
+    _encoding_name = 'strokeDash'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeDashValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeDashValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeDashValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeDashValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-    ) -> StrokeDashValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-    ) -> StrokeDashValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberArrayExprRef], /
-    ) -> StrokeDashValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeDashValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeDashValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeDashValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeDashValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined) -> StrokeDashValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined) -> StrokeDashValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberArrayExprRef], /) -> StrokeDashValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
 
-
 @with_property_setters
-class StrokeOpacity(
-    FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber
-):
-    r"""
+class StrokeOpacity(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber):
+    """
     StrokeOpacity schema wrapper.
 
     Parameters
@@ -12936,8 +8800,8 @@ class StrokeOpacity(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -13097,322 +8961,102 @@ class StrokeOpacity(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeOpacity"
+    _encoding_name = 'strokeOpacity'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> StrokeOpacity: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> StrokeOpacity: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> StrokeOpacity: ...
-    @overload
-    def bandPosition(self, _: float, /) -> StrokeOpacity: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> StrokeOpacity: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> StrokeOpacity: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> StrokeOpacity: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> StrokeOpacity: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> StrokeOpacity: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> StrokeOpacity: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> StrokeOpacity: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> StrokeOpacity: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> StrokeOpacity: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> StrokeOpacity: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> StrokeOpacity:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> StrokeOpacity:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> StrokeOpacity:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> StrokeOpacity:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> StrokeOpacity:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeOpacityDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber
-):
+class StrokeOpacityDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber):
     """
     StrokeOpacityDatum schema wrapper.
 
@@ -13518,59 +9162,38 @@ class StrokeOpacityDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeOpacity"
+    _encoding_name = 'strokeOpacity'
 
     @overload
-    def bandPosition(self, _: float, /) -> StrokeOpacityDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeOpacityDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeOpacityDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> StrokeOpacityDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> StrokeOpacityDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> StrokeOpacityDatum: ...
+    def bandPosition(self, _: float, /) -> StrokeOpacityDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeOpacityDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeOpacityDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> StrokeOpacityDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> StrokeOpacityDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> StrokeOpacityDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeOpacityValue(
-    ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber
-):
+class StrokeOpacityValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber):
     """
     StrokeOpacityValue schema wrapper.
 
@@ -13583,128 +9206,43 @@ class StrokeOpacityValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeOpacity"
+    _encoding_name = 'strokeOpacity'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeOpacityValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeOpacityValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> StrokeOpacityValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeOpacityValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeOpacityValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeOpacityValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> StrokeOpacityValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
 
-
 @with_property_setters
-class StrokeWidth(
-    FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber
-):
-    r"""
+class StrokeWidth(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefnumber):
+    """
     StrokeWidth schema wrapper.
 
     Parameters
@@ -13761,8 +9299,8 @@ class StrokeWidth(
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -13922,322 +9460,102 @@ class StrokeWidth(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeWidth"
+    _encoding_name = 'strokeWidth'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> StrokeWidth: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> StrokeWidth: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> StrokeWidth: ...
-    @overload
-    def bandPosition(self, _: float, /) -> StrokeWidth: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> StrokeWidth: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> StrokeWidth: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> StrokeWidth: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def legend(self, _: Legend | None, /) -> StrokeWidth: ...
-    @overload
-    def legend(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        clipHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columnPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        columns: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        cornerRadius: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        direction: Optional[SchemaBase | Orientation_T] = Undefined,
-        fillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        gradientLength: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gradientThickness: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        legendY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[SchemaBase | LegendOrient_T] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        rowPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        strokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        symbolDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolFillColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolStrokeColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        symbolType: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        type: Optional[Literal["symbol", "gradient"]] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> StrokeWidth: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> StrokeWidth: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> StrokeWidth: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> StrokeWidth: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> StrokeWidth: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> StrokeWidth: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> StrokeWidth:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            legend=legend,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> StrokeWidth:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> StrokeWidth:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def legend(self, _: Legend | None, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def legend(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, clipHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, columnPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, columns: Optional[float | Parameter | SchemaBase | Map]=Undefined, cornerRadius: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, direction: Optional[SchemaBase | Orientation_T]=Undefined, fillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, gradientLength: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gradientStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, gradientThickness: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridAlign: Optional[Parameter | SchemaBase | Map | LayoutAlign_T]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendX: Optional[float | Parameter | SchemaBase | Map]=Undefined, legendY: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[SchemaBase | LegendOrient_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, rowPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, strokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, symbolDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolFillColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolStrokeColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, symbolStrokeWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, symbolType: Optional[str | Parameter | SchemaBase | Map]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOrient: Optional[Parameter | SchemaBase | Map | Orient_T]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, type: Optional[Literal['symbol', 'gradient']]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> StrokeWidth:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> StrokeWidth:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> StrokeWidth:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, legend=legend, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeWidthDatum(
-    DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber
-):
+class StrokeWidthDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionDatumDefnumber):
     """
     StrokeWidthDatum schema wrapper.
 
@@ -14343,59 +9661,38 @@ class StrokeWidthDatum(
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeWidth"
+    _encoding_name = 'strokeWidth'
 
     @overload
-    def bandPosition(self, _: float, /) -> StrokeWidthDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeWidthDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeWidthDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> StrokeWidthDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> StrokeWidthDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> StrokeWidthDatum: ...
+    def bandPosition(self, _: float, /) -> StrokeWidthDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeWidthDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeWidthDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> StrokeWidthDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> StrokeWidthDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> StrokeWidthDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, title=title, type=type, **kwds)
 
 @with_property_setters
-class StrokeWidthValue(
-    ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber
-):
+class StrokeWidthValue(ValueChannelMixin, core.ValueDefWithConditionMarkPropFieldOrDatumDefnumber):
     """
     StrokeWidthValue schema wrapper.
 
@@ -14408,126 +9705,43 @@ class StrokeWidthValue(
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "strokeWidth"
+    _encoding_name = 'strokeWidth'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeWidthValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeWidthValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> StrokeWidthValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> StrokeWidthValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeWidthValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-    ) -> StrokeWidthValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefnumberExprRef], /
-    ) -> StrokeWidthValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeWidthValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeWidthValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> StrokeWidthValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> StrokeWidthValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeWidthValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[float | Parameter | SchemaBase | Map]=Undefined) -> StrokeWidthValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefnumberExprRef], /) -> StrokeWidthValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Text(FieldChannelMixin, core.FieldOrDatumDefWithConditionStringFieldDefText):
-    r"""
+    """
     Text schema wrapper.
 
     Parameters
@@ -14584,8 +9798,8 @@ class Text(FieldChannelMixin, core.FieldOrDatumDefWithConditionStringFieldDefTex
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -14722,134 +9936,87 @@ class Text(FieldChannelMixin, core.FieldOrDatumDefWithConditionStringFieldDefTex
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "text"
+    _encoding_name = 'text'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Text: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Text: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Text: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Text: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Text: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Text: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-    ) -> Text: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-    ) -> Text: ...
-    @overload
-    def condition(self, _: list[core.ConditionalValueDefTextExprRef], /) -> Text: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Text: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Text: ...
-    @overload
-    def format(self, _: str, /) -> Text: ...
-    @overload
-    def format(
-        self,
-        *,
-        date: Optional[str] = Undefined,
-        day: Optional[str] = Undefined,
-        hours: Optional[str] = Undefined,
-        milliseconds: Optional[str] = Undefined,
-        minutes: Optional[str] = Undefined,
-        month: Optional[str] = Undefined,
-        quarter: Optional[str] = Undefined,
-        seconds: Optional[str] = Undefined,
-        week: Optional[str] = Undefined,
-        year: Optional[str] = Undefined,
-    ) -> Text: ...
-    @overload
-    def format(self, _: Map, /) -> Text: ...
-    @overload
-    def formatType(self, _: str, /) -> Text: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Text: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Text: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Text: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Text: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Text:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Text:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Text:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Text:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Text:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Text:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined) -> Text:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined) -> Text:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefTextExprRef], /) -> Text:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Text:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Text:
+        pass
+
+    @overload
+    def format(self, _: str, /) -> Text:
+        pass
+
+    @overload
+    def format(self, *, date: Optional[str]=Undefined, day: Optional[str]=Undefined, hours: Optional[str]=Undefined, milliseconds: Optional[str]=Undefined, minutes: Optional[str]=Undefined, month: Optional[str]=Undefined, quarter: Optional[str]=Undefined, seconds: Optional[str]=Undefined, week: Optional[str]=Undefined, year: Optional[str]=Undefined) -> Text:
+        pass
+
+    @overload
+    def format(self, _: Map, /) -> Text:
+        pass
+
+    @overload
+    def formatType(self, _: str, /) -> Text:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Text:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Text:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Text:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Text:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class TextDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionStringDatumDefText):
@@ -14995,79 +10162,51 @@ class TextDatum(DatumChannelMixin, core.FieldOrDatumDefWithConditionStringDatumD
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "text"
+    _encoding_name = 'text'
 
     @overload
-    def bandPosition(self, _: float, /) -> TextDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-    ) -> TextDatum: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-    ) -> TextDatum: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefTextExprRef], /
-    ) -> TextDatum: ...
-    @overload
-    def format(self, _: str, /) -> TextDatum: ...
-    @overload
-    def format(
-        self,
-        *,
-        date: Optional[str] = Undefined,
-        day: Optional[str] = Undefined,
-        hours: Optional[str] = Undefined,
-        milliseconds: Optional[str] = Undefined,
-        minutes: Optional[str] = Undefined,
-        month: Optional[str] = Undefined,
-        quarter: Optional[str] = Undefined,
-        seconds: Optional[str] = Undefined,
-        week: Optional[str] = Undefined,
-        year: Optional[str] = Undefined,
-    ) -> TextDatum: ...
-    @overload
-    def format(self, _: Map, /) -> TextDatum: ...
-    @overload
-    def formatType(self, _: str, /) -> TextDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> TextDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> TextDatum: ...
+    def bandPosition(self, _: float, /) -> TextDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            condition=condition,
-            format=format,
-            formatType=formatType,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined) -> TextDatum:
+        pass
 
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined) -> TextDatum:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefTextExprRef], /) -> TextDatum:
+        pass
+
+    @overload
+    def format(self, _: str, /) -> TextDatum:
+        pass
+
+    @overload
+    def format(self, *, date: Optional[str]=Undefined, day: Optional[str]=Undefined, hours: Optional[str]=Undefined, milliseconds: Optional[str]=Undefined, minutes: Optional[str]=Undefined, month: Optional[str]=Undefined, quarter: Optional[str]=Undefined, seconds: Optional[str]=Undefined, week: Optional[str]=Undefined, year: Optional[str]=Undefined) -> TextDatum:
+        pass
+
+    @overload
+    def format(self, _: Map, /) -> TextDatum:
+        pass
+
+    @overload
+    def formatType(self, _: str, /) -> TextDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> TextDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> TextDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, condition=condition, format=format, formatType=formatType, title=title, type=type, **kwds)
 
 @with_property_setters
 class TextValue(ValueChannelMixin, core.ValueDefWithConditionStringFieldDefText):
@@ -15083,77 +10222,35 @@ class TextValue(ValueChannelMixin, core.ValueDefWithConditionStringFieldDefText)
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "text"
+    _encoding_name = 'text'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> TextValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> TextValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-    ) -> TextValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map] = Undefined,
-    ) -> TextValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefTextExprRef], /
-    ) -> TextValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> TextValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, param: Optional[str | SchemaBase]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> TextValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined) -> TextValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Sequence[str] | Map]=Undefined) -> TextValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefTextExprRef], /) -> TextValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Theta(FieldChannelMixin, core.PositionFieldDefBase):
-    r"""
+    """
     Theta schema wrapper.
 
     Parameters
@@ -15203,8 +10300,8 @@ class Theta(FieldChannelMixin, core.PositionFieldDefBase):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -15385,185 +10482,83 @@ class Theta(FieldChannelMixin, core.PositionFieldDefBase):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "theta"
+    _encoding_name = 'theta'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Theta: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Theta: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Theta: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Theta: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Theta: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Theta: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Theta: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Theta: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Theta: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Theta: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Theta: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Theta: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Theta: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> Theta: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Theta: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Theta: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Theta: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Theta: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Theta:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            scale=scale,
-            sort=sort,
-            stack=stack,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Theta:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Theta:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Theta:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Theta:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Theta:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Theta:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Theta:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Theta:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Theta:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Theta:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Theta:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Theta:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> Theta:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Theta:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Theta:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Theta:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Theta:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, scale=scale, sort=sort, stack=stack, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class ThetaDatum(DatumChannelMixin, core.PositionDatumDefBase):
@@ -15708,91 +10703,35 @@ class ThetaDatum(DatumChannelMixin, core.PositionDatumDefBase):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "theta"
+    _encoding_name = 'theta'
 
     @overload
-    def bandPosition(self, _: float, /) -> ThetaDatum: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> ThetaDatum: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> ThetaDatum: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> ThetaDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> ThetaDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> ThetaDatum: ...
+    def bandPosition(self, _: float, /) -> ThetaDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            scale=scale,
-            stack=stack,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def scale(self, _: Scale | None, /) -> ThetaDatum:
+        pass
 
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> ThetaDatum:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> ThetaDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> ThetaDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> ThetaDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, scale=scale, stack=stack, title=title, type=type, **kwds)
 
 @with_property_setters
 class ThetaValue(ValueChannelMixin, core.PositionValueDef):
@@ -15809,17 +10748,15 @@ class ThetaValue(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "theta"
+    _encoding_name = 'theta'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class Theta2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     Theta2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -15872,8 +10809,8 @@ class Theta2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -15907,75 +10844,51 @@ class Theta2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "theta2"
+    _encoding_name = 'theta2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Theta2: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Theta2: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Theta2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Theta2: ...
-    @overload
-    def bin(self, _: None, /) -> Theta2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Theta2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Theta2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Theta2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Theta2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Theta2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Theta2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Theta2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Theta2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Theta2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> Theta2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Theta2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Theta2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Theta2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Theta2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Theta2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class Theta2Datum(DatumChannelMixin, core.DatumDef):
@@ -16077,29 +10990,23 @@ class Theta2Datum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "theta2"
+    _encoding_name = 'theta2'
 
     @overload
-    def bandPosition(self, _: float, /) -> Theta2Datum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Theta2Datum: ...
-    @overload
-    def type(self, _: Type_T, /) -> Theta2Datum: ...
+    def bandPosition(self, _: float, /) -> Theta2Datum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Theta2Datum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> Theta2Datum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class Theta2Value(ValueChannelMixin, core.PositionValueDef):
@@ -16116,17 +11023,15 @@ class Theta2Value(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "theta2"
+    _encoding_name = 'theta2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class Time(FieldChannelMixin, core.TimeDef):
-    r"""
+    """
     Time schema wrapper.
 
     Parameters
@@ -16176,8 +11081,8 @@ class Time(FieldChannelMixin, core.TimeDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -16330,189 +11235,87 @@ class Time(FieldChannelMixin, core.TimeDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "time"
+    _encoding_name = 'time'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Time: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Time: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Time: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Time: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> Time: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Time: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Time: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Time: ...
-    @overload
-    def rescale(self, _: bool, /) -> Time: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Time: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Time: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Time: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Time: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Time: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Time: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Time: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Time: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Time: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Time:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        rescale: Optional[bool] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            rescale=rescale,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Time:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Time:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Time:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> Time:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Time:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Time:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Time:
+        pass
+
+    @overload
+    def rescale(self, _: bool, /) -> Time:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Time:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Time:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Time:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Time:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Time:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Time:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Time:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Time:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Time:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, rescale: Optional[bool]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, rescale=rescale, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class Tooltip(FieldChannelMixin, core.StringFieldDefWithCondition):
-    r"""
+    """
     Tooltip schema wrapper.
 
     Parameters
@@ -16569,8 +11372,8 @@ class Tooltip(FieldChannelMixin, core.StringFieldDefWithCondition):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -16707,140 +11510,87 @@ class Tooltip(FieldChannelMixin, core.StringFieldDefWithCondition):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "tooltip"
+    _encoding_name = 'tooltip'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Tooltip: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> Tooltip: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> Tooltip: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Tooltip: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Tooltip: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Tooltip: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Tooltip: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Tooltip: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringExprRef], /
-    ) -> Tooltip: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Tooltip: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Tooltip: ...
-    @overload
-    def format(self, _: str, /) -> Tooltip: ...
-    @overload
-    def format(
-        self,
-        *,
-        date: Optional[str] = Undefined,
-        day: Optional[str] = Undefined,
-        hours: Optional[str] = Undefined,
-        milliseconds: Optional[str] = Undefined,
-        minutes: Optional[str] = Undefined,
-        month: Optional[str] = Undefined,
-        quarter: Optional[str] = Undefined,
-        seconds: Optional[str] = Undefined,
-        week: Optional[str] = Undefined,
-        year: Optional[str] = Undefined,
-    ) -> Tooltip: ...
-    @overload
-    def format(self, _: Map, /) -> Tooltip: ...
-    @overload
-    def formatType(self, _: str, /) -> Tooltip: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Tooltip: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Tooltip: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Tooltip: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Tooltip: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Tooltip:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Tooltip:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Tooltip:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Tooltip:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Tooltip:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Tooltip:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Tooltip:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Tooltip:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringExprRef], /) -> Tooltip:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Tooltip:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Tooltip:
+        pass
+
+    @overload
+    def format(self, _: str, /) -> Tooltip:
+        pass
+
+    @overload
+    def format(self, *, date: Optional[str]=Undefined, day: Optional[str]=Undefined, hours: Optional[str]=Undefined, milliseconds: Optional[str]=Undefined, minutes: Optional[str]=Undefined, month: Optional[str]=Undefined, quarter: Optional[str]=Undefined, seconds: Optional[str]=Undefined, week: Optional[str]=Undefined, year: Optional[str]=Undefined) -> Tooltip:
+        pass
+
+    @overload
+    def format(self, _: Map, /) -> Tooltip:
+        pass
+
+    @overload
+    def formatType(self, _: str, /) -> Tooltip:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Tooltip:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Tooltip:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Tooltip:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Tooltip:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class TooltipValue(ValueChannelMixin, core.StringValueDefWithCondition):
@@ -16856,126 +11606,43 @@ class TooltipValue(ValueChannelMixin, core.StringValueDefWithCondition):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "tooltip"
+    _encoding_name = 'tooltip'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> TooltipValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> TooltipValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> TooltipValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> TooltipValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> TooltipValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> TooltipValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringnullExprRef], /
-    ) -> TooltipValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> TooltipValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> TooltipValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> TooltipValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> TooltipValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> TooltipValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> TooltipValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringnullExprRef], /) -> TooltipValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class Url(FieldChannelMixin, core.StringFieldDefWithCondition):
-    r"""
+    """
     Url schema wrapper.
 
     Parameters
@@ -17032,8 +11699,8 @@ class Url(FieldChannelMixin, core.StringFieldDefWithCondition):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -17170,134 +11837,87 @@ class Url(FieldChannelMixin, core.StringFieldDefWithCondition):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "url"
+    _encoding_name = 'url'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Url: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Url: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Url: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Url: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Url: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Url: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Url: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Url: ...
-    @overload
-    def condition(self, _: list[core.ConditionalValueDefstringExprRef], /) -> Url: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Url: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Url: ...
-    @overload
-    def format(self, _: str, /) -> Url: ...
-    @overload
-    def format(
-        self,
-        *,
-        date: Optional[str] = Undefined,
-        day: Optional[str] = Undefined,
-        hours: Optional[str] = Undefined,
-        milliseconds: Optional[str] = Undefined,
-        minutes: Optional[str] = Undefined,
-        month: Optional[str] = Undefined,
-        quarter: Optional[str] = Undefined,
-        seconds: Optional[str] = Undefined,
-        week: Optional[str] = Undefined,
-        year: Optional[str] = Undefined,
-    ) -> Url: ...
-    @overload
-    def format(self, _: Map, /) -> Url: ...
-    @overload
-    def formatType(self, _: str, /) -> Url: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Url: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Url: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Url: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Url: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Url:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            condition=condition,
-            field=field,
-            format=format,
-            formatType=formatType,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Url:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Url:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Url:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Url:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Url:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Url:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map]=Undefined) -> Url:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringExprRef], /) -> Url:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Url:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Url:
+        pass
+
+    @overload
+    def format(self, _: str, /) -> Url:
+        pass
+
+    @overload
+    def format(self, *, date: Optional[str]=Undefined, day: Optional[str]=Undefined, hours: Optional[str]=Undefined, milliseconds: Optional[str]=Undefined, minutes: Optional[str]=Undefined, month: Optional[str]=Undefined, quarter: Optional[str]=Undefined, seconds: Optional[str]=Undefined, week: Optional[str]=Undefined, year: Optional[str]=Undefined) -> Url:
+        pass
+
+    @overload
+    def format(self, _: Map, /) -> Url:
+        pass
+
+    @overload
+    def formatType(self, _: str, /) -> Url:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Url:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Url:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Url:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Url:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, condition=condition, field=field, format=format, formatType=formatType, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class UrlValue(ValueChannelMixin, core.StringValueDefWithCondition):
@@ -17313,126 +11933,43 @@ class UrlValue(ValueChannelMixin, core.StringValueDefWithCondition):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "url"
+    _encoding_name = 'url'
 
     @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> UrlValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> UrlValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        empty: Optional[bool] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-    ) -> UrlValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        bandPosition: Optional[float] = Undefined,
-        datum: Optional[
-            Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T
-        ] = Undefined,
-        empty: Optional[bool] = Undefined,
-        legend: Optional[SchemaBase | Map | None] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-    ) -> UrlValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        test: Optional[str | SchemaBase | Map] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> UrlValue: ...
-    @overload
-    def condition(
-        self,
-        *,
-        empty: Optional[bool] = Undefined,
-        param: Optional[str | SchemaBase] = Undefined,
-        value: Optional[str | Parameter | SchemaBase | Map | None] = Undefined,
-    ) -> UrlValue: ...
-    @overload
-    def condition(
-        self, _: list[core.ConditionalValueDefstringnullExprRef], /
-    ) -> UrlValue: ...
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> UrlValue:
+        pass
 
-    def __init__(
-        self,
-        value,
-        condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map] = Undefined,
-        **kwds,
-    ):
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, test: Optional[str | SchemaBase | Map]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> UrlValue:
+        pass
+
+    @overload
+    def condition(self, *, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, empty: Optional[bool]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined) -> UrlValue:
+        pass
+
+    @overload
+    def condition(self, *, bandPosition: Optional[float]=Undefined, datum: Optional[Temporal | Parameter | SchemaBase | Map | PrimitiveValue_T]=Undefined, empty: Optional[bool]=Undefined, legend: Optional[SchemaBase | Map | None]=Undefined, param: Optional[str | SchemaBase]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined) -> UrlValue:
+        pass
+
+    @overload
+    def condition(self, *, test: Optional[str | SchemaBase | Map]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> UrlValue:
+        pass
+
+    @overload
+    def condition(self, *, empty: Optional[bool]=Undefined, param: Optional[str | SchemaBase]=Undefined, value: Optional[str | Parameter | SchemaBase | Map | None]=Undefined) -> UrlValue:
+        pass
+
+    @overload
+    def condition(self, _: list[core.ConditionalValueDefstringnullExprRef], /) -> UrlValue:
+        pass
+
+    def __init__(self, value, condition: Optional[SchemaBase | Sequence[SchemaBase | Map] | Map]=Undefined, **kwds):
         super().__init__(value=value, condition=condition, **kwds)
-
 
 @with_property_setters
 class X(FieldChannelMixin, core.PositionFieldDef):
-    r"""
+    """
     X schema wrapper.
 
     Parameters
@@ -17491,8 +12028,8 @@ class X(FieldChannelMixin, core.PositionFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -17681,319 +12218,99 @@ class X(FieldChannelMixin, core.PositionFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "x"
+    _encoding_name = 'x'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> X: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> X: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> X: ...
-    @overload
-    def axis(self, _: Axis | None, /) -> X: ...
-    @overload
-    def axis(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandPosition: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[bool] = Undefined,
-        domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        domainColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        domainDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        domainDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        grid: Optional[bool] = Undefined,
-        gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        gridColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        gridDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelBound: Optional[bool | float | Parameter | SchemaBase | Map] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFlush: Optional[bool | float] = Undefined,
-        labelFlushOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        maxExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T] = Undefined,
-        position: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tickBand: Optional[
-            Parameter | SchemaBase | Literal["center", "extent"] | Map
-        ] = Undefined,
-        tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        tickColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        tickDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickExtra: Optional[bool] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickRound: Optional[bool] = Undefined,
-        tickSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ticks: Optional[bool] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> X: ...
-    @overload
-    def bandPosition(self, _: float, /) -> X: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> X: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> X: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> X: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> X: ...
-    @overload
-    def impute(self, _: Impute | None, /) -> X: ...
-    @overload
-    def impute(
-        self,
-        *,
-        frame: Optional[Sequence[float | None]] = Undefined,
-        keyvals: Optional[SchemaBase | Sequence[Any] | Map] = Undefined,
-        method: Optional[SchemaBase | ImputeMethod_T] = Undefined,
-        value: Optional[Any] = Undefined,
-    ) -> X: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> X: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> X: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> X: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> X: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> X: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> X: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> X: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> X: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> X: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> X: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> X:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        axis: Optional[SchemaBase | Map | None] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        impute: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            axis=axis,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            impute=impute,
-            scale=scale,
-            sort=sort,
-            stack=stack,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> X:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> X:
+        pass
+
+    @overload
+    def axis(self, _: Axis | None, /) -> X:
+        pass
+
+    @overload
+    def axis(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandPosition: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, domain: Optional[bool]=Undefined, domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, domainColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, domainDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, domainDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, grid: Optional[bool]=Undefined, gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, gridColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, gridDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelBound: Optional[bool | float | Parameter | SchemaBase | Map]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFlush: Optional[bool | float]=Undefined, labelFlushOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, maxExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, minExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T]=Undefined, position: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tickBand: Optional[Parameter | SchemaBase | Literal['center', 'extent'] | Map]=Undefined, tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, tickColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, tickDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickExtra: Optional[bool]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickRound: Optional[bool]=Undefined, tickSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, ticks: Optional[bool]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleX: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleY: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[float | Parameter | SchemaBase | Map]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> X:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> X:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> X:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> X:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> X:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> X:
+        pass
+
+    @overload
+    def impute(self, _: Impute | None, /) -> X:
+        pass
+
+    @overload
+    def impute(self, *, frame: Optional[Sequence[float | None]]=Undefined, keyvals: Optional[SchemaBase | Sequence[Any] | Map]=Undefined, method: Optional[SchemaBase | ImputeMethod_T]=Undefined, value: Optional[Any]=Undefined) -> X:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> X:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> X:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> X:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> X:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> X:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> X:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> X:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> X:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> X:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> X:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, axis: Optional[SchemaBase | Map | None]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, impute: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, axis=axis, bandPosition=bandPosition, bin=bin, field=field, impute=impute, scale=scale, sort=sort, stack=stack, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class XDatum(DatumChannelMixin, core.PositionDatumDef):
@@ -18155,225 +12472,51 @@ class XDatum(DatumChannelMixin, core.PositionDatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "x"
+    _encoding_name = 'x'
 
     @overload
-    def axis(self, _: Axis | None, /) -> XDatum: ...
-    @overload
-    def axis(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandPosition: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[bool] = Undefined,
-        domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        domainColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        domainDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        domainDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        grid: Optional[bool] = Undefined,
-        gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        gridColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        gridDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelBound: Optional[bool | float | Parameter | SchemaBase | Map] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFlush: Optional[bool | float] = Undefined,
-        labelFlushOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        maxExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T] = Undefined,
-        position: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tickBand: Optional[
-            Parameter | SchemaBase | Literal["center", "extent"] | Map
-        ] = Undefined,
-        tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        tickColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        tickDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickExtra: Optional[bool] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickRound: Optional[bool] = Undefined,
-        tickSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ticks: Optional[bool] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> XDatum: ...
-    @overload
-    def bandPosition(self, _: float, /) -> XDatum: ...
-    @overload
-    def impute(self, _: Impute | None, /) -> XDatum: ...
-    @overload
-    def impute(
-        self,
-        *,
-        frame: Optional[Sequence[float | None]] = Undefined,
-        keyvals: Optional[SchemaBase | Sequence[Any] | Map] = Undefined,
-        method: Optional[SchemaBase | ImputeMethod_T] = Undefined,
-        value: Optional[Any] = Undefined,
-    ) -> XDatum: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> XDatum: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> XDatum: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> XDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> XDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> XDatum: ...
+    def axis(self, _: Axis | None, /) -> XDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        axis: Optional[SchemaBase | Map | None] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        impute: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            axis=axis,
-            bandPosition=bandPosition,
-            impute=impute,
-            scale=scale,
-            stack=stack,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def axis(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandPosition: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, domain: Optional[bool]=Undefined, domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, domainColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, domainDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, domainDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, grid: Optional[bool]=Undefined, gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, gridColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, gridDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelBound: Optional[bool | float | Parameter | SchemaBase | Map]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFlush: Optional[bool | float]=Undefined, labelFlushOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, maxExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, minExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T]=Undefined, position: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tickBand: Optional[Parameter | SchemaBase | Literal['center', 'extent'] | Map]=Undefined, tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, tickColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, tickDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickExtra: Optional[bool]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickRound: Optional[bool]=Undefined, tickSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, ticks: Optional[bool]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleX: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleY: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[float | Parameter | SchemaBase | Map]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> XDatum:
+        pass
 
+    @overload
+    def bandPosition(self, _: float, /) -> XDatum:
+        pass
+
+    @overload
+    def impute(self, _: Impute | None, /) -> XDatum:
+        pass
+
+    @overload
+    def impute(self, *, frame: Optional[Sequence[float | None]]=Undefined, keyvals: Optional[SchemaBase | Sequence[Any] | Map]=Undefined, method: Optional[SchemaBase | ImputeMethod_T]=Undefined, value: Optional[Any]=Undefined) -> XDatum:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> XDatum:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> XDatum:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> XDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> XDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> XDatum:
+        pass
+
+    def __init__(self, datum, axis: Optional[SchemaBase | Map | None]=Undefined, bandPosition: Optional[float]=Undefined, impute: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, axis=axis, bandPosition=bandPosition, impute=impute, scale=scale, stack=stack, title=title, type=type, **kwds)
 
 @with_property_setters
 class XValue(ValueChannelMixin, core.PositionValueDef):
@@ -18390,17 +12533,15 @@ class XValue(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "x"
+    _encoding_name = 'x'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class X2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     X2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -18453,8 +12594,8 @@ class X2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -18488,71 +12629,51 @@ class X2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "x2"
+    _encoding_name = 'x2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> X2: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> X2: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> X2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> X2: ...
-    @overload
-    def bin(self, _: None, /) -> X2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> X2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> X2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> X2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> X2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> X2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> X2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> X2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> X2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> X2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> X2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> X2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> X2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> X2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> X2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> X2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class X2Datum(DatumChannelMixin, core.DatumDef):
@@ -18654,29 +12775,23 @@ class X2Datum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "x2"
+    _encoding_name = 'x2'
 
     @overload
-    def bandPosition(self, _: float, /) -> X2Datum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> X2Datum: ...
-    @overload
-    def type(self, _: Type_T, /) -> X2Datum: ...
+    def bandPosition(self, _: float, /) -> X2Datum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> X2Datum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> X2Datum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class X2Value(ValueChannelMixin, core.PositionValueDef):
@@ -18693,17 +12808,15 @@ class X2Value(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "x2"
+    _encoding_name = 'x2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class XError(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     XError schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -18756,8 +12869,8 @@ class XError(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -18791,75 +12904,51 @@ class XError(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "xError"
+    _encoding_name = 'xError'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> XError: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> XError: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> XError: ...
-    @overload
-    def bandPosition(self, _: float, /) -> XError: ...
-    @overload
-    def bin(self, _: None, /) -> XError: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> XError: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> XError: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> XError: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> XError: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> XError: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> XError:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> XError:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> XError:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> XError:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> XError:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> XError:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> XError:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> XError:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> XError:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> XError:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class XErrorValue(ValueChannelMixin, core.ValueDefnumber):
@@ -18876,17 +12965,15 @@ class XErrorValue(ValueChannelMixin, core.ValueDefnumber):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "xError"
+    _encoding_name = 'xError'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class XError2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     XError2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -18939,8 +13026,8 @@ class XError2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -18974,75 +13061,51 @@ class XError2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "xError2"
+    _encoding_name = 'xError2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> XError2: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> XError2: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> XError2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> XError2: ...
-    @overload
-    def bin(self, _: None, /) -> XError2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> XError2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> XError2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> XError2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> XError2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> XError2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> XError2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> XError2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> XError2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> XError2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> XError2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> XError2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> XError2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> XError2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> XError2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> XError2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class XError2Value(ValueChannelMixin, core.ValueDefnumber):
@@ -19059,17 +13122,15 @@ class XError2Value(ValueChannelMixin, core.ValueDefnumber):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "xError2"
+    _encoding_name = 'xError2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class XOffset(FieldChannelMixin, core.ScaleFieldDef):
-    r"""
+    """
     XOffset schema wrapper.
 
     Parameters
@@ -19119,8 +13180,8 @@ class XOffset(FieldChannelMixin, core.ScaleFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -19271,185 +13332,79 @@ class XOffset(FieldChannelMixin, core.ScaleFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "xOffset"
+    _encoding_name = 'xOffset'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> XOffset: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> XOffset: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> XOffset: ...
-    @overload
-    def bandPosition(self, _: float, /) -> XOffset: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> XOffset: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> XOffset: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> XOffset: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> XOffset: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> XOffset: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> XOffset: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> XOffset: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> XOffset: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> XOffset: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> XOffset: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> XOffset: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> XOffset: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> XOffset: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> XOffset:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> XOffset:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> XOffset:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> XOffset:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> XOffset:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> XOffset:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> XOffset:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> XOffset:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> XOffset:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> XOffset:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> XOffset:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> XOffset:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> XOffset:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> XOffset:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> XOffset:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> XOffset:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> XOffset:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class XOffsetDatum(DatumChannelMixin, core.ScaleDatumDef):
@@ -19564,87 +13519,31 @@ class XOffsetDatum(DatumChannelMixin, core.ScaleDatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "xOffset"
+    _encoding_name = 'xOffset'
 
     @overload
-    def bandPosition(self, _: float, /) -> XOffsetDatum: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> XOffsetDatum: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> XOffsetDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> XOffsetDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> XOffsetDatum: ...
+    def bandPosition(self, _: float, /) -> XOffsetDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            scale=scale,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def scale(self, _: Scale | None, /) -> XOffsetDatum:
+        pass
 
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> XOffsetDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> XOffsetDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> XOffsetDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, scale=scale, title=title, type=type, **kwds)
 
 @with_property_setters
 class XOffsetValue(ValueChannelMixin, core.ValueDefnumber):
@@ -19661,17 +13560,15 @@ class XOffsetValue(ValueChannelMixin, core.ValueDefnumber):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "xOffset"
+    _encoding_name = 'xOffset'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class Y(FieldChannelMixin, core.PositionFieldDef):
-    r"""
+    """
     Y schema wrapper.
 
     Parameters
@@ -19730,8 +13627,8 @@ class Y(FieldChannelMixin, core.PositionFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -19920,319 +13817,99 @@ class Y(FieldChannelMixin, core.PositionFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "y"
+    _encoding_name = 'y'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Y: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Y: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Y: ...
-    @overload
-    def axis(self, _: Axis | None, /) -> Y: ...
-    @overload
-    def axis(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandPosition: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[bool] = Undefined,
-        domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        domainColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        domainDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        domainDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        grid: Optional[bool] = Undefined,
-        gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        gridColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        gridDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelBound: Optional[bool | float | Parameter | SchemaBase | Map] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFlush: Optional[bool | float] = Undefined,
-        labelFlushOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        maxExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T] = Undefined,
-        position: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tickBand: Optional[
-            Parameter | SchemaBase | Literal["center", "extent"] | Map
-        ] = Undefined,
-        tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        tickColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        tickDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickExtra: Optional[bool] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickRound: Optional[bool] = Undefined,
-        tickSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ticks: Optional[bool] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> Y: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Y: ...
-    @overload
-    def bin(self, _: bool | Bin | Literal["binned"] | None, /) -> Y: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> Y: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Y: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Y: ...
-    @overload
-    def impute(self, _: Impute | None, /) -> Y: ...
-    @overload
-    def impute(
-        self,
-        *,
-        frame: Optional[Sequence[float | None]] = Undefined,
-        keyvals: Optional[SchemaBase | Sequence[Any] | Map] = Undefined,
-        method: Optional[SchemaBase | ImputeMethod_T] = Undefined,
-        value: Optional[Any] = Undefined,
-    ) -> Y: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> Y: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> Y: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> Y: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Y: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> Y: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> Y: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Y: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Y: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Y: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> Y: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Y:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        axis: Optional[SchemaBase | Map | None] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        impute: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            axis=axis,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            impute=impute,
-            scale=scale,
-            sort=sort,
-            stack=stack,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Y:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Y:
+        pass
+
+    @overload
+    def axis(self, _: Axis | None, /) -> Y:
+        pass
+
+    @overload
+    def axis(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandPosition: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, domain: Optional[bool]=Undefined, domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, domainColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, domainDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, domainDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, grid: Optional[bool]=Undefined, gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, gridColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, gridDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelBound: Optional[bool | float | Parameter | SchemaBase | Map]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFlush: Optional[bool | float]=Undefined, labelFlushOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, maxExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, minExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T]=Undefined, position: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tickBand: Optional[Parameter | SchemaBase | Literal['center', 'extent'] | Map]=Undefined, tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, tickColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, tickDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickExtra: Optional[bool]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickRound: Optional[bool]=Undefined, tickSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, ticks: Optional[bool]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleX: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleY: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[float | Parameter | SchemaBase | Map]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> Y:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Y:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | Literal['binned'] | None, /) -> Y:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> Y:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Y:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Y:
+        pass
+
+    @overload
+    def impute(self, _: Impute | None, /) -> Y:
+        pass
+
+    @overload
+    def impute(self, *, frame: Optional[Sequence[float | None]]=Undefined, keyvals: Optional[SchemaBase | Sequence[Any] | Map]=Undefined, method: Optional[SchemaBase | ImputeMethod_T]=Undefined, value: Optional[Any]=Undefined) -> Y:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> Y:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> Y:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> Y:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Y:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> Y:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> Y:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Y:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Y:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Y:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> Y:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, axis: Optional[SchemaBase | Map | None]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Literal['binned'] | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, impute: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, axis=axis, bandPosition=bandPosition, bin=bin, field=field, impute=impute, scale=scale, sort=sort, stack=stack, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class YDatum(DatumChannelMixin, core.PositionDatumDef):
@@ -20394,225 +14071,51 @@ class YDatum(DatumChannelMixin, core.PositionDatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "y"
+    _encoding_name = 'y'
 
     @overload
-    def axis(self, _: Axis | None, /) -> YDatum: ...
-    @overload
-    def axis(
-        self,
-        *,
-        aria: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        bandPosition: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        description: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[bool] = Undefined,
-        domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        domainColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        domainDash: Optional[
-            Parameter | SchemaBase | Sequence[float] | Map
-        ] = Undefined,
-        domainDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        format: Optional[str | SchemaBase | Map] = Undefined,
-        formatType: Optional[str] = Undefined,
-        grid: Optional[bool] = Undefined,
-        gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        gridColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        gridDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        gridWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        labelAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        labelBound: Optional[bool | float | Parameter | SchemaBase | Map] = Undefined,
-        labelColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        labelExpr: Optional[str] = Undefined,
-        labelFlush: Optional[bool | float] = Undefined,
-        labelFlushOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        labelFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        labelLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelOverlap: Optional[
-            bool | Parameter | SchemaBase | Literal["greedy", "parity"] | Map
-        ] = Undefined,
-        labelPadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labelSeparation: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        labels: Optional[bool] = Undefined,
-        maxExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        minExtent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        offset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T] = Undefined,
-        position: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        style: Optional[str | Sequence[str]] = Undefined,
-        tickBand: Optional[
-            Parameter | SchemaBase | Literal["center", "extent"] | Map
-        ] = Undefined,
-        tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T] = Undefined,
-        tickColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        tickCount: Optional[
-            float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        tickDashOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickExtra: Optional[bool] = Undefined,
-        tickMinStep: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOffset: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickRound: Optional[bool] = Undefined,
-        tickSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        tickWidth: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        ticks: Optional[bool] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        titleAlign: Optional[Parameter | SchemaBase | Map | Align_T] = Undefined,
-        titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T] = Undefined,
-        titleAngle: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleBaseline: Optional[
-            Parameter | SchemaBase | Map | TextBaseline_T
-        ] = Undefined,
-        titleColor: Optional[
-            str | Parameter | SchemaBase | Map | ColorName_T | None
-        ] = Undefined,
-        titleFont: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontSize: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleFontStyle: Optional[str | Parameter | SchemaBase | Map] = Undefined,
-        titleFontWeight: Optional[
-            Parameter | SchemaBase | Map | FontWeight_T
-        ] = Undefined,
-        titleLimit: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleLineHeight: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleOpacity: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titlePadding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleX: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        titleY: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        translate: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        values: Optional[
-            Parameter
-            | SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-        ] = Undefined,
-        zindex: Optional[float] = Undefined,
-    ) -> YDatum: ...
-    @overload
-    def bandPosition(self, _: float, /) -> YDatum: ...
-    @overload
-    def impute(self, _: Impute | None, /) -> YDatum: ...
-    @overload
-    def impute(
-        self,
-        *,
-        frame: Optional[Sequence[float | None]] = Undefined,
-        keyvals: Optional[SchemaBase | Sequence[Any] | Map] = Undefined,
-        method: Optional[SchemaBase | ImputeMethod_T] = Undefined,
-        value: Optional[Any] = Undefined,
-    ) -> YDatum: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> YDatum: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> YDatum: ...
-    @overload
-    def stack(self, _: bool | StackOffset_T | None, /) -> YDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> YDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> YDatum: ...
+    def axis(self, _: Axis | None, /) -> YDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        axis: Optional[SchemaBase | Map | None] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        impute: Optional[SchemaBase | Map | None] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        stack: Optional[bool | SchemaBase | StackOffset_T | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            axis=axis,
-            bandPosition=bandPosition,
-            impute=impute,
-            scale=scale,
-            stack=stack,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def axis(self, *, aria: Optional[bool | Parameter | SchemaBase | Map]=Undefined, bandPosition: Optional[float | Parameter | SchemaBase | Map]=Undefined, description: Optional[str | Parameter | SchemaBase | Map]=Undefined, domain: Optional[bool]=Undefined, domainCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, domainColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, domainDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, domainDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, format: Optional[str | SchemaBase | Map]=Undefined, formatType: Optional[str]=Undefined, grid: Optional[bool]=Undefined, gridCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, gridColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, gridDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, gridDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, gridWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, labelAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, labelBound: Optional[bool | float | Parameter | SchemaBase | Map]=Undefined, labelColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, labelExpr: Optional[str]=Undefined, labelFlush: Optional[bool | float]=Undefined, labelFlushOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, labelFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, labelLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelOverlap: Optional[bool | Parameter | SchemaBase | Literal['greedy', 'parity'] | Map]=Undefined, labelPadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, labelSeparation: Optional[float | Parameter | SchemaBase | Map]=Undefined, labels: Optional[bool]=Undefined, maxExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, minExtent: Optional[float | Parameter | SchemaBase | Map]=Undefined, offset: Optional[float | Parameter | SchemaBase | Map]=Undefined, orient: Optional[Parameter | SchemaBase | Map | AxisOrient_T]=Undefined, position: Optional[float | Parameter | SchemaBase | Map]=Undefined, style: Optional[str | Sequence[str]]=Undefined, tickBand: Optional[Parameter | SchemaBase | Literal['center', 'extent'] | Map]=Undefined, tickCap: Optional[Parameter | SchemaBase | Map | StrokeCap_T]=Undefined, tickColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, tickCount: Optional[float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, tickDash: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, tickDashOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickExtra: Optional[bool]=Undefined, tickMinStep: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOffset: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickRound: Optional[bool]=Undefined, tickSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, tickWidth: Optional[float | Parameter | SchemaBase | Map]=Undefined, ticks: Optional[bool]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, titleAlign: Optional[Parameter | SchemaBase | Map | Align_T]=Undefined, titleAnchor: Optional[Parameter | SchemaBase | Map | TitleAnchor_T]=Undefined, titleAngle: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleBaseline: Optional[Parameter | SchemaBase | Map | TextBaseline_T]=Undefined, titleColor: Optional[str | Parameter | SchemaBase | Map | ColorName_T | None]=Undefined, titleFont: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontSize: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleFontStyle: Optional[str | Parameter | SchemaBase | Map]=Undefined, titleFontWeight: Optional[Parameter | SchemaBase | Map | FontWeight_T]=Undefined, titleLimit: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleLineHeight: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleOpacity: Optional[float | Parameter | SchemaBase | Map]=Undefined, titlePadding: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleX: Optional[float | Parameter | SchemaBase | Map]=Undefined, titleY: Optional[float | Parameter | SchemaBase | Map]=Undefined, translate: Optional[float | Parameter | SchemaBase | Map]=Undefined, values: Optional[Parameter | SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map]=Undefined, zindex: Optional[float]=Undefined) -> YDatum:
+        pass
 
+    @overload
+    def bandPosition(self, _: float, /) -> YDatum:
+        pass
+
+    @overload
+    def impute(self, _: Impute | None, /) -> YDatum:
+        pass
+
+    @overload
+    def impute(self, *, frame: Optional[Sequence[float | None]]=Undefined, keyvals: Optional[SchemaBase | Sequence[Any] | Map]=Undefined, method: Optional[SchemaBase | ImputeMethod_T]=Undefined, value: Optional[Any]=Undefined) -> YDatum:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> YDatum:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> YDatum:
+        pass
+
+    @overload
+    def stack(self, _: bool | StackOffset_T | None, /) -> YDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> YDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> YDatum:
+        pass
+
+    def __init__(self, datum, axis: Optional[SchemaBase | Map | None]=Undefined, bandPosition: Optional[float]=Undefined, impute: Optional[SchemaBase | Map | None]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, stack: Optional[bool | SchemaBase | StackOffset_T | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, axis=axis, bandPosition=bandPosition, impute=impute, scale=scale, stack=stack, title=title, type=type, **kwds)
 
 @with_property_setters
 class YValue(ValueChannelMixin, core.PositionValueDef):
@@ -20629,17 +14132,15 @@ class YValue(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "y"
+    _encoding_name = 'y'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class Y2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     Y2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -20692,8 +14193,8 @@ class Y2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -20727,71 +14228,51 @@ class Y2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "y2"
+    _encoding_name = 'y2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> Y2: ...
-    @overload
-    def aggregate(self, *, argmax: Optional[str | SchemaBase] = Undefined) -> Y2: ...
-    @overload
-    def aggregate(self, *, argmin: Optional[str | SchemaBase] = Undefined) -> Y2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> Y2: ...
-    @overload
-    def bin(self, _: None, /) -> Y2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> Y2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> Y2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> Y2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> Y2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Y2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> Y2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> Y2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> Y2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> Y2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> Y2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> Y2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> Y2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> Y2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> Y2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Y2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class Y2Datum(DatumChannelMixin, core.DatumDef):
@@ -20893,29 +14374,23 @@ class Y2Datum(DatumChannelMixin, core.DatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "y2"
+    _encoding_name = 'y2'
 
     @overload
-    def bandPosition(self, _: float, /) -> Y2Datum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> Y2Datum: ...
-    @overload
-    def type(self, _: Type_T, /) -> Y2Datum: ...
+    def bandPosition(self, _: float, /) -> Y2Datum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds
-        )
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> Y2Datum:
+        pass
 
+    @overload
+    def type(self, _: Type_T, /) -> Y2Datum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, title=title, type=type, **kwds)
 
 @with_property_setters
 class Y2Value(ValueChannelMixin, core.PositionValueDef):
@@ -20932,17 +14407,15 @@ class Y2Value(ValueChannelMixin, core.PositionValueDef):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "y2"
+    _encoding_name = 'y2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class YError(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     YError schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -20995,8 +14468,8 @@ class YError(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -21030,75 +14503,51 @@ class YError(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "yError"
+    _encoding_name = 'yError'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> YError: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> YError: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> YError: ...
-    @overload
-    def bandPosition(self, _: float, /) -> YError: ...
-    @overload
-    def bin(self, _: None, /) -> YError: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> YError: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> YError: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> YError: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> YError: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> YError: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> YError:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> YError:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> YError:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> YError:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> YError:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> YError:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> YError:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> YError:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> YError:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> YError:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class YErrorValue(ValueChannelMixin, core.ValueDefnumber):
@@ -21115,17 +14564,15 @@ class YErrorValue(ValueChannelMixin, core.ValueDefnumber):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "yError"
+    _encoding_name = 'yError'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class YError2(FieldChannelMixin, core.SecondaryFieldDef):
-    r"""
+    """
     YError2 schema wrapper.
 
     A field definition of a secondary channel that shares a scale with another primary channel.
@@ -21178,8 +14625,8 @@ class YError2(FieldChannelMixin, core.SecondaryFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -21213,75 +14660,51 @@ class YError2(FieldChannelMixin, core.SecondaryFieldDef):
         2) If both field definition's ``title`` and axis, header, or legend ``title`` are
         defined, axis/header/legend title will be used.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "yError2"
+    _encoding_name = 'yError2'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> YError2: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> YError2: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> YError2: ...
-    @overload
-    def bandPosition(self, _: float, /) -> YError2: ...
-    @overload
-    def bin(self, _: None, /) -> YError2: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> YError2: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> YError2: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> YError2: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> YError2: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> YError2: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> YError2:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            timeUnit=timeUnit,
-            title=title,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> YError2:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> YError2:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> YError2:
+        pass
+
+    @overload
+    def bin(self, _: None, /) -> YError2:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> YError2:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> YError2:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> YError2:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> YError2:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> YError2:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, timeUnit=timeUnit, title=title, **kwds)
 
 @with_property_setters
 class YError2Value(ValueChannelMixin, core.ValueDefnumber):
@@ -21298,17 +14721,15 @@ class YError2Value(ValueChannelMixin, core.ValueDefnumber):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "yError2"
+    _encoding_name = 'yError2'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
 
-
 @with_property_setters
 class YOffset(FieldChannelMixin, core.ScaleFieldDef):
-    r"""
+    """
     YOffset schema wrapper.
 
     Parameters
@@ -21358,8 +14779,8 @@ class YOffset(FieldChannelMixin, core.ScaleFieldDef):
 
         **Notes:** 1)  Dots (``.``) and brackets (``[`` and ``]``) can be used to access
         nested objects (e.g., ``"field": "foo.bar"`` and ``"field": "foo['bar']"``). If
-        field names contain dots or brackets but are not nested, you can use ``\\`` to
-        escape dots and brackets (e.g., ``"a\\.b"`` and ``"a\\[0\\]"``). See more details
+        field names contain dots or brackets but are not nested, you can use ``\\\\`` to
+        escape dots and brackets (e.g., ``"a\\\\.b"`` and ``"a\\\\[0\\\\]"``). See more details
         about escaping in the `field documentation
         <https://vega.github.io/vega-lite/docs/field.html>`__. 2) ``field`` is not required
         if ``aggregate`` is ``count``.
@@ -21510,185 +14931,79 @@ class YOffset(FieldChannelMixin, core.ScaleFieldDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "yOffset"
+    _encoding_name = 'yOffset'
 
     @overload
-    def aggregate(self, _: NonArgAggregateOp_T, /) -> YOffset: ...
-    @overload
-    def aggregate(
-        self, *, argmax: Optional[str | SchemaBase] = Undefined
-    ) -> YOffset: ...
-    @overload
-    def aggregate(
-        self, *, argmin: Optional[str | SchemaBase] = Undefined
-    ) -> YOffset: ...
-    @overload
-    def bandPosition(self, _: float, /) -> YOffset: ...
-    @overload
-    def bin(self, _: bool | Bin | None, /) -> YOffset: ...
-    @overload
-    def bin(
-        self,
-        *,
-        anchor: Optional[float] = Undefined,
-        base: Optional[float] = Undefined,
-        binned: Optional[bool] = Undefined,
-        divide: Optional[Sequence[float]] = Undefined,
-        extent: Optional[Parameter | SchemaBase | Sequence[float] | Map] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        minstep: Optional[float] = Undefined,
-        nice: Optional[bool] = Undefined,
-        step: Optional[float] = Undefined,
-        steps: Optional[Sequence[float]] = Undefined,
-    ) -> YOffset: ...
-    @overload
-    def field(self, _: str | RepeatRef, /) -> YOffset: ...
-    @overload
-    def field(
-        self,
-        *,
-        repeat: Optional[Literal["row", "column", "repeat", "layer"]] = Undefined,
-    ) -> YOffset: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> YOffset: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> YOffset: ...
-    @overload
-    def sort(
-        self,
-        _: Sequence[str]
-        | Sequence[bool]
-        | Sequence[float]
-        | Sequence[DateTime | Temporal]
-        | AllSortString_T
-        | None,
-        /,
-    ) -> YOffset: ...
-    @overload
-    def sort(
-        self,
-        *,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        op: Optional[SchemaBase | NonArgAggregateOp_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> YOffset: ...
-    @overload
-    def sort(
-        self,
-        *,
-        encoding: Optional[SchemaBase | SortByChannel_T] = Undefined,
-        order: Optional[SchemaBase | SortOrder_T | None] = Undefined,
-    ) -> YOffset: ...
-    @overload
-    def timeUnit(
-        self,
-        _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T,
-        /,
-    ) -> YOffset: ...
-    @overload
-    def timeUnit(
-        self,
-        *,
-        binned: Optional[bool] = Undefined,
-        maxbins: Optional[float] = Undefined,
-        step: Optional[float] = Undefined,
-        unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T] = Undefined,
-        utc: Optional[bool] = Undefined,
-    ) -> YOffset: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> YOffset: ...
-    @overload
-    def type(self, _: StandardType_T, /) -> YOffset: ...
+    def aggregate(self, _: NonArgAggregateOp_T, /) -> YOffset:
+        pass
 
-    def __init__(
-        self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
-        aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
-        bandPosition: Optional[float] = Undefined,
-        bin: Optional[bool | SchemaBase | Map | None] = Undefined,
-        field: Optional[str | SchemaBase | Map] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        sort: Optional[
-            SchemaBase
-            | Sequence[str]
-            | Sequence[bool]
-            | Sequence[float]
-            | Sequence[Temporal | SchemaBase | Map]
-            | Map
-            | AllSortString_T
-            | None
-        ] = Undefined,
-        timeUnit: Optional[
-            SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T
-        ] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | StandardType_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            shorthand=shorthand,
-            aggregate=aggregate,
-            bandPosition=bandPosition,
-            bin=bin,
-            field=field,
-            scale=scale,
-            sort=sort,
-            timeUnit=timeUnit,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def aggregate(self, *, argmax: Optional[str | SchemaBase]=Undefined) -> YOffset:
+        pass
 
+    @overload
+    def aggregate(self, *, argmin: Optional[str | SchemaBase]=Undefined) -> YOffset:
+        pass
+
+    @overload
+    def bandPosition(self, _: float, /) -> YOffset:
+        pass
+
+    @overload
+    def bin(self, _: bool | Bin | None, /) -> YOffset:
+        pass
+
+    @overload
+    def bin(self, *, anchor: Optional[float]=Undefined, base: Optional[float]=Undefined, binned: Optional[bool]=Undefined, divide: Optional[Sequence[float]]=Undefined, extent: Optional[Parameter | SchemaBase | Sequence[float] | Map]=Undefined, maxbins: Optional[float]=Undefined, minstep: Optional[float]=Undefined, nice: Optional[bool]=Undefined, step: Optional[float]=Undefined, steps: Optional[Sequence[float]]=Undefined) -> YOffset:
+        pass
+
+    @overload
+    def field(self, _: str | RepeatRef, /) -> YOffset:
+        pass
+
+    @overload
+    def field(self, *, repeat: Optional[Literal['row', 'column', 'repeat', 'layer']]=Undefined) -> YOffset:
+        pass
+
+    @overload
+    def scale(self, _: Scale | None, /) -> YOffset:
+        pass
+
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> YOffset:
+        pass
+
+    @overload
+    def sort(self, _: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTime | Temporal] | AllSortString_T | None, /) -> YOffset:
+        pass
+
+    @overload
+    def sort(self, *, field: Optional[str | SchemaBase | Map]=Undefined, op: Optional[SchemaBase | NonArgAggregateOp_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> YOffset:
+        pass
+
+    @overload
+    def sort(self, *, encoding: Optional[SchemaBase | SortByChannel_T]=Undefined, order: Optional[SchemaBase | SortOrder_T | None]=Undefined) -> YOffset:
+        pass
+
+    @overload
+    def timeUnit(self, _: TimeUnitParams | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T, /) -> YOffset:
+        pass
+
+    @overload
+    def timeUnit(self, *, binned: Optional[bool]=Undefined, maxbins: Optional[float]=Undefined, step: Optional[float]=Undefined, unit: Optional[SchemaBase | MultiTimeUnit_T | SingleTimeUnit_T]=Undefined, utc: Optional[bool]=Undefined) -> YOffset:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> YOffset:
+        pass
+
+    @overload
+    def type(self, _: StandardType_T, /) -> YOffset:
+        pass
+
+    def __init__(self, shorthand: Optional[str | SchemaBase | Sequence[str] | Map]=Undefined, aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T]=Undefined, bandPosition: Optional[float]=Undefined, bin: Optional[bool | SchemaBase | Map | None]=Undefined, field: Optional[str | SchemaBase | Map]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, sort: Optional[SchemaBase | Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[Temporal | SchemaBase | Map] | Map | AllSortString_T | None]=Undefined, timeUnit: Optional[SchemaBase | Map | MultiTimeUnit_T | BinnedTimeUnit_T | SingleTimeUnit_T]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | StandardType_T]=Undefined, **kwds):
+        super().__init__(shorthand=shorthand, aggregate=aggregate, bandPosition=bandPosition, bin=bin, field=field, scale=scale, sort=sort, timeUnit=timeUnit, title=title, type=type, **kwds)
 
 @with_property_setters
 class YOffsetDatum(DatumChannelMixin, core.ScaleDatumDef):
@@ -21803,87 +15118,31 @@ class YOffsetDatum(DatumChannelMixin, core.ScaleDatumDef):
         **See also:** `type <https://vega.github.io/vega-lite/docs/type.html>`__
         documentation.
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "yOffset"
+    _encoding_name = 'yOffset'
 
     @overload
-    def bandPosition(self, _: float, /) -> YOffsetDatum: ...
-    @overload
-    def scale(self, _: Scale | None, /) -> YOffsetDatum: ...
-    @overload
-    def scale(
-        self,
-        *,
-        align: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        base: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        bins: Optional[SchemaBase | Sequence[float] | Map] = Undefined,
-        clamp: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        constant: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domain: Optional[
-            Parameter
-            | SchemaBase
-            | Literal["unaggregated"]
-            | Sequence[
-                str | bool | float | Temporal | Parameter | SchemaBase | Map | None
-            ]
-            | Map
-        ] = Undefined,
-        domainMax: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainMid: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        domainMin: Optional[
-            float | Temporal | Parameter | SchemaBase | Map
-        ] = Undefined,
-        domainRaw: Optional[Parameter | SchemaBase | Map] = Undefined,
-        exponent: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        interpolate: Optional[
-            Parameter | SchemaBase | Map | ScaleInterpolateEnum_T
-        ] = Undefined,
-        nice: Optional[
-            bool | float | Parameter | SchemaBase | Map | TimeInterval_T
-        ] = Undefined,
-        padding: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingInner: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        paddingOuter: Optional[float | Parameter | SchemaBase | Map] = Undefined,
-        range: Optional[
-            SchemaBase
-            | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map]
-            | Map
-            | RangeEnum_T
-        ] = Undefined,
-        rangeMax: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        rangeMin: Optional[str | float | Parameter | SchemaBase | Map] = Undefined,
-        reverse: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        round: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-        scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T] = Undefined,
-        type: Optional[SchemaBase | ScaleType_T] = Undefined,
-        zero: Optional[bool | Parameter | SchemaBase | Map] = Undefined,
-    ) -> YOffsetDatum: ...
-    @overload
-    def title(self, _: str | Sequence[str] | None, /) -> YOffsetDatum: ...
-    @overload
-    def type(self, _: Type_T, /) -> YOffsetDatum: ...
+    def bandPosition(self, _: float, /) -> YOffsetDatum:
+        pass
 
-    def __init__(
-        self,
-        datum,
-        bandPosition: Optional[float] = Undefined,
-        scale: Optional[SchemaBase | Map | None] = Undefined,
-        title: Optional[str | SchemaBase | Sequence[str] | None] = Undefined,
-        type: Optional[SchemaBase | Type_T] = Undefined,
-        **kwds,
-    ):
-        super().__init__(
-            datum=datum,
-            bandPosition=bandPosition,
-            scale=scale,
-            title=title,
-            type=type,
-            **kwds,
-        )
+    @overload
+    def scale(self, _: Scale | None, /) -> YOffsetDatum:
+        pass
 
+    @overload
+    def scale(self, *, align: Optional[float | Parameter | SchemaBase | Map]=Undefined, base: Optional[float | Parameter | SchemaBase | Map]=Undefined, bins: Optional[SchemaBase | Sequence[float] | Map]=Undefined, clamp: Optional[bool | Parameter | SchemaBase | Map]=Undefined, constant: Optional[float | Parameter | SchemaBase | Map]=Undefined, domain: Optional[Parameter | SchemaBase | Literal['unaggregated'] | Sequence[str | bool | float | Temporal | Parameter | SchemaBase | Map | None] | Map]=Undefined, domainMax: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainMid: Optional[float | Parameter | SchemaBase | Map]=Undefined, domainMin: Optional[float | Temporal | Parameter | SchemaBase | Map]=Undefined, domainRaw: Optional[Parameter | SchemaBase | Map]=Undefined, exponent: Optional[float | Parameter | SchemaBase | Map]=Undefined, interpolate: Optional[Parameter | SchemaBase | Map | ScaleInterpolateEnum_T]=Undefined, nice: Optional[bool | float | Parameter | SchemaBase | Map | TimeInterval_T]=Undefined, padding: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingInner: Optional[float | Parameter | SchemaBase | Map]=Undefined, paddingOuter: Optional[float | Parameter | SchemaBase | Map]=Undefined, range: Optional[SchemaBase | Sequence[str | float | Parameter | SchemaBase | Sequence[float] | Map] | Map | RangeEnum_T]=Undefined, rangeMax: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, rangeMin: Optional[str | float | Parameter | SchemaBase | Map]=Undefined, reverse: Optional[bool | Parameter | SchemaBase | Map]=Undefined, round: Optional[bool | Parameter | SchemaBase | Map]=Undefined, scheme: Optional[Parameter | SchemaBase | Map | ColorScheme_T]=Undefined, type: Optional[SchemaBase | ScaleType_T]=Undefined, zero: Optional[bool | Parameter | SchemaBase | Map]=Undefined) -> YOffsetDatum:
+        pass
+
+    @overload
+    def title(self, _: str | Sequence[str] | None, /) -> YOffsetDatum:
+        pass
+
+    @overload
+    def type(self, _: Type_T, /) -> YOffsetDatum:
+        pass
+
+    def __init__(self, datum, bandPosition: Optional[float]=Undefined, scale: Optional[SchemaBase | Map | None]=Undefined, title: Optional[str | SchemaBase | Sequence[str] | None]=Undefined, type: Optional[SchemaBase | Type_T]=Undefined, **kwds):
+        super().__init__(datum=datum, bandPosition=bandPosition, scale=scale, title=title, type=type, **kwds)
 
 @with_property_setters
 class YOffsetValue(ValueChannelMixin, core.ValueDefnumber):
@@ -21900,14 +15159,11 @@ class YOffsetValue(ValueChannelMixin, core.ValueDefnumber):
         definition <https://vega.github.io/vega-lite/docs/types.html#gradient>`__ for color,
         values between ``0`` to ``1`` for opacity).
     """
-
     _class_is_valid_at_instantiation = False
-    _encoding_name = "yOffset"
+    _encoding_name = 'yOffset'
 
     def __init__(self, value, **kwds):
         super().__init__(value=value, **kwds)
-
-
 AnyAngle: TypeAlias = Angle | AngleDatum | AngleValue
 AnyColor: TypeAlias = Color | ColorDatum | ColorValue
 AnyDescription: TypeAlias = Description | DescriptionValue
@@ -21943,98 +15199,51 @@ AnyY2: TypeAlias = Y2 | Y2Datum | Y2Value
 AnyYError: TypeAlias = YError | YErrorValue
 AnyYError2: TypeAlias = YError2 | YError2Value
 AnyYOffset: TypeAlias = YOffset | YOffsetDatum | YOffsetValue
-
-ChannelAngle: TypeAlias = Union[str, AnyAngle, "IntoCondition", Map]
-ChannelColor: TypeAlias = Union[str, AnyColor, "IntoCondition", Map]
-ChannelColumn: TypeAlias = Union[str, Column, "IntoCondition", Map]
-ChannelDescription: TypeAlias = Union[str, AnyDescription, "IntoCondition", Map]
-ChannelDetail: TypeAlias = OneOrSeq[Union[str, Detail, "IntoCondition", Map]]
-ChannelFacet: TypeAlias = Union[str, Facet, "IntoCondition", Map]
-ChannelFill: TypeAlias = Union[str, AnyFill, "IntoCondition", Map]
-ChannelFillOpacity: TypeAlias = Union[str, AnyFillOpacity, "IntoCondition", Map]
-ChannelHref: TypeAlias = Union[str, AnyHref, "IntoCondition", Map]
-ChannelKey: TypeAlias = Union[str, Key, "IntoCondition", Map]
-ChannelLatitude: TypeAlias = Union[str, AnyLatitude, "IntoCondition", Map]
-ChannelLatitude2: TypeAlias = Union[str, AnyLatitude2, "IntoCondition", Map]
-ChannelLongitude: TypeAlias = Union[str, AnyLongitude, "IntoCondition", Map]
-ChannelLongitude2: TypeAlias = Union[str, AnyLongitude2, "IntoCondition", Map]
-ChannelOpacity: TypeAlias = Union[str, AnyOpacity, "IntoCondition", Map]
-ChannelOrder: TypeAlias = OneOrSeq[Union[str, AnyOrder, "IntoCondition", Map]]
-ChannelRadius: TypeAlias = Union[str, AnyRadius, "IntoCondition", Map]
-ChannelRadius2: TypeAlias = Union[str, AnyRadius2, "IntoCondition", Map]
-ChannelRow: TypeAlias = Union[str, Row, "IntoCondition", Map]
-ChannelShape: TypeAlias = Union[str, AnyShape, "IntoCondition", Map]
-ChannelSize: TypeAlias = Union[str, AnySize, "IntoCondition", Map]
-ChannelStroke: TypeAlias = Union[str, AnyStroke, "IntoCondition", Map]
-ChannelStrokeDash: TypeAlias = Union[str, AnyStrokeDash, "IntoCondition", Map]
-ChannelStrokeOpacity: TypeAlias = Union[str, AnyStrokeOpacity, "IntoCondition", Map]
-ChannelStrokeWidth: TypeAlias = Union[str, AnyStrokeWidth, "IntoCondition", Map]
-ChannelText: TypeAlias = Union[str, AnyText, "IntoCondition", Map]
-ChannelTheta: TypeAlias = Union[str, AnyTheta, "IntoCondition", Map]
-ChannelTheta2: TypeAlias = Union[str, AnyTheta2, "IntoCondition", Map]
-ChannelTime: TypeAlias = Union[str, Time, "IntoCondition", Map]
-ChannelTooltip: TypeAlias = OneOrSeq[Union[str, AnyTooltip, "IntoCondition", Map]]
-ChannelUrl: TypeAlias = Union[str, AnyUrl, "IntoCondition", Map]
-ChannelX: TypeAlias = Union[str, AnyX, "IntoCondition", Map]
-ChannelX2: TypeAlias = Union[str, AnyX2, "IntoCondition", Map]
-ChannelXError: TypeAlias = Union[str, AnyXError, "IntoCondition", Map]
-ChannelXError2: TypeAlias = Union[str, AnyXError2, "IntoCondition", Map]
-ChannelXOffset: TypeAlias = Union[str, AnyXOffset, "IntoCondition", Map]
-ChannelY: TypeAlias = Union[str, AnyY, "IntoCondition", Map]
-ChannelY2: TypeAlias = Union[str, AnyY2, "IntoCondition", Map]
-ChannelYError: TypeAlias = Union[str, AnyYError, "IntoCondition", Map]
-ChannelYError2: TypeAlias = Union[str, AnyYError2, "IntoCondition", Map]
-ChannelYOffset: TypeAlias = Union[str, AnyYOffset, "IntoCondition", Map]
-
+ChannelAngle: TypeAlias = Union[str, AnyAngle, 'IntoCondition', Map]
+ChannelColor: TypeAlias = Union[str, AnyColor, 'IntoCondition', Map]
+ChannelColumn: TypeAlias = Union[str, Column, 'IntoCondition', Map]
+ChannelDescription: TypeAlias = Union[str, AnyDescription, 'IntoCondition', Map]
+ChannelDetail: TypeAlias = OneOrSeq[Union[str, Detail, 'IntoCondition', Map]]
+ChannelFacet: TypeAlias = Union[str, Facet, 'IntoCondition', Map]
+ChannelFill: TypeAlias = Union[str, AnyFill, 'IntoCondition', Map]
+ChannelFillOpacity: TypeAlias = Union[str, AnyFillOpacity, 'IntoCondition', Map]
+ChannelHref: TypeAlias = Union[str, AnyHref, 'IntoCondition', Map]
+ChannelKey: TypeAlias = Union[str, Key, 'IntoCondition', Map]
+ChannelLatitude: TypeAlias = Union[str, AnyLatitude, 'IntoCondition', Map]
+ChannelLatitude2: TypeAlias = Union[str, AnyLatitude2, 'IntoCondition', Map]
+ChannelLongitude: TypeAlias = Union[str, AnyLongitude, 'IntoCondition', Map]
+ChannelLongitude2: TypeAlias = Union[str, AnyLongitude2, 'IntoCondition', Map]
+ChannelOpacity: TypeAlias = Union[str, AnyOpacity, 'IntoCondition', Map]
+ChannelOrder: TypeAlias = OneOrSeq[Union[str, AnyOrder, 'IntoCondition', Map]]
+ChannelRadius: TypeAlias = Union[str, AnyRadius, 'IntoCondition', Map]
+ChannelRadius2: TypeAlias = Union[str, AnyRadius2, 'IntoCondition', Map]
+ChannelRow: TypeAlias = Union[str, Row, 'IntoCondition', Map]
+ChannelShape: TypeAlias = Union[str, AnyShape, 'IntoCondition', Map]
+ChannelSize: TypeAlias = Union[str, AnySize, 'IntoCondition', Map]
+ChannelStroke: TypeAlias = Union[str, AnyStroke, 'IntoCondition', Map]
+ChannelStrokeDash: TypeAlias = Union[str, AnyStrokeDash, 'IntoCondition', Map]
+ChannelStrokeOpacity: TypeAlias = Union[str, AnyStrokeOpacity, 'IntoCondition', Map]
+ChannelStrokeWidth: TypeAlias = Union[str, AnyStrokeWidth, 'IntoCondition', Map]
+ChannelText: TypeAlias = Union[str, AnyText, 'IntoCondition', Map]
+ChannelTheta: TypeAlias = Union[str, AnyTheta, 'IntoCondition', Map]
+ChannelTheta2: TypeAlias = Union[str, AnyTheta2, 'IntoCondition', Map]
+ChannelTime: TypeAlias = Union[str, Time, 'IntoCondition', Map]
+ChannelTooltip: TypeAlias = OneOrSeq[Union[str, AnyTooltip, 'IntoCondition', Map]]
+ChannelUrl: TypeAlias = Union[str, AnyUrl, 'IntoCondition', Map]
+ChannelX: TypeAlias = Union[str, AnyX, 'IntoCondition', Map]
+ChannelX2: TypeAlias = Union[str, AnyX2, 'IntoCondition', Map]
+ChannelXError: TypeAlias = Union[str, AnyXError, 'IntoCondition', Map]
+ChannelXError2: TypeAlias = Union[str, AnyXError2, 'IntoCondition', Map]
+ChannelXOffset: TypeAlias = Union[str, AnyXOffset, 'IntoCondition', Map]
+ChannelY: TypeAlias = Union[str, AnyY, 'IntoCondition', Map]
+ChannelY2: TypeAlias = Union[str, AnyY2, 'IntoCondition', Map]
+ChannelYError: TypeAlias = Union[str, AnyYError, 'IntoCondition', Map]
+ChannelYError2: TypeAlias = Union[str, AnyYError2, 'IntoCondition', Map]
+ChannelYOffset: TypeAlias = Union[str, AnyYOffset, 'IntoCondition', Map]
 
 class _EncodingMixin:
-    def encode(
-        self,
-        *args: Any,
-        angle: Optional[str | AnyAngle | IntoCondition | Map] = Undefined,
-        color: Optional[str | AnyColor | IntoCondition | Map] = Undefined,
-        column: Optional[str | Column | IntoCondition | Map] = Undefined,
-        description: Optional[str | AnyDescription | IntoCondition | Map] = Undefined,
-        detail: Optional[OneOrSeq[str | Detail | IntoCondition | Map]] = Undefined,
-        facet: Optional[str | Facet | IntoCondition | Map] = Undefined,
-        fill: Optional[str | AnyFill | IntoCondition | Map] = Undefined,
-        fillOpacity: Optional[str | AnyFillOpacity | IntoCondition | Map] = Undefined,
-        href: Optional[str | AnyHref | IntoCondition | Map] = Undefined,
-        key: Optional[str | Key | IntoCondition | Map] = Undefined,
-        latitude: Optional[str | AnyLatitude | IntoCondition | Map] = Undefined,
-        latitude2: Optional[str | AnyLatitude2 | IntoCondition | Map] = Undefined,
-        longitude: Optional[str | AnyLongitude | IntoCondition | Map] = Undefined,
-        longitude2: Optional[str | AnyLongitude2 | IntoCondition | Map] = Undefined,
-        opacity: Optional[str | AnyOpacity | IntoCondition | Map] = Undefined,
-        order: Optional[OneOrSeq[str | AnyOrder | IntoCondition | Map]] = Undefined,
-        radius: Optional[str | AnyRadius | IntoCondition | Map] = Undefined,
-        radius2: Optional[str | AnyRadius2 | IntoCondition | Map] = Undefined,
-        row: Optional[str | Row | IntoCondition | Map] = Undefined,
-        shape: Optional[str | AnyShape | IntoCondition | Map] = Undefined,
-        size: Optional[str | AnySize | IntoCondition | Map] = Undefined,
-        stroke: Optional[str | AnyStroke | IntoCondition | Map] = Undefined,
-        strokeDash: Optional[str | AnyStrokeDash | IntoCondition | Map] = Undefined,
-        strokeOpacity: Optional[
-            str | AnyStrokeOpacity | IntoCondition | Map
-        ] = Undefined,
-        strokeWidth: Optional[str | AnyStrokeWidth | IntoCondition | Map] = Undefined,
-        text: Optional[str | AnyText | IntoCondition | Map] = Undefined,
-        theta: Optional[str | AnyTheta | IntoCondition | Map] = Undefined,
-        theta2: Optional[str | AnyTheta2 | IntoCondition | Map] = Undefined,
-        time: Optional[str | Time | IntoCondition | Map] = Undefined,
-        tooltip: Optional[OneOrSeq[str | AnyTooltip | IntoCondition | Map]] = Undefined,
-        url: Optional[str | AnyUrl | IntoCondition | Map] = Undefined,
-        x: Optional[str | AnyX | IntoCondition | Map] = Undefined,
-        x2: Optional[str | AnyX2 | IntoCondition | Map] = Undefined,
-        xError: Optional[str | AnyXError | IntoCondition | Map] = Undefined,
-        xError2: Optional[str | AnyXError2 | IntoCondition | Map] = Undefined,
-        xOffset: Optional[str | AnyXOffset | IntoCondition | Map] = Undefined,
-        y: Optional[str | AnyY | IntoCondition | Map] = Undefined,
-        y2: Optional[str | AnyY2 | IntoCondition | Map] = Undefined,
-        yError: Optional[str | AnyYError | IntoCondition | Map] = Undefined,
-        yError2: Optional[str | AnyYError2 | IntoCondition | Map] = Undefined,
-        yOffset: Optional[str | AnyYOffset | IntoCondition | Map] = Undefined,
-    ) -> Self:
+
+    def encode(self, *args: Any, angle: Optional[str | AnyAngle | IntoCondition | Map]=Undefined, color: Optional[str | AnyColor | IntoCondition | Map]=Undefined, column: Optional[str | Column | IntoCondition | Map]=Undefined, description: Optional[str | AnyDescription | IntoCondition | Map]=Undefined, detail: Optional[OneOrSeq[str | Detail | IntoCondition | Map]]=Undefined, facet: Optional[str | Facet | IntoCondition | Map]=Undefined, fill: Optional[str | AnyFill | IntoCondition | Map]=Undefined, fillOpacity: Optional[str | AnyFillOpacity | IntoCondition | Map]=Undefined, href: Optional[str | AnyHref | IntoCondition | Map]=Undefined, key: Optional[str | Key | IntoCondition | Map]=Undefined, latitude: Optional[str | AnyLatitude | IntoCondition | Map]=Undefined, latitude2: Optional[str | AnyLatitude2 | IntoCondition | Map]=Undefined, longitude: Optional[str | AnyLongitude | IntoCondition | Map]=Undefined, longitude2: Optional[str | AnyLongitude2 | IntoCondition | Map]=Undefined, opacity: Optional[str | AnyOpacity | IntoCondition | Map]=Undefined, order: Optional[OneOrSeq[str | AnyOrder | IntoCondition | Map]]=Undefined, radius: Optional[str | AnyRadius | IntoCondition | Map]=Undefined, radius2: Optional[str | AnyRadius2 | IntoCondition | Map]=Undefined, row: Optional[str | Row | IntoCondition | Map]=Undefined, shape: Optional[str | AnyShape | IntoCondition | Map]=Undefined, size: Optional[str | AnySize | IntoCondition | Map]=Undefined, stroke: Optional[str | AnyStroke | IntoCondition | Map]=Undefined, strokeDash: Optional[str | AnyStrokeDash | IntoCondition | Map]=Undefined, strokeOpacity: Optional[str | AnyStrokeOpacity | IntoCondition | Map]=Undefined, strokeWidth: Optional[str | AnyStrokeWidth | IntoCondition | Map]=Undefined, text: Optional[str | AnyText | IntoCondition | Map]=Undefined, theta: Optional[str | AnyTheta | IntoCondition | Map]=Undefined, theta2: Optional[str | AnyTheta2 | IntoCondition | Map]=Undefined, time: Optional[str | Time | IntoCondition | Map]=Undefined, tooltip: Optional[OneOrSeq[str | AnyTooltip | IntoCondition | Map]]=Undefined, url: Optional[str | AnyUrl | IntoCondition | Map]=Undefined, x: Optional[str | AnyX | IntoCondition | Map]=Undefined, x2: Optional[str | AnyX2 | IntoCondition | Map]=Undefined, xError: Optional[str | AnyXError | IntoCondition | Map]=Undefined, xError2: Optional[str | AnyXError2 | IntoCondition | Map]=Undefined, xOffset: Optional[str | AnyXOffset | IntoCondition | Map]=Undefined, y: Optional[str | AnyY | IntoCondition | Map]=Undefined, y2: Optional[str | AnyY2 | IntoCondition | Map]=Undefined, yError: Optional[str | AnyYError | IntoCondition | Map]=Undefined, yError2: Optional[str | AnyYError2 | IntoCondition | Map]=Undefined, yOffset: Optional[str | AnyYOffset | IntoCondition | Map]=Undefined) -> Self:
         """
         Map properties of the data to visual properties of the chart (see :class:`FacetedEncoding`).
 
@@ -22245,65 +15454,7 @@ class _EncodingMixin:
         yOffset : str, :class:`YOffset`, Dict, :class:`YOffsetDatum`, :class:`YOffsetValue`
             Offset of y-position of the marks
         """
-        kwargs = {
-            "angle": angle,
-            "color": color,
-            "column": column,
-            "description": description,
-            "detail": detail,
-            "facet": facet,
-            "fill": fill,
-            "fillOpacity": fillOpacity,
-            "href": href,
-            "key": key,
-            "latitude": latitude,
-            "latitude2": latitude2,
-            "longitude": longitude,
-            "longitude2": longitude2,
-            "opacity": opacity,
-            "order": order,
-            "radius": radius,
-            "radius2": radius2,
-            "row": row,
-            "shape": shape,
-            "size": size,
-            "stroke": stroke,
-            "strokeDash": strokeDash,
-            "strokeOpacity": strokeOpacity,
-            "strokeWidth": strokeWidth,
-            "text": text,
-            "theta": theta,
-            "theta2": theta2,
-            "time": time,
-            "tooltip": tooltip,
-            "url": url,
-            "x": x,
-            "x2": x2,
-            "xError": xError,
-            "xError2": xError2,
-            "xOffset": xOffset,
-            "y": y,
-            "y2": y2,
-            "yError": yError,
-            "yError2": yError2,
-            "yOffset": yOffset,
-        }
-        if args:
-            kwargs = {k: v for k, v in kwargs.items() if v is not Undefined}
-
-        # Convert args to kwargs based on their types.
-        kwargs = _infer_encoding_types(args, kwargs)
-        # get a copy of the dict representation of the previous encoding
-        # ignore type as copy method comes from SchemaBase
-        copy = self.copy(deep=["encoding"])  # type: ignore[attr-defined]
-        encoding = copy._get("encoding", {})
-        if isinstance(encoding, core.VegaLiteSchema):
-            encoding = {k: v for k, v in encoding._kwds.items() if v is not Undefined}
-        # update with the new encodings, and apply them to the copy
-        encoding.update(kwargs)
-        copy.encoding = core.FacetedEncoding(**encoding)
-        return copy
-
+        pass
 
 class EncodeKwds(TypedDict, total=False):
     """
@@ -22506,7 +15657,6 @@ class EncodeKwds(TypedDict, total=False):
     yOffset
         Offset of y-position of the marks
     """
-
     angle: str | AnyAngle | IntoCondition | Map
     color: str | AnyColor | IntoCondition | Map
     column: str | Column | IntoCondition | Map

@@ -1,32 +1,23 @@
 from __future__ import annotations
-
 import typing as t
 from typing import Generic, final, overload
-
 from altair.datasets import _reader
 from altair.datasets._reader import IntoDataFrameT, IntoLazyFrameT
-
 if t.TYPE_CHECKING:
     import sys
     from typing import Any, Literal
-
     import pandas as pd
     import polars as pl
     import pyarrow as pa
-
     from altair.datasets._cache import DatasetCache
     from altair.datasets._reader import Reader
-
     if sys.version_info >= (3, 11):
         from typing import LiteralString, Self
     else:
         from typing_extensions import LiteralString, Self
     from altair.datasets._reader import _Backend
     from altair.datasets._typing import Dataset, Extension
-
-
-__all__ = ["Loader", "load"]
-
+__all__ = ['Loader', 'load']
 
 class Loader(Generic[IntoDataFrameT, IntoLazyFrameT]):
     """
@@ -43,29 +34,25 @@ class Loader(Generic[IntoDataFrameT, IntoLazyFrameT]):
     .. _vega-datasets:
         https://github.com/vega/vega-datasets
     """
-
     _reader: Reader[IntoDataFrameT, IntoLazyFrameT]
 
     @overload
     @classmethod
-    def from_backend(
-        cls, backend_name: Literal["polars"] = ..., /
-    ) -> Loader[pl.DataFrame, pl.LazyFrame]: ...
+    def from_backend(cls, backend_name: Literal['polars']=..., /) -> Loader[pl.DataFrame, pl.LazyFrame]:
+        pass
 
     @overload
     @classmethod
-    def from_backend(
-        cls, backend_name: Literal["pandas", "pandas[pyarrow]"], /
-    ) -> Loader[pd.DataFrame]: ...
+    def from_backend(cls, backend_name: Literal['pandas', 'pandas[pyarrow]'], /) -> Loader[pd.DataFrame]:
+        pass
 
     @overload
     @classmethod
-    def from_backend(cls, backend_name: Literal["pyarrow"], /) -> Loader[pa.Table]: ...
+    def from_backend(cls, backend_name: Literal['pyarrow'], /) -> Loader[pa.Table]:
+        pass
 
     @classmethod
-    def from_backend(
-        cls: type[Loader[Any, Any]], backend_name: _Backend = "polars", /
-    ) -> Loader[Any, Any]:
+    def from_backend(cls: type[Loader[Any, Any]], backend_name: _Backend='polars', /) -> Loader[Any, Any]:
         """
         Initialize a new loader, with the specified backend.
 
@@ -123,21 +110,13 @@ class Loader(Generic[IntoDataFrameT, IntoLazyFrameT]):
         .. _JSON format not supported:
             https://arrow.apache.org/docs/python/json.html#reading-json-files
         """
-        return cls.from_reader(_reader._from_backend(backend_name))
+        pass
 
     @classmethod
     def from_reader(cls, reader: Reader[IntoDataFrameT, IntoLazyFrameT], /) -> Self:
-        obj = cls.__new__(cls)
-        obj._reader = reader
-        return obj
+        pass
 
-    def __call__(
-        self,
-        name: Dataset | LiteralString,
-        suffix: Extension | None = None,
-        /,
-        **kwds: Any,
-    ) -> IntoDataFrameT:
+    def __call__(self, name: Dataset | LiteralString, suffix: Extension | None=None, /, **kwds: Any) -> IntoDataFrameT:
         """
         Get a remote dataset and load as tabular data.
 
@@ -220,12 +199,7 @@ class Loader(Generic[IntoDataFrameT, IntoLazyFrameT]):
         """
         return self._reader.dataset(name, suffix, **kwds)
 
-    def url(
-        self,
-        name: Dataset | LiteralString,
-        suffix: Extension | None = None,
-        /,
-    ) -> str:
+    def url(self, name: Dataset | LiteralString, suffix: Extension | None=None, /) -> str:
         """
         Return the address of a remote dataset.
 
@@ -260,7 +234,7 @@ class Loader(Generic[IntoDataFrameT, IntoLazyFrameT]):
             url = load.url("cars")
             alt.Chart(url).mark_point().encode(x="Horsepower:Q", y="Miles_per_Gallon:Q")
         """
-        return self._reader.url(name, suffix)
+        pass
 
     @property
     def cache(self) -> DatasetCache:
@@ -283,73 +257,43 @@ class Loader(Generic[IntoDataFrameT, IntoLazyFrameT]):
 
             self.cache.path = None
         """
-        return self._reader.cache
+        pass
 
     def __repr__(self) -> str:
-        return f"{type(self).__name__}[{self._reader._name}]"
-
+        return f'{type(self).__name__}[{self._reader._name}]'
 
 @final
 class _Load(Loader[IntoDataFrameT, IntoLazyFrameT]):
+
     @overload
-    def __call__(  # pyright: ignore[reportOverlappingOverload]
-        self,
-        name: Dataset | LiteralString,
-        suffix: Extension | None = ...,
-        /,
-        backend: None = ...,
-        **kwds: Any,
-    ) -> IntoDataFrameT: ...
+    def __call__(self, name: Dataset | LiteralString, suffix: Extension | None=..., /, backend: None=..., **kwds: Any) -> IntoDataFrameT:
+        ...
+
     @overload
-    def __call__(
-        self,
-        name: Dataset | LiteralString,
-        suffix: Extension | None = ...,
-        /,
-        backend: Literal["polars"] = ...,
-        **kwds: Any,
-    ) -> pl.DataFrame: ...
+    def __call__(self, name: Dataset | LiteralString, suffix: Extension | None=..., /, backend: Literal['polars']=..., **kwds: Any) -> pl.DataFrame:
+        ...
+
     @overload
-    def __call__(
-        self,
-        name: Dataset | LiteralString,
-        suffix: Extension | None = ...,
-        /,
-        backend: Literal["pandas", "pandas[pyarrow]"] = ...,
-        **kwds: Any,
-    ) -> pd.DataFrame: ...
+    def __call__(self, name: Dataset | LiteralString, suffix: Extension | None=..., /, backend: Literal['pandas', 'pandas[pyarrow]']=..., **kwds: Any) -> pd.DataFrame:
+        ...
+
     @overload
-    def __call__(
-        self,
-        name: Dataset | LiteralString,
-        suffix: Extension | None = ...,
-        /,
-        backend: Literal["pyarrow"] = ...,
-        **kwds: Any,
-    ) -> pa.Table: ...
-    def __call__(
-        self,
-        name: Dataset | LiteralString,
-        suffix: Extension | None = None,
-        /,
-        backend: _Backend | None = None,
-        **kwds: Any,
-    ) -> IntoDataFrameT | pl.DataFrame | pd.DataFrame | pa.Table:
+    def __call__(self, name: Dataset | LiteralString, suffix: Extension | None=..., /, backend: Literal['pyarrow']=..., **kwds: Any) -> pa.Table:
+        ...
+
+    def __call__(self, name: Dataset | LiteralString, suffix: Extension | None=None, /, backend: _Backend | None=None, **kwds: Any) -> IntoDataFrameT | pl.DataFrame | pd.DataFrame | pa.Table:
         if backend is None:
             return super().__call__(name, suffix, **kwds)
         else:
             return self.from_backend(backend)(name, suffix, **kwds)
-
-
 load: _Load[Any, Any]
 
-
 def __getattr__(name):
-    if name == "load":
+    if name == 'load':
         reader = _reader.infer_backend()
         global load
         load = _Load.from_reader(reader)
         return load
     else:
-        msg = f"module {__name__!r} has no attribute {name!r}"
+        msg = f'module {__name__!r} has no attribute {name!r}'
         raise AttributeError(msg)

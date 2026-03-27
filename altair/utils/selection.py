@@ -1,12 +1,7 @@
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import Any, NewType
-
-# Type representing the "{selection}_store" dataset that corresponds to a
-# Vega-Lite selection
-Store = NewType("Store", list[dict[str, Any]])
-
+Store = NewType('Store', list[dict[str, Any]])
 
 @dataclass(frozen=True, eq=True)
 class IndexSelection:
@@ -19,7 +14,6 @@ class IndexSelection:
     Note: These indices only apply to the input DataFrame
     for charts that do not include aggregations (e.g. a scatter chart).
     """
-
     name: str
     value: list[int]
     store: Store
@@ -43,13 +37,7 @@ class IndexSelection:
         -------
         IndexSelection
         """
-        if signal is None:
-            indices = []
-        else:
-            points = signal.get("vlPoint", {}).get("or", [])
-            indices = [p["_vgsid_"] - 1 for p in points]
-        return IndexSelection(name=name, value=indices, store=store)
-
+        pass
 
 @dataclass(frozen=True, eq=True)
 class PointSelection:
@@ -62,7 +50,6 @@ class PointSelection:
     where "dim1" and "dim2" are dataset columns and the dict values
     correspond to the specific selected values.
     """
-
     name: str
     value: list[dict[str, Any]]
     store: Store
@@ -86,9 +73,7 @@ class PointSelection:
         -------
         PointSelection
         """
-        points = [] if signal is None else signal.get("vlPoint", {}).get("or", [])
-        return PointSelection(name=name, value=points, store=store)
-
+        pass
 
 @dataclass(frozen=True, eq=True)
 class IntervalSelection:
@@ -101,7 +86,6 @@ class IntervalSelection:
     where "dim1" and "dim2" are dataset columns and the dict values
     correspond to the selected range.
     """
-
     name: str
     value: dict[str, list]
     store: Store
@@ -125,6 +109,4 @@ class IntervalSelection:
         -------
         PointSelection
         """
-        if signal is None:
-            signal = {}
-        return IntervalSelection(name=name, value=signal, store=store)
+        pass

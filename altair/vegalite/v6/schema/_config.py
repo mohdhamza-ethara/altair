@@ -1,100 +1,15 @@
-# The contents of this file are automatically written by
-# tools/generate_schema_wrapper.py. Do not modify directly.
-
 from __future__ import annotations
-
 import sys
 from typing import TYPE_CHECKING, Any, Literal, TypedDict
-
 from ._typing import PaddingKwds, RowColKwds
-
 if TYPE_CHECKING:
-    # ruff: noqa: F405
     from collections.abc import Sequence
-
-    from ._typing import *  # noqa: F403
-
-
+    from ._typing import *
 if sys.version_info >= (3, 15):
     from typing import TypedDict
 else:
     from typing_extensions import TypedDict
-
-
-__all__ = [
-    "AreaConfigKwds",
-    "AutoSizeParamsKwds",
-    "AxisConfigKwds",
-    "AxisResolveMapKwds",
-    "BarConfigKwds",
-    "BindCheckboxKwds",
-    "BindDirectKwds",
-    "BindInputKwds",
-    "BindRadioSelectKwds",
-    "BindRangeKwds",
-    "BoxPlotConfigKwds",
-    "BrushConfigKwds",
-    "CompositionConfigKwds",
-    "ConfigKwds",
-    "DateTimeKwds",
-    "DerivedStreamKwds",
-    "ErrorBandConfigKwds",
-    "ErrorBarConfigKwds",
-    "FeatureGeometryGeoJsonPropertiesKwds",
-    "FormatConfigKwds",
-    "GeoJsonFeatureCollectionKwds",
-    "GeoJsonFeatureKwds",
-    "GeometryCollectionKwds",
-    "GradientStopKwds",
-    "HeaderConfigKwds",
-    "IntervalSelectionConfigKwds",
-    "IntervalSelectionConfigWithoutTypeKwds",
-    "LegendConfigKwds",
-    "LegendResolveMapKwds",
-    "LegendStreamBindingKwds",
-    "LineConfigKwds",
-    "LineStringKwds",
-    "LinearGradientKwds",
-    "LocaleKwds",
-    "MarkConfigKwds",
-    "MergedStreamKwds",
-    "MultiLineStringKwds",
-    "MultiPointKwds",
-    "MultiPolygonKwds",
-    "NumberLocaleKwds",
-    "OverlayMarkDefKwds",
-    "PaddingKwds",
-    "PointKwds",
-    "PointSelectionConfigKwds",
-    "PointSelectionConfigWithoutTypeKwds",
-    "PolygonKwds",
-    "ProjectionConfigKwds",
-    "ProjectionKwds",
-    "RadialGradientKwds",
-    "RangeConfigKwds",
-    "RectConfigKwds",
-    "ResolveKwds",
-    "RowColKwds",
-    "ScaleConfigKwds",
-    "ScaleInvalidDataConfigKwds",
-    "ScaleResolveMapKwds",
-    "SelectionConfigKwds",
-    "StepKwds",
-    "StyleConfigIndexKwds",
-    "ThemeConfig",
-    "TickConfigKwds",
-    "TimeFormatSpecifierKwds",
-    "TimeIntervalStepKwds",
-    "TimeLocaleKwds",
-    "TitleConfigKwds",
-    "TitleParamsKwds",
-    "TooltipContentKwds",
-    "TopLevelSelectionParameterKwds",
-    "VariableParameterKwds",
-    "ViewBackgroundKwds",
-    "ViewConfigKwds",
-]
-
+__all__ = ['AreaConfigKwds', 'AutoSizeParamsKwds', 'AxisConfigKwds', 'AxisResolveMapKwds', 'BarConfigKwds', 'BindCheckboxKwds', 'BindDirectKwds', 'BindInputKwds', 'BindRadioSelectKwds', 'BindRangeKwds', 'BoxPlotConfigKwds', 'BrushConfigKwds', 'CompositionConfigKwds', 'ConfigKwds', 'DateTimeKwds', 'DerivedStreamKwds', 'ErrorBandConfigKwds', 'ErrorBarConfigKwds', 'FeatureGeometryGeoJsonPropertiesKwds', 'FormatConfigKwds', 'GeoJsonFeatureCollectionKwds', 'GeoJsonFeatureKwds', 'GeometryCollectionKwds', 'GradientStopKwds', 'HeaderConfigKwds', 'IntervalSelectionConfigKwds', 'IntervalSelectionConfigWithoutTypeKwds', 'LegendConfigKwds', 'LegendResolveMapKwds', 'LegendStreamBindingKwds', 'LineConfigKwds', 'LineStringKwds', 'LinearGradientKwds', 'LocaleKwds', 'MarkConfigKwds', 'MergedStreamKwds', 'MultiLineStringKwds', 'MultiPointKwds', 'MultiPolygonKwds', 'NumberLocaleKwds', 'OverlayMarkDefKwds', 'PaddingKwds', 'PointKwds', 'PointSelectionConfigKwds', 'PointSelectionConfigWithoutTypeKwds', 'PolygonKwds', 'ProjectionConfigKwds', 'ProjectionKwds', 'RadialGradientKwds', 'RangeConfigKwds', 'RectConfigKwds', 'ResolveKwds', 'RowColKwds', 'ScaleConfigKwds', 'ScaleInvalidDataConfigKwds', 'ScaleResolveMapKwds', 'SelectionConfigKwds', 'StepKwds', 'StyleConfigIndexKwds', 'ThemeConfig', 'TickConfigKwds', 'TimeFormatSpecifierKwds', 'TimeIntervalStepKwds', 'TimeLocaleKwds', 'TitleConfigKwds', 'TitleParamsKwds', 'TooltipContentKwds', 'TopLevelSelectionParameterKwds', 'VariableParameterKwds', 'ViewBackgroundKwds', 'ViewConfigKwds']
 
 class AreaConfigKwds(TypedDict, total=False):
     """
@@ -497,7 +412,6 @@ class AreaConfigKwds(TypedDict, total=False):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
-
     align: Align_T
     angle: float
     aria: bool
@@ -540,7 +454,7 @@ class AreaConfigKwds(TypedDict, total=False):
     orient: Orientation_T
     outerRadius: float
     padAngle: float
-    point: bool | OverlayMarkDefKwds | Literal["transparent"]
+    point: bool | OverlayMarkDefKwds | Literal['transparent']
     radius: float
     radius2: float
     shape: str
@@ -566,11 +480,10 @@ class AreaConfigKwds(TypedDict, total=False):
     tooltip: str | bool | float | TooltipContentKwds | None
     url: str
     width: float
-    x: float | Literal["width"]
-    x2: float | Literal["width"]
-    y: float | Literal["height"]
-    y2: float | Literal["height"]
-
+    x: float | Literal['width']
+    x2: float | Literal['width']
+    y: float | Literal['height']
+    y2: float | Literal['height']
 
 class AutoSizeParamsKwds(TypedDict, total=False):
     """
@@ -600,11 +513,9 @@ class AutoSizeParamsKwds(TypedDict, total=False):
 
         **Default value**: ``"pad"``
     """
-
-    contains: Literal["content", "padding"]
+    contains: Literal['content', 'padding']
     resize: bool
     type: AutosizeType_T
-
 
 class AxisConfigKwds(TypedDict, total=False):
     """
@@ -985,7 +896,6 @@ class AxisConfigKwds(TypedDict, total=False):
 
         **Default value:** ``0`` (behind the marks).
     """
-
     aria: bool
     bandPosition: float
     description: str
@@ -1022,7 +932,7 @@ class AxisConfigKwds(TypedDict, total=False):
     labelLineHeight: float
     labelOffset: float
     labelOpacity: float
-    labelOverlap: bool | Literal["greedy", "parity"]
+    labelOverlap: bool | Literal['greedy', 'parity']
     labelPadding: float
     labelSeparation: float
     labels: bool
@@ -1032,7 +942,7 @@ class AxisConfigKwds(TypedDict, total=False):
     orient: AxisOrient_T
     position: float
     style: str | Sequence[str]
-    tickBand: Literal["center", "extent"]
+    tickBand: Literal['center', 'extent']
     tickCap: StrokeCap_T
     tickColor: ColorHex | ColorName_T | None
     tickCount: float | TimeIntervalStepKwds | TimeInterval_T
@@ -1066,7 +976,6 @@ class AxisConfigKwds(TypedDict, total=False):
     values: Sequence[str] | Sequence[bool] | Sequence[float] | Sequence[DateTimeKwds]
     zindex: float
 
-
 class AxisResolveMapKwds(TypedDict, total=False):
     """
     :class:`altair.AxisResolveMap` ``TypedDict`` wrapper.
@@ -1078,10 +987,8 @@ class AxisResolveMapKwds(TypedDict, total=False):
     y
 
     """
-
     x: ResolveMode_T
     y: ResolveMode_T
-
 
 class BarConfigKwds(TypedDict, total=False):
     """
@@ -1478,7 +1385,6 @@ class BarConfigKwds(TypedDict, total=False):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
-
     align: Align_T
     angle: float
     aria: bool
@@ -1550,11 +1456,10 @@ class BarConfigKwds(TypedDict, total=False):
     tooltip: str | bool | float | TooltipContentKwds | None
     url: str
     width: float
-    x: float | Literal["width"]
-    x2: float | Literal["width"]
-    y: float | Literal["height"]
-    y2: float | Literal["height"]
-
+    x: float | Literal['width']
+    x2: float | Literal['width']
+    y: float | Literal['height']
+    y2: float | Literal['height']
 
 class BindCheckboxKwds(TypedDict, total=False):
     """
@@ -1575,12 +1480,10 @@ class BindCheckboxKwds(TypedDict, total=False):
         By default, the signal name is used to label input elements. This ``name`` property
         can be used instead to specify a custom label for the bound signal.
     """
-
-    input: Literal["checkbox"]
+    input: Literal['checkbox']
     debounce: float
     element: str
     name: str
-
 
 class BindDirectKwds(TypedDict, total=False):
     """
@@ -1602,11 +1505,9 @@ class BindDirectKwds(TypedDict, total=False):
         The event (default ``"input"``) to listen for to track changes on the external
         element.
     """
-
     element: str
     debounce: float
     event: str
-
 
 class BindInputKwds(TypedDict, total=False):
     """
@@ -1635,14 +1536,12 @@ class BindInputKwds(TypedDict, total=False):
     placeholder
         Text that appears in the form control when it has no value set.
     """
-
     autocomplete: str
     debounce: float
     element: str
     input: str
     name: str
     placeholder: str
-
 
 class BindRadioSelectKwds(TypedDict, total=False):
     """
@@ -1668,14 +1567,12 @@ class BindRadioSelectKwds(TypedDict, total=False):
         By default, the signal name is used to label input elements. This ``name`` property
         can be used instead to specify a custom label for the bound signal.
     """
-
-    input: Literal["radio", "select"]
+    input: Literal['radio', 'select']
     options: Sequence[Any]
     debounce: float
     element: str
     labels: Sequence[str]
     name: str
-
 
 class BindRangeKwds(TypedDict, total=False):
     """
@@ -1705,15 +1602,13 @@ class BindRangeKwds(TypedDict, total=False):
         Sets the minimum slider increment. If undefined, the step size will be automatically
         determined based on the ``min`` and ``max`` values.
     """
-
-    input: Literal["range"]
+    input: Literal['range']
     debounce: float
     element: str
     max: float
     min: float
     name: str
     step: float
-
 
 class BoxPlotConfigKwds(TypedDict, total=False):
     """
@@ -1745,55 +1640,13 @@ class BoxPlotConfigKwds(TypedDict, total=False):
     ticks
 
     """
-
-    box: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
-    extent: float | Literal["min-max"]
-    median: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
-    outliers: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
-    rule: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
+    box: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
+    extent: float | Literal['min-max']
+    median: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
+    outliers: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
+    rule: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
     size: float
-    ticks: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
-
+    ticks: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
 
 class BrushConfigKwds(TypedDict, total=False):
     """
@@ -1826,7 +1679,6 @@ class BrushConfigKwds(TypedDict, total=False):
     strokeWidth
         The stroke width of the interval mark.
     """
-
     cursor: Cursor_T
     fill: ColorHex | ColorName_T
     fillOpacity: float
@@ -1835,7 +1687,6 @@ class BrushConfigKwds(TypedDict, total=False):
     strokeDashOffset: float
     strokeOpacity: float
     strokeWidth: float
-
 
 class CompositionConfigKwds(TypedDict, total=False):
     """
@@ -1865,10 +1716,8 @@ class CompositionConfigKwds(TypedDict, total=False):
 
         **Default value**: ``20``
     """
-
     columns: float
     spacing: float
-
 
 class ConfigKwds(TypedDict, total=False):
     """
@@ -2144,7 +1993,6 @@ class ConfigKwds(TypedDict, total=False):
         Default properties for `single view plots
         <https://vega.github.io/vega-lite/docs/spec.html#single>`__.
     """
-
     arc: RectConfigKwds
     area: AreaConfigKwds
     aria: bool
@@ -2181,7 +2029,7 @@ class ConfigKwds(TypedDict, total=False):
     errorband: ErrorBandConfigKwds
     errorbar: ErrorBarConfigKwds
     facet: CompositionConfigKwds
-    fieldTitle: Literal["verbal", "functional", "plain"]
+    fieldTitle: Literal['verbal', 'functional', 'plain']
     font: str
     geoshape: MarkConfigKwds
     header: HeaderConfigKwds
@@ -2218,7 +2066,6 @@ class ConfigKwds(TypedDict, total=False):
     trail: LineConfigKwds
     view: ViewConfigKwds
 
-
 class DateTimeKwds(TypedDict, total=False):
     """
     :class:`altair.DateTime` ``TypedDict`` wrapper.
@@ -2254,7 +2101,6 @@ class DateTimeKwds(TypedDict, total=False):
     year
         Integer value representing the year.
     """
-
     date: float
     day: str | float
     hours: float
@@ -2265,7 +2111,6 @@ class DateTimeKwds(TypedDict, total=False):
     seconds: float
     utc: bool
     year: float
-
 
 class DerivedStreamKwds(TypedDict, total=False):
     """
@@ -2290,7 +2135,6 @@ class DerivedStreamKwds(TypedDict, total=False):
     throttle
 
     """
-
     stream: MergedStreamKwds | DerivedStreamKwds
     between: Sequence[MergedStreamKwds | DerivedStreamKwds]
     consume: bool
@@ -2299,7 +2143,6 @@ class DerivedStreamKwds(TypedDict, total=False):
     markname: str
     marktype: MarkType_T
     throttle: float
-
 
 class ErrorBandConfigKwds(TypedDict, total=False):
     """
@@ -2347,29 +2190,11 @@ class ErrorBandConfigKwds(TypedDict, total=False):
     tension
         The tension parameter for the interpolation type of the error band.
     """
-
-    band: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
-    borders: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
+    band: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
+    borders: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
     extent: ErrorBarExtent_T
     interpolate: Interpolate_T
     tension: float
-
 
 class ErrorBarConfigKwds(TypedDict, total=False):
     """
@@ -2397,29 +2222,11 @@ class ErrorBarConfigKwds(TypedDict, total=False):
     ticks
 
     """
-
     extent: ErrorBarExtent_T
-    rule: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
+    rule: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
     size: float
     thickness: float
-    ticks: (
-        bool
-        | BarConfigKwds
-        | AreaConfigKwds
-        | LineConfigKwds
-        | MarkConfigKwds
-        | RectConfigKwds
-        | TickConfigKwds
-    )
-
+    ticks: bool | BarConfigKwds | AreaConfigKwds | LineConfigKwds | MarkConfigKwds | RectConfigKwds | TickConfigKwds
 
 class FeatureGeometryGeoJsonPropertiesKwds(TypedDict, total=False):
     """
@@ -2444,21 +2251,11 @@ class FeatureGeometryGeoJsonPropertiesKwds(TypedDict, total=False):
         A value that uniquely identifies this feature in a
         https://tools.ietf.org/html/rfc7946#section-3.2.
     """
-
-    geometry: (
-        PointKwds
-        | PolygonKwds
-        | LineStringKwds
-        | MultiPointKwds
-        | MultiPolygonKwds
-        | MultiLineStringKwds
-        | GeometryCollectionKwds
-    )
+    geometry: PointKwds | PolygonKwds | LineStringKwds | MultiPointKwds | MultiPolygonKwds | MultiLineStringKwds | GeometryCollectionKwds
     properties: None
-    type: Literal["Feature"]
+    type: Literal['Feature']
     bbox: Sequence[float]
     id: str | float
-
 
 class FormatConfigKwds(TypedDict, total=False):
     """
@@ -2520,14 +2317,12 @@ class FormatConfigKwds(TypedDict, total=False):
         also set ``customFormatTypes`` to ``true`` and there must *not* be a ``timeUnit``
         defined to use this feature.
     """
-
     normalizedNumberFormat: str
     normalizedNumberFormatType: str
     numberFormat: str
     numberFormatType: str
     timeFormat: str
     timeFormatType: str
-
 
 class GeoJsonFeatureKwds(TypedDict, total=False):
     """
@@ -2552,21 +2347,11 @@ class GeoJsonFeatureKwds(TypedDict, total=False):
         A value that uniquely identifies this feature in a
         https://tools.ietf.org/html/rfc7946#section-3.2.
     """
-
-    geometry: (
-        PointKwds
-        | PolygonKwds
-        | LineStringKwds
-        | MultiPointKwds
-        | MultiPolygonKwds
-        | MultiLineStringKwds
-        | GeometryCollectionKwds
-    )
+    geometry: PointKwds | PolygonKwds | LineStringKwds | MultiPointKwds | MultiPolygonKwds | MultiLineStringKwds | GeometryCollectionKwds
     properties: None
-    type: Literal["Feature"]
+    type: Literal['Feature']
     bbox: Sequence[float]
     id: str | float
-
 
 class GeoJsonFeatureCollectionKwds(TypedDict, total=False):
     """
@@ -2586,11 +2371,9 @@ class GeoJsonFeatureCollectionKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
     features: Sequence[FeatureGeometryGeoJsonPropertiesKwds]
-    type: Literal["FeatureCollection"]
+    type: Literal['FeatureCollection']
     bbox: Sequence[float]
-
 
 class GeometryCollectionKwds(TypedDict, total=False):
     """
@@ -2610,19 +2393,9 @@ class GeometryCollectionKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
-    geometries: Sequence[
-        PointKwds
-        | PolygonKwds
-        | LineStringKwds
-        | MultiPointKwds
-        | MultiPolygonKwds
-        | MultiLineStringKwds
-        | GeometryCollectionKwds
-    ]
-    type: Literal["GeometryCollection"]
+    geometries: Sequence[PointKwds | PolygonKwds | LineStringKwds | MultiPointKwds | MultiPolygonKwds | MultiLineStringKwds | GeometryCollectionKwds]
+    type: Literal['GeometryCollection']
     bbox: Sequence[float]
-
 
 class GradientStopKwds(TypedDict, total=False):
     """
@@ -2635,10 +2408,8 @@ class GradientStopKwds(TypedDict, total=False):
     offset
         The offset fraction for the color stop, indicating its position within the gradient.
     """
-
     color: ColorHex | ColorName_T
     offset: float
-
 
 class HeaderConfigKwds(TypedDict, total=False):
     """
@@ -2785,7 +2556,6 @@ class HeaderConfigKwds(TypedDict, total=False):
 
         **Default value:** ``10``
     """
-
     format: str | TimeFormatSpecifierKwds
     formatType: str
     labelAlign: Align_T
@@ -2818,7 +2588,6 @@ class HeaderConfigKwds(TypedDict, total=False):
     titleLineHeight: float
     titleOrient: Orient_T
     titlePadding: float
-
 
 class IntervalSelectionConfigKwds(TypedDict, total=False):
     """
@@ -2918,8 +2687,7 @@ class IntervalSelectionConfigKwds(TypedDict, total=False):
         **See also:** `zoom examples
         <https://vega.github.io/vega-lite/docs/selection.html#zoom>`__ in the documentation.
     """
-
-    type: Literal["interval"]
+    type: Literal['interval']
     clear: str | bool | MergedStreamKwds | DerivedStreamKwds
     encodings: Sequence[SingleDefUnitChannel_T]
     fields: Sequence[str]
@@ -2928,7 +2696,6 @@ class IntervalSelectionConfigKwds(TypedDict, total=False):
     resolve: SelectionResolution_T
     translate: str | bool
     zoom: str | bool
-
 
 class IntervalSelectionConfigWithoutTypeKwds(TypedDict, total=False):
     """
@@ -3021,7 +2788,6 @@ class IntervalSelectionConfigWithoutTypeKwds(TypedDict, total=False):
         **See also:** `zoom examples
         <https://vega.github.io/vega-lite/docs/selection.html#zoom>`__ in the documentation.
     """
-
     clear: str | bool | MergedStreamKwds | DerivedStreamKwds
     encodings: Sequence[SingleDefUnitChannel_T]
     fields: Sequence[str]
@@ -3030,7 +2796,6 @@ class IntervalSelectionConfigWithoutTypeKwds(TypedDict, total=False):
     resolve: SelectionResolution_T
     translate: str | bool
     zoom: str | bool
-
 
 class LegendConfigKwds(TypedDict, total=False):
     """
@@ -3309,7 +3074,6 @@ class LegendConfigKwds(TypedDict, total=False):
         The integer z-index indicating the layering of the legend group relative to other
         axis, mark, and legend groups.
     """
-
     aria: bool
     clipHeight: float
     columnPadding: float
@@ -3342,7 +3106,7 @@ class LegendConfigKwds(TypedDict, total=False):
     labelLimit: float
     labelOffset: float
     labelOpacity: float
-    labelOverlap: bool | Literal["greedy", "parity"]
+    labelOverlap: bool | Literal['greedy', 'parity']
     labelPadding: float
     labelSeparation: float
     layout: Map
@@ -3386,7 +3150,6 @@ class LegendConfigKwds(TypedDict, total=False):
     unselectedOpacity: float
     zindex: float
 
-
 class LegendResolveMapKwds(TypedDict, total=False):
     """
     :class:`altair.LegendResolveMap` ``TypedDict`` wrapper.
@@ -3418,7 +3181,6 @@ class LegendResolveMapKwds(TypedDict, total=False):
     time
 
     """
-
     angle: ResolveMode_T
     color: ResolveMode_T
     fill: ResolveMode_T
@@ -3432,7 +3194,6 @@ class LegendResolveMapKwds(TypedDict, total=False):
     strokeWidth: ResolveMode_T
     time: ResolveMode_T
 
-
 class LegendStreamBindingKwds(TypedDict, total=False):
     """
     :class:`altair.LegendStreamBinding` ``TypedDict`` wrapper.
@@ -3442,9 +3203,7 @@ class LegendStreamBindingKwds(TypedDict, total=False):
     legend
 
     """
-
     legend: str | MergedStreamKwds | DerivedStreamKwds
-
 
 class LineConfigKwds(TypedDict, total=False):
     """
@@ -3837,7 +3596,6 @@ class LineConfigKwds(TypedDict, total=False):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
-
     align: Align_T
     angle: float
     aria: bool
@@ -3879,7 +3637,7 @@ class LineConfigKwds(TypedDict, total=False):
     orient: Orientation_T
     outerRadius: float
     padAngle: float
-    point: bool | OverlayMarkDefKwds | Literal["transparent"]
+    point: bool | OverlayMarkDefKwds | Literal['transparent']
     radius: float
     radius2: float
     shape: str
@@ -3905,11 +3663,10 @@ class LineConfigKwds(TypedDict, total=False):
     tooltip: str | bool | float | TooltipContentKwds | None
     url: str
     width: float
-    x: float | Literal["width"]
-    x2: float | Literal["width"]
-    y: float | Literal["height"]
-    y2: float | Literal["height"]
-
+    x: float | Literal['width']
+    x2: float | Literal['width']
+    y: float | Literal['height']
+    y2: float | Literal['height']
 
 class LineStringKwds(TypedDict, total=False):
     """
@@ -3929,11 +3686,9 @@ class LineStringKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
     coordinates: Sequence[Sequence[float]]
-    type: Literal["LineString"]
+    type: Literal['LineString']
     bbox: Sequence[float]
-
 
 class LinearGradientKwds(TypedDict, total=False):
     """
@@ -3964,15 +3719,13 @@ class LinearGradientKwds(TypedDict, total=False):
 
         **Default value:** ``0``
     """
-
-    gradient: Literal["linear"]
+    gradient: Literal['linear']
     stops: Sequence[GradientStopKwds]
     id: str
     x1: float
     x2: float
     y1: float
     y2: float
-
 
 class LocaleKwds(TypedDict, total=False):
     """
@@ -3985,10 +3738,8 @@ class LocaleKwds(TypedDict, total=False):
     time
         Locale definition for formatting dates and times.
     """
-
     number: NumberLocaleKwds
     time: TimeLocaleKwds
-
 
 class MarkConfigKwds(TypedDict, total=False):
     """
@@ -4367,7 +4118,6 @@ class MarkConfigKwds(TypedDict, total=False):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
-
     align: Align_T
     angle: float
     aria: bool
@@ -4434,11 +4184,10 @@ class MarkConfigKwds(TypedDict, total=False):
     tooltip: str | bool | float | TooltipContentKwds | None
     url: str
     width: float
-    x: float | Literal["width"]
-    x2: float | Literal["width"]
-    y: float | Literal["height"]
-    y2: float | Literal["height"]
-
+    x: float | Literal['width']
+    x2: float | Literal['width']
+    y: float | Literal['height']
+    y2: float | Literal['height']
 
 class MergedStreamKwds(TypedDict, total=False):
     """
@@ -4463,7 +4212,6 @@ class MergedStreamKwds(TypedDict, total=False):
     throttle
 
     """
-
     merge: Sequence[MergedStreamKwds | DerivedStreamKwds]
     between: Sequence[MergedStreamKwds | DerivedStreamKwds]
     consume: bool
@@ -4472,7 +4220,6 @@ class MergedStreamKwds(TypedDict, total=False):
     markname: str
     marktype: MarkType_T
     throttle: float
-
 
 class MultiLineStringKwds(TypedDict, total=False):
     """
@@ -4492,11 +4239,9 @@ class MultiLineStringKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
     coordinates: Sequence[Sequence[Sequence[float]]]
-    type: Literal["MultiLineString"]
+    type: Literal['MultiLineString']
     bbox: Sequence[float]
-
 
 class MultiPointKwds(TypedDict, total=False):
     """
@@ -4516,11 +4261,9 @@ class MultiPointKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
     coordinates: Sequence[Sequence[float]]
-    type: Literal["MultiPoint"]
+    type: Literal['MultiPoint']
     bbox: Sequence[float]
-
 
 class MultiPolygonKwds(TypedDict, total=False):
     """
@@ -4540,11 +4283,9 @@ class MultiPolygonKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
     coordinates: Sequence[Sequence[Sequence[Sequence[float]]]]
-    type: Literal["MultiPolygon"]
+    type: Literal['MultiPolygon']
     bbox: Sequence[float]
-
 
 class NumberLocaleKwds(TypedDict, total=False):
     """
@@ -4569,7 +4310,6 @@ class NumberLocaleKwds(TypedDict, total=False):
     percent
         The percent sign (defaults to "%").
     """
-
     currency: Sequence[str]
     decimal: str
     grouping: Sequence[float]
@@ -4578,7 +4318,6 @@ class NumberLocaleKwds(TypedDict, total=False):
     nan: str
     numerals: Sequence[str]
     percent: str
-
 
 class OverlayMarkDefKwds(TypedDict, total=False):
     """
@@ -4989,7 +4728,6 @@ class OverlayMarkDefKwds(TypedDict, total=False):
     yOffset
         Offset for y-position.
     """
-
     align: Align_T
     angle: float
     aria: bool
@@ -5062,15 +4800,14 @@ class OverlayMarkDefKwds(TypedDict, total=False):
     tooltip: str | bool | float | TooltipContentKwds | None
     url: str
     width: float
-    x: float | Literal["width"]
-    x2: float | Literal["width"]
+    x: float | Literal['width']
+    x2: float | Literal['width']
     x2Offset: float
     xOffset: float
-    y: float | Literal["height"]
-    y2: float | Literal["height"]
+    y: float | Literal['height']
+    y2: float | Literal['height']
     y2Offset: float
     yOffset: float
-
 
 class PointKwds(TypedDict, total=False):
     """
@@ -5110,11 +4847,9 @@ class PointKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
     coordinates: Sequence[float]
-    type: Literal["Point"]
+    type: Literal['Point']
     bbox: Sequence[float]
-
 
 class PointSelectionConfigKwds(TypedDict, total=False):
     """
@@ -5213,8 +4948,7 @@ class PointSelectionConfigKwds(TypedDict, total=False):
         <https://vega.github.io/vega-lite/docs/selection.html#toggle>`__ in the
         documentation.
     """
-
-    type: Literal["point"]
+    type: Literal['point']
     clear: str | bool | MergedStreamKwds | DerivedStreamKwds
     encodings: Sequence[SingleDefUnitChannel_T]
     fields: Sequence[str]
@@ -5222,7 +4956,6 @@ class PointSelectionConfigKwds(TypedDict, total=False):
     on: str | MergedStreamKwds | DerivedStreamKwds
     resolve: SelectionResolution_T
     toggle: str | bool
-
 
 class PointSelectionConfigWithoutTypeKwds(TypedDict, total=False):
     """
@@ -5314,7 +5047,6 @@ class PointSelectionConfigWithoutTypeKwds(TypedDict, total=False):
         <https://vega.github.io/vega-lite/docs/selection.html#toggle>`__ in the
         documentation.
     """
-
     clear: str | bool | MergedStreamKwds | DerivedStreamKwds
     encodings: Sequence[SingleDefUnitChannel_T]
     fields: Sequence[str]
@@ -5322,7 +5054,6 @@ class PointSelectionConfigWithoutTypeKwds(TypedDict, total=False):
     on: str | MergedStreamKwds | DerivedStreamKwds
     resolve: SelectionResolution_T
     toggle: str | bool
-
 
 class PolygonKwds(TypedDict, total=False):
     """
@@ -5342,11 +5073,9 @@ class PolygonKwds(TypedDict, total=False):
         point. The axes order of a bbox follows the axes order of geometries.
         https://tools.ietf.org/html/rfc7946#section-5
     """
-
     coordinates: Sequence[Sequence[Sequence[float]]]
-    type: Literal["Polygon"]
+    type: Literal['Polygon']
     bbox: Sequence[float]
-
 
 class ProjectionKwds(TypedDict, total=False):
     """
@@ -5455,23 +5184,13 @@ class ProjectionKwds(TypedDict, total=False):
 
         **Default value:** ``equalEarth``
     """
-
     center: Sequence[float]
     clipAngle: float
     clipExtent: Sequence[Sequence[float]]
     coefficient: float
     distance: float
     extent: Sequence[Sequence[float]]
-    fit: (
-        GeoJsonFeatureKwds
-        | GeoJsonFeatureCollectionKwds
-        | Sequence[GeoJsonFeatureKwds]
-        | Sequence[
-            GeoJsonFeatureKwds
-            | GeoJsonFeatureCollectionKwds
-            | Sequence[GeoJsonFeatureKwds]
-        ]
-    )
+    fit: GeoJsonFeatureKwds | GeoJsonFeatureCollectionKwds | Sequence[GeoJsonFeatureKwds] | Sequence[GeoJsonFeatureKwds | GeoJsonFeatureCollectionKwds | Sequence[GeoJsonFeatureKwds]]
     fraction: float
     lobes: float
     parallel: float
@@ -5489,7 +5208,6 @@ class ProjectionKwds(TypedDict, total=False):
     tilt: float
     translate: Sequence[float]
     type: ProjectionType_T
-
 
 class ProjectionConfigKwds(TypedDict, total=False):
     """
@@ -5598,23 +5316,13 @@ class ProjectionConfigKwds(TypedDict, total=False):
 
         **Default value:** ``equalEarth``
     """
-
     center: Sequence[float]
     clipAngle: float
     clipExtent: Sequence[Sequence[float]]
     coefficient: float
     distance: float
     extent: Sequence[Sequence[float]]
-    fit: (
-        GeoJsonFeatureKwds
-        | GeoJsonFeatureCollectionKwds
-        | Sequence[GeoJsonFeatureKwds]
-        | Sequence[
-            GeoJsonFeatureKwds
-            | GeoJsonFeatureCollectionKwds
-            | Sequence[GeoJsonFeatureKwds]
-        ]
-    )
+    fit: GeoJsonFeatureKwds | GeoJsonFeatureCollectionKwds | Sequence[GeoJsonFeatureKwds] | Sequence[GeoJsonFeatureKwds | GeoJsonFeatureCollectionKwds | Sequence[GeoJsonFeatureKwds]]
     fraction: float
     lobes: float
     parallel: float
@@ -5632,7 +5340,6 @@ class ProjectionConfigKwds(TypedDict, total=False):
     tilt: float
     translate: Sequence[float]
     type: ProjectionType_T
-
 
 class RadialGradientKwds(TypedDict, total=False):
     """
@@ -5677,8 +5384,7 @@ class RadialGradientKwds(TypedDict, total=False):
 
         **Default value:** ``0.5``
     """
-
-    gradient: Literal["radial"]
+    gradient: Literal['radial']
     stops: Sequence[GradientStopKwds]
     id: str
     r1: float
@@ -5687,7 +5393,6 @@ class RadialGradientKwds(TypedDict, total=False):
     x2: float
     y1: float
     y2: float
-
 
 class RangeConfigKwds(TypedDict, total=False):
     """
@@ -5714,34 +5419,12 @@ class RangeConfigKwds(TypedDict, total=False):
         Array of `symbol <https://vega.github.io/vega/docs/marks/symbol/>`__ names or paths
         for the default shape palette.
     """
-
-    category: (
-        Sequence[ColorHex | ColorName_T]
-        | Sequence[str | bool | float | Sequence[float] | None]
-        | RangeEnum_T
-    )
-    diverging: (
-        Sequence[ColorHex | ColorName_T]
-        | Sequence[str | bool | float | Sequence[float] | None]
-        | RangeEnum_T
-    )
-    heatmap: (
-        Sequence[ColorHex | ColorName_T]
-        | Sequence[str | bool | float | Sequence[float] | None]
-        | RangeEnum_T
-    )
-    ordinal: (
-        Sequence[ColorHex | ColorName_T]
-        | Sequence[str | bool | float | Sequence[float] | None]
-        | RangeEnum_T
-    )
-    ramp: (
-        Sequence[ColorHex | ColorName_T]
-        | Sequence[str | bool | float | Sequence[float] | None]
-        | RangeEnum_T
-    )
+    category: Sequence[ColorHex | ColorName_T] | Sequence[str | bool | float | Sequence[float] | None] | RangeEnum_T
+    diverging: Sequence[ColorHex | ColorName_T] | Sequence[str | bool | float | Sequence[float] | None] | RangeEnum_T
+    heatmap: Sequence[ColorHex | ColorName_T] | Sequence[str | bool | float | Sequence[float] | None] | RangeEnum_T
+    ordinal: Sequence[ColorHex | ColorName_T] | Sequence[str | bool | float | Sequence[float] | None] | RangeEnum_T
+    ramp: Sequence[ColorHex | ColorName_T] | Sequence[str | bool | float | Sequence[float] | None] | RangeEnum_T
     symbol: Sequence[str]
-
 
 class RectConfigKwds(TypedDict, total=False):
     """
@@ -6134,7 +5817,6 @@ class RectConfigKwds(TypedDict, total=False):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
-
     align: Align_T
     angle: float
     aria: bool
@@ -6205,11 +5887,10 @@ class RectConfigKwds(TypedDict, total=False):
     tooltip: str | bool | float | TooltipContentKwds | None
     url: str
     width: float
-    x: float | Literal["width"]
-    x2: float | Literal["width"]
-    y: float | Literal["height"]
-    y2: float | Literal["height"]
-
+    x: float | Literal['width']
+    x2: float | Literal['width']
+    y: float | Literal['height']
+    y2: float | Literal['height']
 
 class ResolveKwds(TypedDict, total=False):
     """
@@ -6224,11 +5905,9 @@ class ResolveKwds(TypedDict, total=False):
     scale
 
     """
-
     axis: AxisResolveMapKwds
     legend: LegendResolveMapKwds
     scale: ScaleResolveMapKwds
-
 
 class ScaleConfigKwds(TypedDict, total=False):
     """
@@ -6391,7 +6070,6 @@ class ScaleConfigKwds(TypedDict, total=False):
 
         **Default value:** ``true``
     """
-
     animationDuration: float
     bandPaddingInner: float
     bandPaddingOuter: float
@@ -6423,7 +6101,6 @@ class ScaleConfigKwds(TypedDict, total=False):
     useUnaggregatedDomain: bool
     xReverse: bool
     zero: bool
-
 
 class ScaleInvalidDataConfigKwds(TypedDict, total=False):
     """
@@ -6468,35 +6145,24 @@ class ScaleInvalidDataConfigKwds(TypedDict, total=False):
     yOffset
 
     """
-
-    angle: Value[float] | Literal["zero-or-min"]
-    color: (
-        Literal["zero-or-min"]
-        | Value[ColorHex | LinearGradientKwds | RadialGradientKwds | ColorName_T]
-    )
-    fill: (
-        Literal["zero-or-min"]
-        | Value[ColorHex | LinearGradientKwds | RadialGradientKwds | ColorName_T | None]
-    )
-    fillOpacity: Value[float] | Literal["zero-or-min"]
-    opacity: Value[float] | Literal["zero-or-min"]
-    radius: Value[float] | Literal["zero-or-min"]
-    shape: Value[str] | Literal["zero-or-min"]
-    size: Value[float] | Literal["zero-or-min"]
-    stroke: (
-        Literal["zero-or-min"]
-        | Value[ColorHex | LinearGradientKwds | RadialGradientKwds | ColorName_T | None]
-    )
-    strokeDash: Literal["zero-or-min"] | Value[Sequence[float]]
-    strokeOpacity: Value[float] | Literal["zero-or-min"]
-    strokeWidth: Value[float] | Literal["zero-or-min"]
-    theta: Value[float] | Literal["zero-or-min"]
-    time: Value[float] | Literal["zero-or-min"]
-    x: Literal["zero-or-min"] | Value[float | Literal["width"]]
-    xOffset: Value[float] | Literal["zero-or-min"]
-    y: Literal["zero-or-min"] | Value[float | Literal["height"]]
-    yOffset: Value[float] | Literal["zero-or-min"]
-
+    angle: Value[float] | Literal['zero-or-min']
+    color: Literal['zero-or-min'] | Value[ColorHex | LinearGradientKwds | RadialGradientKwds | ColorName_T]
+    fill: Literal['zero-or-min'] | Value[ColorHex | LinearGradientKwds | RadialGradientKwds | ColorName_T | None]
+    fillOpacity: Value[float] | Literal['zero-or-min']
+    opacity: Value[float] | Literal['zero-or-min']
+    radius: Value[float] | Literal['zero-or-min']
+    shape: Value[str] | Literal['zero-or-min']
+    size: Value[float] | Literal['zero-or-min']
+    stroke: Literal['zero-or-min'] | Value[ColorHex | LinearGradientKwds | RadialGradientKwds | ColorName_T | None]
+    strokeDash: Literal['zero-or-min'] | Value[Sequence[float]]
+    strokeOpacity: Value[float] | Literal['zero-or-min']
+    strokeWidth: Value[float] | Literal['zero-or-min']
+    theta: Value[float] | Literal['zero-or-min']
+    time: Value[float] | Literal['zero-or-min']
+    x: Literal['zero-or-min'] | Value[float | Literal['width']]
+    xOffset: Value[float] | Literal['zero-or-min']
+    y: Literal['zero-or-min'] | Value[float | Literal['height']]
+    yOffset: Value[float] | Literal['zero-or-min']
 
 class ScaleResolveMapKwds(TypedDict, total=False):
     """
@@ -6541,7 +6207,6 @@ class ScaleResolveMapKwds(TypedDict, total=False):
     yOffset
 
     """
-
     angle: ResolveMode_T
     color: ResolveMode_T
     fill: ResolveMode_T
@@ -6560,7 +6225,6 @@ class ScaleResolveMapKwds(TypedDict, total=False):
     xOffset: ResolveMode_T
     y: ResolveMode_T
     yOffset: ResolveMode_T
-
 
 class SelectionConfigKwds(TypedDict, total=False):
     """
@@ -6585,12 +6249,10 @@ class SelectionConfigKwds(TypedDict, total=False):
         For instance, setting ``point`` to ``{"on": "dblclick"}`` populates point selections
         on double-click by default.
     """
-
     interval: IntervalSelectionConfigWithoutTypeKwds
     point: PointSelectionConfigWithoutTypeKwds
 
-
-class StepKwds(TypedDict, closed=True, total=False):  # type: ignore[call-arg]
+class StepKwds(TypedDict, closed=True, total=False):
     """
     :class:`altair.Step` ``TypedDict`` wrapper.
 
@@ -6610,12 +6272,10 @@ class StepKwds(TypedDict, closed=True, total=False):  # type: ignore[call-arg]
     .. _PEP728:
         https://peps.python.org/pep-0728/#reference-implementation
     """
-
     step: float
     __extra_items__: StepFor_T
 
-
-class StyleConfigIndexKwds(TypedDict, closed=True, total=False):  # type: ignore[call-arg]
+class StyleConfigIndexKwds(TypedDict, closed=True, total=False):
     """
     :class:`altair.StyleConfigIndex` ``TypedDict`` wrapper.
 
@@ -6663,7 +6323,6 @@ class StyleConfigIndexKwds(TypedDict, closed=True, total=False):  # type: ignore
     .. _PEP728:
         https://peps.python.org/pep-0728/#reference-implementation
     """
-
     arc: RectConfigKwds
     area: AreaConfigKwds
     bar: BarConfigKwds
@@ -6680,7 +6339,6 @@ class StyleConfigIndexKwds(TypedDict, closed=True, total=False):  # type: ignore
     tick: TickConfigKwds
     trail: LineConfigKwds
     __extra_items__: MarkConfigKwds
-
 
 class TickConfigKwds(TypedDict, total=False):
     """
@@ -7082,7 +6740,6 @@ class TickConfigKwds(TypedDict, total=False):
         The ``value`` of this channel can be a number or a string ``"height"`` for the
         height of the plot.
     """
-
     align: Align_T
     angle: float
     aria: bool
@@ -7155,11 +6812,10 @@ class TickConfigKwds(TypedDict, total=False):
     tooltip: str | bool | float | TooltipContentKwds | None
     url: str
     width: float
-    x: float | Literal["width"]
-    x2: float | Literal["width"]
-    y: float | Literal["height"]
-    y2: float | Literal["height"]
-
+    x: float | Literal['width']
+    x2: float | Literal['width']
+    y: float | Literal['height']
+    y2: float | Literal['height']
 
 class TimeFormatSpecifierKwds(TypedDict, total=False):
     """
@@ -7188,7 +6844,6 @@ class TimeFormatSpecifierKwds(TypedDict, total=False):
     year
 
     """
-
     date: str
     day: str
     hours: str
@@ -7199,7 +6854,6 @@ class TimeFormatSpecifierKwds(TypedDict, total=False):
     seconds: str
     week: str
     year: str
-
 
 class TimeIntervalStepKwds(TypedDict, total=False):
     """
@@ -7212,10 +6866,8 @@ class TimeIntervalStepKwds(TypedDict, total=False):
     step
 
     """
-
     interval: TimeInterval_T
     step: float
-
 
 class TimeLocaleKwds(TypedDict, total=False):
     """
@@ -7240,7 +6892,6 @@ class TimeLocaleKwds(TypedDict, total=False):
     time
         The time (%X) format specifier (e.g., "%H:%M:%S").
     """
-
     date: str
     dateTime: str
     days: Sequence[str]
@@ -7249,7 +6900,6 @@ class TimeLocaleKwds(TypedDict, total=False):
     shortDays: Sequence[str]
     shortMonths: Sequence[str]
     time: str
-
 
 class TitleConfigKwds(TypedDict, total=False):
     """
@@ -7331,7 +6981,6 @@ class TitleConfigKwds(TypedDict, total=False):
 
         **Default value:** ``0``.
     """
-
     align: Align_T
     anchor: TitleAnchor_T
     angle: float
@@ -7357,7 +7006,6 @@ class TitleConfigKwds(TypedDict, total=False):
     subtitleLineHeight: float
     subtitlePadding: float
     zindex: float
-
 
 class TitleParamsKwds(TypedDict, total=False):
     """
@@ -7459,7 +7107,6 @@ class TitleParamsKwds(TypedDict, total=False):
 
         **Default value:** ``0``.
     """
-
     text: str | Sequence[str]
     align: Align_T
     anchor: TitleAnchor_T
@@ -7489,7 +7136,6 @@ class TitleParamsKwds(TypedDict, total=False):
     subtitlePadding: float
     zindex: float
 
-
 class TooltipContentKwds(TypedDict, total=False):
     """
     :class:`altair.TooltipContent` ``TypedDict`` wrapper.
@@ -7499,9 +7145,7 @@ class TooltipContentKwds(TypedDict, total=False):
     content
 
     """
-
-    content: Literal["encoding", "data"]
-
+    content: Literal['encoding', 'data']
 
 class TopLevelSelectionParameterKwds(TypedDict, total=False):
     """
@@ -7549,21 +7193,11 @@ class TopLevelSelectionParameterKwds(TypedDict, total=False):
         this property is specified, selections will only be applied to views with the given
         names.
     """
-
     name: str
     select: PointSelectionConfigKwds | IntervalSelectionConfigKwds | SelectionType_T
-    bind: (
-        BindInputKwds
-        | BindRangeKwds
-        | BindDirectKwds
-        | BindCheckboxKwds
-        | BindRadioSelectKwds
-        | LegendStreamBindingKwds
-        | Literal["legend", "scales"]
-    )
+    bind: BindInputKwds | BindRangeKwds | BindDirectKwds | BindCheckboxKwds | BindRadioSelectKwds | LegendStreamBindingKwds | Literal['legend', 'scales']
     value: DateTimeKwds | Sequence[Map] | PrimitiveValue_T
     views: Sequence[str]
-
 
 class VariableParameterKwds(TypedDict, total=False):
     """
@@ -7596,19 +7230,11 @@ class VariableParameterKwds(TypedDict, total=False):
 
         **Default value:** ``undefined``
     """
-
     name: str
-    bind: (
-        BindInputKwds
-        | BindRangeKwds
-        | BindDirectKwds
-        | BindCheckboxKwds
-        | BindRadioSelectKwds
-    )
+    bind: BindInputKwds | BindRangeKwds | BindDirectKwds | BindCheckboxKwds | BindRadioSelectKwds
     expr: str
     react: bool
     value: Any
-
 
 class ViewBackgroundKwds(TypedDict, total=False):
     """
@@ -7671,7 +7297,6 @@ class ViewBackgroundKwds(TypedDict, total=False):
         **Default value:** ``"cell"`` **Note:** Any specified view background properties
         will augment the default style.
     """
-
     cornerRadius: float
     cursor: Cursor_T
     fill: ColorHex | ColorName_T | None
@@ -7686,7 +7311,6 @@ class ViewBackgroundKwds(TypedDict, total=False):
     strokeOpacity: float
     strokeWidth: float
     style: str | Sequence[str]
-
 
 class ViewConfigKwds(TypedDict, total=False):
     """
@@ -7766,7 +7390,6 @@ class ViewConfigKwds(TypedDict, total=False):
     strokeWidth
         The stroke width, in pixels.
     """
-
     clip: bool
     continuousHeight: float
     continuousWidth: float
@@ -7786,7 +7409,6 @@ class ViewConfigKwds(TypedDict, total=False):
     strokeMiterLimit: float
     strokeOpacity: float
     strokeWidth: float
-
 
 class ThemeConfig(TypedDict, total=False):
     """
@@ -7918,15 +7540,14 @@ class ThemeConfig(TypedDict, total=False):
         **See also:** `width <https://vega.github.io/vega-lite/docs/size.html>`__
         documentation.
     """
-
     align: RowColKwds[LayoutAlign_T] | LayoutAlign_T
     autosize: AutoSizeParamsKwds | AutosizeType_T
     background: ColorHex | ColorName_T
-    bounds: Literal["full", "flush"]
+    bounds: Literal['full', 'flush']
     center: bool | RowColKwds[bool]
     config: ConfigKwds
     description: str
-    height: float | StepKwds | Literal["container"]
+    height: float | StepKwds | Literal['container']
     name: str
     padding: float | PaddingKwds
     params: Sequence[VariableParameterKwds | TopLevelSelectionParameterKwds]
@@ -7936,4 +7557,4 @@ class ThemeConfig(TypedDict, total=False):
     title: str | Sequence[str] | TitleParamsKwds
     usermeta: Map
     view: ViewBackgroundKwds
-    width: float | StepKwds | Literal["container"]
+    width: float | StepKwds | Literal['container']

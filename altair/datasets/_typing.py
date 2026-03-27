@@ -1,101 +1,17 @@
-# The contents of this file are automatically written by
-# tools/datasets.__init__.py. Do not modify directly.
-
 from __future__ import annotations
-
 import sys
 from typing import Literal, TypeAlias
-
 if sys.version_info >= (3, 15):
     from typing import TypedDict
 else:
     from typing_extensions import TypedDict
-
 if sys.version_info >= (3, 11):
     from typing import LiteralString
 else:
     from typing_extensions import LiteralString
-
-
-__all__ = ["Dataset", "Extension", "Metadata"]
-
-Dataset: TypeAlias = Literal[
-    "airports",
-    "annual_precip",
-    "anscombe",
-    "barley",
-    "birdstrikes",
-    "budget",
-    "budgets",
-    "burtin",
-    "cars",
-    "co2_concentration",
-    "countries",
-    "crimea",
-    "disasters",
-    "driving",
-    "earthquakes",
-    "ffox",
-    "flare",
-    "flare_dependencies",
-    "flights_10k",
-    "flights_200k_arrow",
-    "flights_200k_json",
-    "flights_20k",
-    "flights_2k",
-    "flights_3m",
-    "flights_5k",
-    "flights_airport",
-    "football",
-    "gapminder",
-    "gapminder_health_income",
-    "gimp",
-    "github",
-    "global_temp",
-    "icon_7zip",
-    "income",
-    "iowa_electricity",
-    "jobs",
-    "la_riots",
-    "london_boroughs",
-    "london_centroids",
-    "london_tube_lines",
-    "lookup_groups",
-    "lookup_people",
-    "miserables",
-    "monarchs",
-    "movies",
-    "normal_2d",
-    "obesity",
-    "ohlc",
-    "penguins",
-    "platformer_terrain",
-    "political_contributions",
-    "population",
-    "population_engineers_hurricanes",
-    "seattle_weather",
-    "seattle_weather_hourly_normals",
-    "sp500",
-    "sp500_2000",
-    "species",
-    "stocks",
-    "udistrict",
-    "unemployment",
-    "unemployment_across_industries",
-    "uniform_2d",
-    "us_10m",
-    "us_employment",
-    "us_state_capitals",
-    "volcano",
-    "weather",
-    "weekly_weather",
-    "wheat",
-    "windvectors",
-    "world_110m",
-    "zipcodes",
-]
-Extension: TypeAlias = Literal[".arrow", ".csv", ".json", ".parquet", ".png", ".tsv"]
-
+__all__ = ['Dataset', 'Extension', 'Metadata']
+Dataset: TypeAlias = Literal['airports', 'annual_precip', 'anscombe', 'barley', 'birdstrikes', 'budget', 'budgets', 'burtin', 'cars', 'co2_concentration', 'countries', 'crimea', 'disasters', 'driving', 'earthquakes', 'ffox', 'flare', 'flare_dependencies', 'flights_10k', 'flights_200k_arrow', 'flights_200k_json', 'flights_20k', 'flights_2k', 'flights_3m', 'flights_5k', 'flights_airport', 'football', 'gapminder', 'gapminder_health_income', 'gimp', 'github', 'global_temp', 'icon_7zip', 'income', 'iowa_electricity', 'jobs', 'la_riots', 'london_boroughs', 'london_centroids', 'london_tube_lines', 'lookup_groups', 'lookup_people', 'miserables', 'monarchs', 'movies', 'normal_2d', 'obesity', 'ohlc', 'penguins', 'platformer_terrain', 'political_contributions', 'population', 'population_engineers_hurricanes', 'seattle_weather', 'seattle_weather_hourly_normals', 'sp500', 'sp500_2000', 'species', 'stocks', 'udistrict', 'unemployment', 'unemployment_across_industries', 'uniform_2d', 'us_10m', 'us_employment', 'us_state_capitals', 'volcano', 'weather', 'weekly_weather', 'wheat', 'windvectors', 'world_110m', 'zipcodes']
+Extension: TypeAlias = Literal['.arrow', '.csv', '.json', '.parquet', '.png', '.tsv']
 
 class Metadata(TypedDict, total=False):
     """
@@ -182,7 +98,6 @@ class Metadata(TypedDict, total=False):
     └────────────────┴────────┴────────────────┴───┴───────────────┴───────────────┘
     ```
     """
-
     dataset_name: Dataset | LiteralString
     suffix: Extension
     file_name: str
@@ -196,25 +111,5 @@ class Metadata(TypedDict, total=False):
     has_schema: bool
     sha: str
     url: str
-
-
-FlFieldStr: TypeAlias = Literal[
-    "integer",
-    "number",
-    "boolean",
-    "string",
-    "object",
-    "array",
-    "date",
-    "datetime",
-    "time",
-    "duration",
-]
-"""
-String representation of `frictionless`_ `Field Types`_.
-
-.. _frictionless:
-    https://github.com/frictionlessdata/frictionless-py
-.. _Field Types:
-    https://datapackage.org/standard/table-schema/#field-types
-"""
+FlFieldStr: TypeAlias = Literal['integer', 'number', 'boolean', 'string', 'object', 'array', 'date', 'datetime', 'time', 'duration']
+'\nString representation of `frictionless`_ `Field Types`_.\n\n.. _frictionless:\n    https://github.com/frictionlessdata/frictionless-py\n.. _Field Types:\n    https://datapackage.org/standard/table-schema/#field-types\n'

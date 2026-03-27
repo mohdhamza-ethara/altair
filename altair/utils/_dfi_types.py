@@ -1,17 +1,8 @@
-# DataFrame Interchange Protocol Types
-# Copied from https://data-apis.org/dataframe-protocol/latest/API.html,
-# changed ABCs to Protocols, and subset the type hints to only those that are
-# relevant for Altair.
-#
-# These classes are only for use in type signatures
 from __future__ import annotations
-
 import enum
 from typing import TYPE_CHECKING, Any, Protocol
-
 if TYPE_CHECKING:
     from collections.abc import Iterable
-
 
 class DtypeKind(enum.IntEnum):
     """
@@ -34,21 +25,16 @@ class DtypeKind(enum.IntEnum):
     CATEGORICAL : int
         Matches to categorical data type.
     """
-
     INT = 0
     UINT = 1
     FLOAT = 2
     BOOL = 20
-    STRING = 21  # UTF-8
+    STRING = 21
     DATETIME = 22
     CATEGORICAL = 23
 
-
-# Type hint of first element would actually be DtypeKind but can't use that
-# as other libraries won't use an instance of our own Enum in this module but have
-# their own. Type checkers will raise an error on that even though the enums
-# are identical.
 class Column(Protocol):
+
     @property
     def dtype(self) -> tuple[Any, int, str, str]:
         """
@@ -79,13 +65,8 @@ class Column(Protocol):
             - Data types not included: complex, Arrow-style null, binary, decimal,
               and nested (list, struct, map, union) dtypes.
         """
-        ...
+        pass
 
-    # Have to use a generic Any return type as not all libraries who implement
-    # the dataframe interchange protocol implement the TypedDict that is usually
-    # returned here in the same way. As TypedDicts are invariant, even a slight change
-    # will lead to an error by a type checker. See PR in which this code was added
-    # for details.
     @property
     def describe_categorical(self) -> Any:
         """
@@ -107,8 +88,7 @@ class Column(Protocol):
 
         TBD: are there any other in-memory representations that are needed?
         """
-        ...
-
+        pass
 
 class DataFrame(Protocol):
     """
@@ -124,9 +104,7 @@ class DataFrame(Protocol):
     to the dataframe interchange protocol specification.
     """
 
-    def __dataframe__(
-        self, nan_as_null: bool = False, allow_copy: bool = True
-    ) -> DataFrame:
+    def __dataframe__(self, nan_as_null: bool=False, allow_copy: bool=True) -> DataFrame:
         """
         Construct a new exchange object, potentially changing the parameters.
 
@@ -143,13 +121,13 @@ class DataFrame(Protocol):
 
     def column_names(self) -> Iterable[str]:
         """Return an iterator yielding the column names."""
-        ...
+        pass
 
     def get_column_by_name(self, name: str) -> Column:
         """Return the column whose name is the indicated name."""
-        ...
+        pass
 
-    def get_chunks(self, n_chunks: int | None = None) -> Iterable[DataFrame]:
+    def get_chunks(self, n_chunks: int | None=None) -> Iterable[DataFrame]:
         """
         Return an iterator yielding the chunks.
 
@@ -161,4 +139,4 @@ class DataFrame(Protocol):
         Note that the producer must ensure that all columns are chunked the
         same way.
         """
-        ...
+        pass

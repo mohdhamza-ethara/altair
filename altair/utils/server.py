@@ -4,7 +4,6 @@ A Simple server used to show altair graphics from a prompt or script.
 This is adapted from the mpld3 package; see
 https://github.com/mpld3/mpld3/blob/master/mpld3/_server.py
 """
-
 import itertools
 import random
 import socket
@@ -13,26 +12,18 @@ import threading
 import webbrowser
 from http import server
 from io import BytesIO as IO
-
-JUPYTER_WARNING = """
-Note: if you're in the Jupyter notebook, Chart.serve() is not the best
-      way to view plots. Consider using Chart.display().
-You must interrupt the kernel to cancel this command.
-"""
-
-
-# Mock server used for testing
-
+JUPYTER_WARNING = "\nNote: if you're in the Jupyter notebook, Chart.serve() is not the best\n      way to view plots. Consider using Chart.display().\nYou must interrupt the kernel to cancel this command.\n"
 
 class MockRequest:
+
     def makefile(self, *args, **kwargs):
-        return IO(b"GET /")
+        pass
 
     def sendall(self, response):
         pass
 
-
 class MockServer:
+
     def __init__(self, ip_port, Handler):
         Handler(MockRequest(), ip_port[0], self)
 
@@ -42,57 +33,14 @@ class MockServer:
     def server_close(self):
         pass
 
-
 def generate_handler(html, files=None):
-    if files is None:
-        files = {}
-
-    class MyHandler(server.BaseHTTPRequestHandler):
-        def do_GET(self):
-            """Respond to a GET request."""
-            if self.path == "/":
-                self.send_response(200)
-                self.send_header("Content-type", "text/html")
-                self.end_headers()
-                self.wfile.write(html.encode())
-            elif self.path in files:
-                content_type, content = files[self.path]
-                self.send_response(200)
-                self.send_header("Content-type", content_type)
-                self.end_headers()
-                self.wfile.write(content.encode())
-            else:
-                self.send_error(404)
-
-    return MyHandler
-
+    pass
 
 def find_open_port(ip, port, n=50):
     """Find an open port near the specified port."""
-    ports = itertools.chain(
-        (port + i for i in range(n)), (port + random.randint(-2 * n, 2 * n))
-    )
+    pass
 
-    for port in ports:
-        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        result = s.connect_ex((ip, port))
-        s.close()
-        if result != 0:
-            return port
-    msg = "no open ports found"
-    raise ValueError(msg)
-
-
-def serve(
-    html,
-    ip="127.0.0.1",
-    port=8888,
-    n_retries=50,
-    files=None,
-    jupyter_warning=True,
-    open_browser=True,
-    http_server=None,
-) -> None:
+def serve(html, ip='127.0.0.1', port=8888, n_retries=50, files=None, jupyter_warning=True, open_browser=True, http_server=None) -> None:
     """
     Start a server serving the given HTML, and (optionally) open a browser.
 
@@ -116,36 +64,4 @@ def serve(
         optionally specify an HTTPServer class to use for showing the
         figure. The default is Python's basic HTTPServer.
     """
-    port = find_open_port(ip, port, n_retries)
-    Handler = generate_handler(html, files)
-
-    if http_server is None:
-        srvr = server.HTTPServer((ip, port), Handler)
-    else:
-        srvr = http_server((ip, port), Handler)
-
-    if jupyter_warning:
-        try:
-            __IPYTHON__  # type: ignore # noqa
-        except NameError:
-            pass
-        else:
-            print(JUPYTER_WARNING)
-
-    # Start the server
-    print(f"Serving to http://{ip}:{port}/    [Ctrl-C to exit]")
-    sys.stdout.flush()
-
-    if open_browser:
-        # Use a thread to open a web browser pointing to the server
-        def b():
-            return webbrowser.open(f"http://{ip}:{port}")
-
-        threading.Thread(target=b).start()
-
-    try:
-        srvr.serve_forever()
-    except (KeyboardInterrupt, SystemExit):
-        print("\nstopping Server...")
-
-    srvr.server_close()
+    pass
